@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
 use App\Models\Education;
+use App\Models\Faq;
 use App\Models\Profile;
 use App\Models\Project;
 use App\Models\ResumeFile;
@@ -17,6 +18,7 @@ class HomeController
     public function __invoke(): View
     {
         return view('home', [
+            'faqs' => Faq::publiclyAvailable()->limit(5)->get(),
             'profile' => Profile::find(1),
             'socialLinks' => SocialLink::visible()->availableInPublicLocale('label')->orderBy('sort_order')->orderBy('id')->get(),
             'skillCategories' => SkillCategory::visible()

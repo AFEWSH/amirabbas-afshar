@@ -42,7 +42,7 @@ class PublicUrl
         $name = $current?->getName() ?? 'home';
         $baseName = str_starts_with($name, 'en.') ? substr($name, 3) : $name;
 
-        if (! in_array($baseName, ['home', 'projects.index', 'projects.show', 'blog.index', 'blog.show'], true)) {
+        if (! in_array($baseName, ['home', 'faqs.index', 'projects.index', 'projects.show', 'blog.index', 'blog.show'], true)) {
             return [];
         }
 

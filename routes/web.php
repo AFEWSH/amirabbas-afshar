@@ -3,6 +3,7 @@
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogImageController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectImageController;
@@ -23,6 +24,7 @@ Route::get('/resume/{language}', ResumeDownloadController::class)->name('resume.
 foreach (['fa' => '', 'en' => 'en'] as $locale => $prefix) {
     Route::prefix($prefix)->name($prefix === '' ? '' : 'en.')->middleware(SetPublicLocale::class.':'.$locale)->group(function (): void {
         Route::get('/', HomeController::class)->name('home');
+        Route::get('/faqs', FaqController::class)->name('faqs.index');
         Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
         Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
         Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
