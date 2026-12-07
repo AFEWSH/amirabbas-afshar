@@ -8,6 +8,7 @@ use App\Models\Faq;
 use App\Models\Profile;
 use App\Models\Project;
 use App\Models\ResumeFile;
+use App\Models\Service;
 use App\Models\SkillCategory;
 use App\Models\SocialLink;
 use App\Models\WorkExperience;
@@ -18,6 +19,7 @@ class HomeController
     public function __invoke(): View
     {
         return view('home', [
+            'services' => Service::publiclyAvailable()->limit(3)->get(),
             'faqs' => Faq::publiclyAvailable()->limit(5)->get(),
             'profile' => Profile::find(1),
             'socialLinks' => SocialLink::visible()->availableInPublicLocale('label')->orderBy('sort_order')->orderBy('id')->get(),

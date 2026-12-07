@@ -51,6 +51,7 @@
                 <a class="nav-link" href="{{ \App\Support\PublicUrl::route('home') }}#experience">{{ __('Experience') }}</a>
                 <a class="nav-link" href="{{ \App\Support\PublicUrl::route('projects.index') }}" @if(request()->routeIs('projects.*', 'en.projects.*')) aria-current="page" @endif>{{ __('Projects') }}</a>
                 <a class="nav-link" href="{{ \App\Support\PublicUrl::route('blog.index') }}" @if(request()->routeIs('blog.*', 'en.blog.*')) aria-current="page" @endif>{{ __('Articles') }}</a>
+                <a class="nav-link" href="{{ \App\Support\PublicUrl::route('services.index') }}" @if(request()->routeIs('services.index', 'en.services.index')) aria-current="page" @endif>{{ __('Services') }}</a>
                 <a class="nav-link" href="{{ \App\Support\PublicUrl::route('faqs.index') }}" @if(request()->routeIs('faqs.index', 'en.faqs.index')) aria-current="page" @endif>{{ __('FAQ') }}</a>
                 <a class="nav-link" href="{{ \App\Support\PublicUrl::route('home') }}#contact">{{ __('Contact') }}</a>
             </div>
@@ -69,6 +70,7 @@
                     <a href="{{ \App\Support\PublicUrl::route('home') }}#experience">{{ __('Experience') }}</a>
                     <a href="{{ \App\Support\PublicUrl::route('projects.index') }}">{{ __('Projects') }}</a>
                     <a href="{{ \App\Support\PublicUrl::route('blog.index') }}">{{ __('Articles') }}</a>
+                    <a href="{{ \App\Support\PublicUrl::route('services.index') }}">{{ __('Services') }}</a>
                     <a href="{{ \App\Support\PublicUrl::route('faqs.index') }}">{{ __('FAQ') }}</a>
                     <a href="{{ \App\Support\PublicUrl::route('home') }}#contact">{{ __('Contact') }}</a>
                     <a href="{{ \App\Support\PublicUrl::alternate() }}" lang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}" hreflang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}">{{ app()->getLocale() === 'fa' ? 'English' : 'فارسی' }}</a>
@@ -101,6 +103,7 @@
                 <a class="footer-link" href="{{ \App\Support\PublicUrl::route('projects.index') }}">{{ __('Projects') }}</a>
                 <a class="footer-link" href="{{ \App\Support\PublicUrl::route('blog.index') }}">{{ __('Articles') }}</a>
                 <a class="footer-link" href="{{ \App\Support\PublicUrl::route('home') }}#contact">{{ __('Contact') }}</a>
+                <a class="footer-link" href="{{ \App\Support\PublicUrl::route('services.index') }}">{{ __('Services') }}</a>
                 <a class="footer-link" href="{{ \App\Support\PublicUrl::route('faqs.index') }}">{{ __('FAQ') }}</a>
             </nav>
             <div class="sm:text-end">

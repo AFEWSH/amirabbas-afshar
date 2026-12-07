@@ -156,6 +156,18 @@
             @endif
         </section>
 
+        <section id="services" class="home-section" aria-labelledby="services-title">
+            <div class="home-section-heading"><h2 id="services-title">{{ __('Services') }}</h2></div>
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                @forelse($services as $service)
+                    <x-service-card :service="$service" />
+                @empty
+                    <p class="text-muted">{{ __('No services have been published yet.') }}</p>
+                @endforelse
+            </div>
+            <a class="button-secondary mt-6" href="{{ \App\Support\PublicUrl::route('services.index') }}">{{ __('All services') }}</a>
+        </section>
+
         <section id="faqs" class="home-section" aria-labelledby="faq-title">
             <div class="home-section-heading"><h2 id="faq-title">{{ __('Frequently asked questions') }}</h2></div>
             <x-faq-list :faqs="$faqs" />

@@ -99,5 +99,11 @@
     "Search questions and answers": "جستجو در سوالات و پاسخ‌ها",
     "Type to search…": "برای جستجو تایپ کنید…",
     "No matching questions found.": "سوالی مطابق جستجوی شما پیدا نشد.",
-    "No frequently asked questions have been published yet.": "هنوز سوال متداولی منتشر نشده است."
+    "No frequently asked questions have been published yet.": "هنوز سوال متداولی منتشر نشده است.",
+    "Services": "خدمات",
+    "All services": "همه خدمات",
+    "Implementation duration": "مدت زمان پیاده‌سازی",
+    "Price": "قیمت",
+    "Explore the services I offer, implementation timelines and prices.": "خدمات ارائه‌شده، مدت زمان پیاده‌سازی و قیمت آن‌ها را مشاهده کنید.",
+    "No services have been published yet.": "هنوز خدماتی منتشر نشده است."
 }

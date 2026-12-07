@@ -1,6 +1,6 @@
 {!! '<'.'?xml version="1.0" encoding="UTF-8"?'.'>' !!}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-    @foreach([['home', 'en.home'], ['faqs.index', 'en.faqs.index'], ['projects.index', 'en.projects.index'], ['blog.index', 'en.blog.index']] as $routes)
+    @foreach([['home', 'en.home'], ['services.index', 'en.services.index'], ['faqs.index', 'en.faqs.index'], ['projects.index', 'en.projects.index'], ['blog.index', 'en.blog.index']] as $routes)
         <url><loc>{{ route($routes[0]) }}</loc><xhtml:link rel="alternate" hreflang="fa-IR" href="{{ route($routes[0]) }}"/><xhtml:link rel="alternate" hreflang="en" href="{{ route($routes[1]) }}"/></url>
         <url><loc>{{ route($routes[1]) }}</loc><xhtml:link rel="alternate" hreflang="fa-IR" href="{{ route($routes[0]) }}"/><xhtml:link rel="alternate" hreflang="en" href="{{ route($routes[1]) }}"/></url>
     @endforeach
