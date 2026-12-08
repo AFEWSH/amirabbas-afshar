@@ -55,3 +55,23 @@ if (contactDialog) {
 
     if (contactDialog.hasAttribute('data-auto-open')) openContact();
 }
+
+const faqSearch = document.querySelector('[data-faq-search]');
+if (faqSearch) {
+    const input = faqSearch.querySelector('input[type="search"]');
+    const items = [...faqSearch.querySelectorAll('[data-faq-item]')];
+    const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase()
+        .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/\u200c/g, ' ').replace(/\s+/g, ' ').trim();
+    const searchable = items.map((item) => ({ item, text: normalize(item.textContent) }));
+    faqSearch.querySelector('[data-faq-search-controls]').hidden = false;
+    input.addEventListener('input', () => {
+        const terms = normalize(input.value).split(' ').filter(Boolean);
+        let count = 0;
+        searchable.forEach(({ item, text }) => {
+            item.hidden = !terms.every((term) => text.includes(term));
+            if (!item.hidden) count++;
+        });
+        faqSearch.querySelector('[data-faq-no-results]').hidden = count > 0 || items.length === 0;
+    });
+}

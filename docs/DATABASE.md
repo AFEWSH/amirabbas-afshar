@@ -29,3 +29,11 @@ Use normalized category and technology relations. Do not add seed data claiming 
 The additive `2026_10_17_000005_add_persian_public_content.php` migration adds nullable `_fa` counterparts to public text fields in profile, site settings, social links, skill categories and skills, experience, education, project categories and technologies, projects and their image alt text, blog categories and posts. Existing columns remain the English source and existing data is preserved. Slugs, dates, URLs, status, relationships, and uploads are shared between languages.
 
 On Persian routes, projects require `title_fa` and `summary_fa`; articles require `title_fa`, `excerpt_fa`, and `content_fa`. Untranslated records are omitted from Persian lists and details return 404. Other untranslated optional fields are omitted. English routes continue to use the original columns. Both languages still obey the existing publication and visibility rules.
+
+## Frequently asked questions
+
+`faqs` stores English `question`/`answer`, nullable Persian `question_fa`/`answer_fa`, `is_published` (false by default), and nonnegative `sort_order`. A composite publication/order/id index supports public queries. The additive migration preserves existing tables. Persian public pages require both translated fields; answers are escaped plain text. The homepage selects the first five published records; the FAQ index exposes all published localized records for instant browser search.
+
+## Display-only services
+
+`services` stores required English `name`, plain-text `description`, `duration`, and `price`, with nullable Persian counterparts for all four fields. Duration and price are `VARCHAR(255)` display strings, with no numeric casts, currency processing, payments, reservations, or pricing calculations. `is_published` defaults to false; nonnegative `sort_order` and an `(is_published, sort_order, id)` index support deterministic public ordering. Laravel's conventional bigint primary key matches existing tables. Persian public pages require all four translated fields, following the site's existing translation rules. The homepage selects three records; `/services` and `/en/services` show all published records for their locale. No relationships or seed data are needed.

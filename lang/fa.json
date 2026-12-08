@@ -91,5 +91,19 @@
   "Portfolio of Amir Abbas Afshar, a full-stack developer specializing in PHP and Laravel.": "وب‌سایت شخصی امیرعباس افشار، توسعه‌دهندهٔ نرم‌افزار با تمرکز بر PHP و Laravel.",
   "Portfolio": "نمونه‌کارها",
   "Light mode": "حالت روشن",
-  "Dark mode": "حالت تاریک"
+  "Dark mode": "حالت تاریک",
+    "FAQ": "سوالات متداول",
+    "Frequently asked questions": "سوالات متداول",
+    "All frequently asked questions": "همه سوالات متداول",
+    "Find answers to frequently asked questions.": "پاسخ سوالات متداول را اینجا پیدا کنید.",
+    "Search questions and answers": "جستجو در سوالات و پاسخ‌ها",
+    "Type to search…": "برای جستجو تایپ کنید…",
+    "No matching questions found.": "سوالی مطابق جستجوی شما پیدا نشد.",
+    "No frequently asked questions have been published yet.": "هنوز سوال متداولی منتشر نشده است.",
+    "Services": "خدمات",
+    "All services": "همه خدمات",
+    "Implementation duration": "مدت زمان پیاده‌سازی",
+    "Price": "قیمت",
+    "Explore the services I offer, implementation timelines and prices.": "خدمات ارائه‌شده، مدت زمان پیاده‌سازی و قیمت آن‌ها را مشاهده کنید.",
+    "No services have been published yet.": "هنوز خدماتی منتشر نشده است."
 }
