@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './home-sections.css';
 @source '../views/**/*.blade.php';
 
 @font-face {
@@ -247,29 +248,44 @@
     .article-content pre { @apply overflow-x-auto rounded-xl border border-line bg-surface p-5 text-sm; }
     .article-content code { @apply rounded bg-surface px-1 py-0.5 text-sm text-paper; }
     html[lang='fa'] .article-content pre, html[lang='fa'] .article-content code { direction: ltr; unicode-bidi: isolate; }
-    .home-hero-grid {
-        @apply grid min-h-[28rem] items-center gap-4;
-        grid-template-columns: 1fr;
+    /* The home hero is self-contained so shared page styles remain unchanged. */
+    .home-hero { overflow: visible; border-radius: 0; background: transparent; color: var(--color-paper); box-shadow: none; }
+    .home-hero-grid { display: block; min-height: 0; }
+    .home-hero-stage { position: relative; display: flex; height: clamp(25rem, 52vw, 42rem); align-items: flex-end; justify-content: center; overflow: hidden; }
+    .home-reference-title { position: absolute; inset: 20% 0 auto; color: var(--color-paper); font-family: 'Dana', sans-serif; font-size: clamp(3.5rem, 10.5vw, 9rem); font-weight: 700; line-height: 1.45; text-align: center; white-space: nowrap; }
+    .home-hero-art { position: relative; z-index: 1; display: flex; width: min(55%, 38rem); min-height: 0; align-items: end; justify-content: center; padding: 0; pointer-events: none; }
+    .home-hero .hero-illustration { width: 100%; max-width: none; }
+    .home-hero-badge { position: absolute; z-index: 2; left: 19%; bottom: 1rem; display: grid; width: clamp(4.5rem, 8vw, 7rem); aspect-ratio: 1; place-items: center; border: 3px double var(--color-paper); border-radius: 50%; background: var(--color-surface); color: var(--color-accent); box-shadow: 0 0 0 4px var(--color-canvas), 0 0 0 5px var(--color-accent); }
+    .home-hero-badge span { position: absolute; top: 14%; font-size: clamp(.35rem, .7vw, .55rem); letter-spacing: .12em; }
+    .home-hero-badge strong { font-family: Georgia, serif; font-size: clamp(2.5rem, 5vw, 4rem); font-style: italic; line-height: 1; }
+    .home-reference-skills { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; max-width: 71.25rem; margin: 0 auto; }
+    .home-reference-label { grid-column: 1 / -1; margin: 0; color: var(--color-muted); font-size: .75rem; text-align: right; }
+    .home-reference-skill { display: flex; min-height: 6.5rem; align-items: center; gap: 1.25rem; padding: 1rem 1.5rem; border: 1px solid var(--color-line); border-radius: .6rem; background: var(--color-surface); color: var(--color-paper); text-align: right; }
+    .home-reference-skill strong { display: block; font-size: .85rem; }
+    .home-reference-skill small { display: block; margin-top: .3rem; color: var(--color-accent); font-size: .75rem; }
+    .home-reference-ring { display: grid; flex: 0 0 3.5rem; height: 3.5rem; place-items: center; border-radius: 50%; background: conic-gradient(var(--color-accent) var(--progress), var(--color-line) 0); }
+    .home-reference-ring span { display: grid; width: 2.95rem; height: 2.95rem; place-items: center; border-radius: 50%; background: var(--color-surface); font-size: .7rem; font-weight: 700; }
+    .home-hero-copy { position: relative; z-index: 2; min-width: 0; max-width: 48rem; margin: 2rem auto 0; padding: 1.5rem; border: 1px solid var(--color-line); border-radius: 0.75rem; background: var(--color-surface); color: var(--color-paper); text-align: center; }
+    .home-identity { font-size: 1.5rem; font-weight: 700; }
+    .home-hero .home-role { background: transparent; color: var(--color-paper); padding: 0; }
+    .home-hero .home-specialization { color: var(--color-accent); }
+    .home-hero .home-placeholder { color: var(--color-muted); }
+    .home-introduction { max-width: 42rem; margin: 1rem auto 0; color: var(--color-muted); line-height: 2; }
+    .home-actions, .home-hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
+    .home-hero-links { gap: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 500; }
+    .home-hero-links a { color: var(--color-paper); text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 4px; }
+    .home-hero-links a:hover { text-decoration-color: var(--color-accent); }
+    .home-hero .home-button-dark { border-color: var(--color-line); background: transparent; color: var(--color-paper); }
+    .home-hero .home-button-dark:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    @media (max-width: 639px) {
+        .home-hero-stage { height: 22rem; }
+        .home-reference-title { inset-block-start: 20%; font-size: clamp(2.5rem, 11vw, 4rem); }
+        .home-hero-art { width: min(80%, 22rem); }
+        .home-hero-badge { left: 5%; bottom: 1rem; }
+        .home-reference-skills { grid-template-columns: 1fr; }
+        .home-reference-skill { min-height: 5.5rem; }
+        .home-hero-copy { padding: 1.25rem; }
     }
-
-    @media (min-width: 640px) {
-        .home-hero-grid {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        }
-    }
-
-    .home-hero-copy {
-        @apply relative z-10 px-7 py-10 sm:px-5 md:px-8 lg:px-12 lg:py-14;
-        min-width: 0;
-        grid-column: auto;
-    }
-
-    .home-hero-art {
-        @apply relative flex min-h-64 items-center justify-center px-8 pb-10 sm:min-h-[28rem] sm:px-3 sm:pb-0;
-        min-width: 0;
-        grid-column: auto;
-    }
-    .home-hero a:focus-visible, .home-hero button:focus-visible,
     .home-contact a:focus-visible, .home-contact button:focus-visible { outline-color: var(--color-cyan-950); }
     .home-skills a:focus-visible, .home-skills button:focus-visible { outline-color: var(--color-ink); }
     .home-experience a:focus-visible, .home-experience button:focus-visible { outline-color: white; }
