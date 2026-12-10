@@ -11,7 +11,7 @@ class PublicPagesTest extends TestCase
 
     public function test_public_page_shells_render_with_labeled_placeholders(): void
     {
-        $this->get('/')->assertOk()->assertSee('متن معرفی موقت است');
+        $this->get('/')->assertOk()->assertSee('دربارهٔ من')->assertDontSee('متن معرفی موقت است');
         $this->get('/blog')->assertOk()->assertSee('هنوز مقاله‌ای منتشر نشده است.');
         $this->get('/projects')->assertOk()->assertSee('هنوز پروژه‌ای منتشر نشده است.');
     }

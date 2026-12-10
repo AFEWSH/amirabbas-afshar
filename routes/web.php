@@ -12,6 +12,7 @@ use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SiteAssetController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SocialLinkImageController;
 use App\Http\Middleware\SetPublicLocale;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,7 @@ Route::get('/robots.txt', RobotsController::class)->name('robots');
 Route::get('/sharing-image', SiteAssetController::class)->name('site.sharing-image');
 Route::get('/project-images/{image}', ProjectImageController::class)->name('project-images.show');
 Route::get('/blog-images/{post}', BlogImageController::class)->name('blog-images.show');
+Route::get('/social-link-images/{socialLink}', SocialLinkImageController::class)->name('social-link-images.show');
 Route::get('/resume/{language}', ResumeDownloadController::class)->name('resume.download');
 
 foreach (['fa' => '', 'en' => 'en'] as $locale => $prefix) {

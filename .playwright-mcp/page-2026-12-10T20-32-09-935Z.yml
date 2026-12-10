@@ -1,0 +1,533 @@
+- generic [active] [ref=f3e1]:
+  - status [ref=f3e2]:
+    - img "قالب پورتفولیو" [ref=f3e5]
+  - banner [ref=f3e6]:
+    - generic [ref=f3e7]:
+      - link [ref=f3e9] [cursor=pointer]:
+        - /url: https://xtrim.codip.ir/
+        - img "قالب پورتفولیو" [ref=f3e10]
+      - generic [ref=f3e11]:
+        - button "جستجو" [ref=f3e12] [cursor=pointer]:
+          - generic [ref=f3e13]: 
+        - button " 0" [ref=f3e15] [cursor=pointer]:
+          - generic [ref=f3e16]: 
+          - generic [ref=f3e17]: "0"
+        - link "" [ref=f3e18] [cursor=pointer]:
+          - /url: "#cotpl-trigger"
+        - link "" [ref=f3e21] [cursor=pointer]:
+          - /url: https://www.rtl-theme.com/xtrim-wordpress-theme/
+        - button "تغییر تم" [ref=f3e23] [cursor=pointer]:
+          - text: 
+          - generic [ref=f3e24]: 
+  - article [ref=f3e29]:
+    - generic [ref=f3e31]:
+      - generic [ref=f3e36]:
+        - generic:
+          - generic:
+            - generic: C
+            - generic: O
+            - generic: F
+            - generic: F
+            - generic: E
+            - generic: E
+            - generic: S
+            - generic: H
+            - generic: O
+            - generic: P
+            - generic: B
+            - generic: R
+            - generic: A
+            - generic: "N"
+            - generic: D
+            - generic: "-"
+            - generic: P
+            - generic: r
+            - generic: e
+            - generic: m
+            - generic: i
+            - generic: u
+            - generic: m
+            - generic: Q
+            - generic: u
+            - generic: a
+            - generic: l
+            - generic: i
+            - generic: t
+            - generic: "y"
+            - generic: "-"
+        - img "Badge Image" [ref=f3e39]
+      - generic [ref=f3e44]:
+        - generic [ref=f3e45]:
+          - generic [ref=f3e46]: 96%
+          - generic [ref=f3e51]:
+            - heading "Figma & UI/UX Systems" [level=4] [ref=f3e52]
+            - generic [ref=f3e53]: تخصصی
+        - generic [ref=f3e54]:
+          - generic [ref=f3e55]: 92%
+          - generic [ref=f3e60]:
+            - heading "WordPress & Core PHP" [level=4] [ref=f3e61]
+            - generic [ref=f3e62]: توسعه‌دهنده ارشد
+        - generic [ref=f3e63]:
+          - generic [ref=f3e64]: 88%
+          - generic [ref=f3e69]:
+            - heading "Tailwind CSS & Webflow" [level=4] [ref=f3e70]
+            - generic [ref=f3e71]: مسلط
+        - generic [ref=f3e72]:
+          - generic [ref=f3e73]: 85%
+          - generic [ref=f3e78]:
+            - heading "JavaScript & React Framework" [level=4] [ref=f3e79]
+            - generic [ref=f3e80]: پیشرفته
+      - generic [ref=f3e82]:
+        - heading "درباره من" [level=2] [ref=f3e88]
+        - paragraph [ref=f3e92]: با بیش از ۵ سال تجربه در زمینه طراحی و ایده‌پردازی، تمرکز من بر روی برندسازی، طراحی وب و خلق تجربه‌های سه‌بعدی منحصربه‌فرد است.با بیش از ۵ سال تجربه در زمینه طراحی و ایده‌پردازی، تمرکز من بر روی برندسازی، طراحی وب و خلق تجربه‌های سه‌بعدی منحصربه‌فرد است.با بیش از ۵ سال تجربه در زمینه طراحی و ایده‌پردازی، تمرکز من بر روی برندسازی، طراحی وب و خلق تجربه‌های سه‌بعدی منحصربه‌فرد است.با بیش از ۵ سال تجربه در زمینه طراحی و ایده‌پردازی، تمرکز من بر روی برندسازی، طراحی وب و خلق تجربه‌های سه‌بعدی منحصربه‌فرد است.
+        - link "صفحه درباره من" [ref=f3e96] [cursor=pointer]:
+          - /url: "#"
+      - generic [ref=f3e102]:
+        - generic [ref=f3e104]:
+          - generic [ref=f3e105]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e106]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e107]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e108]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e109]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e110]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e111]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e112]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e113]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e114]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e115]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e116]:
+            - img "قالب پورتفولیو"
+        - generic [ref=f3e118]:
+          - generic [ref=f3e119]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e120]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e121]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e122]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e123]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e124]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e125]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e126]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e127]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e128]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e129]:
+            - img "قالب پورتفولیو"
+          - generic [ref=f3e130]:
+            - img "قالب پورتفولیو"
+      - generic [ref=f3e132]:
+        - heading "پروژه های من" [level=2] [ref=f3e138]
+        - generic [ref=f3e142]:
+          - generic [ref=f3e143]:
+            - generic [ref=f3e144]:
+              - generic [ref=f3e145]:
+                - generic [ref=f3e146]: ۰۱
+                - generic [ref=f3e147]:
+                  - text: نمونه کار هنری
+                  - heading "استدیو کومان" [level=3] [ref=f3e148]
+              - link "نمایش نمونه کار" [ref=f3e149] [cursor=pointer]:
+                - /url: "#"
+            - generic [ref=f3e151]:
+              - img "استدیو کومان" [ref=f3e153]
+              - img "استدیو کومان" [ref=f3e155]
+          - generic [ref=f3e156]:
+            - generic [ref=f3e157]:
+              - generic [ref=f3e158]:
+                - generic [ref=f3e159]: ۰۲
+                - generic [ref=f3e160]:
+                  - text: نمونه کار فروشگاهی
+                  - heading "دیجیکالا" [level=3] [ref=f3e161]
+              - link "نمایش نمونه کار" [ref=f3e162] [cursor=pointer]:
+                - /url: "#"
+            - generic [ref=f3e164]:
+              - img "دیجیکالا" [ref=f3e166]
+              - img "دیجیکالا" [ref=f3e168]
+          - generic [ref=f3e169]:
+            - generic [ref=f3e170]:
+              - generic [ref=f3e171]:
+                - generic [ref=f3e172]: ۰۳
+                - generic [ref=f3e173]:
+                  - text: نمونه کار آموزشی
+                  - heading "کدیپ" [level=3] [ref=f3e174]
+              - link "نمایش نمونه کار" [ref=f3e175] [cursor=pointer]:
+                - /url: "#"
+            - generic [ref=f3e177]:
+              - img "کدیپ" [ref=f3e179]
+              - img "کدیپ" [ref=f3e181]
+      - heading "سرویس های من" [level=2] [ref=f3e188]
+      - generic [ref=f3e194]:
+        - link "01 طراحی رابط کاربری (UI/UX) طراحی اختصاصی صفحات وب و اپلیکیشن با متدهای روز، فیگما و پروتوتایپ تعاملی. شروع از ۱۵ میلیون" [ref=f3e195] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f3e196]: "01"
+          - generic [ref=f3e197]:
+            - heading "طراحی رابط کاربری (UI/UX)" [level=3] [ref=f3e198]
+            - paragraph [ref=f3e199]: طراحی اختصاصی صفحات وب و اپلیکیشن با متدهای روز، فیگما و پروتوتایپ تعاملی.
+          - generic [ref=f3e200]: شروع از ۱۵ میلیون
+        - link "02 توسعه وب‌سایت وردپرس برنامه‌نویسی قالب و ماژول‌های اختصاصی با نهایت سرعت لود، امنیت بالا و بهینه‌سازی سئو. شروع از ۲۵ میلیون" [ref=f3e202] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f3e203]: "02"
+          - generic [ref=f3e204]:
+            - heading "توسعه وب‌سایت وردپرس" [level=3] [ref=f3e205]
+            - paragraph [ref=f3e206]: برنامه‌نویسی قالب و ماژول‌های اختصاصی با نهایت سرعت لود، امنیت بالا و بهینه‌سازی سئو.
+          - generic [ref=f3e207]: شروع از ۲۵ میلیون
+        - link "03 مدلسازی سه‌بعدی و موشن طراحی و متحرک‌سازی المان‌ها و کاراکترهای سه‌بعدی جذاب برای ارتقای هویت بصری برند. شروع از ۲۰ میلیون" [ref=f3e209] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f3e210]: "03"
+          - generic [ref=f3e211]:
+            - heading "مدلسازی سه‌بعدی و موشن" [level=3] [ref=f3e212]
+            - paragraph [ref=f3e213]: طراحی و متحرک‌سازی المان‌ها و کاراکترهای سه‌بعدی جذاب برای ارتقای هویت بصری برند.
+          - generic [ref=f3e214]: شروع از ۲۰ میلیون
+      - generic [ref=f3e221]:
+        - generic [ref=f3e222]: ما به خلق
+        - generic [ref=f3e223]:
+          - generic [ref=f3e224]: ر
+          - text: "|"
+        - generic [ref=f3e225]: علاقمندیم.
+      - heading "تجربه های من" [level=2] [ref=f3e232]
+      - generic [ref=f3e238]:
+        - generic [ref=f3e240]:
+          - generic [ref=f3e241]: ۱۴۰۲ - اکنون
+          - heading "توسعه‌دهنده ارشد فرانت‌اند" [level=3] [ref=f3e242]
+          - generic [ref=f3e243]: آژانس دیجیتال نواندیشان
+          - generic [ref=f3e244]: • طراحی و پیاده‌سازی رابط کاربری با React و Vue• همکاری در تیم اسکرام و محصول
+        - generic [ref=f3e246]:
+          - generic [ref=f3e247]: ۱۳۹۹ - ۱۴۰۲
+          - heading "کارشناس وردپرس" [level=3] [ref=f3e248]
+          - generic [ref=f3e249]: شرکت خدمات وب سپهر
+          - generic [ref=f3e250]: • توسعه قالب‌های اختصاصی و پلاگین‌های تجاری• عیب‌یابی و بهبود امنیت وب‌سایت‌ها
+        - generic [ref=f3e252]:
+          - generic [ref=f3e253]: ۱۳۹۹ - ۱۴۰۲
+          - heading "کارشناس وردپرس" [level=3] [ref=f3e254]
+          - generic [ref=f3e255]: شرکت خدمات وب سپهر
+          - generic [ref=f3e256]: • توسعه قالب‌های اختصاصی و پلاگین‌های تجاری• عیب‌یابی و بهبود امنیت وب‌سایت‌ها
+        - generic [ref=f3e258]:
+          - generic [ref=f3e259]: ۱۳۹۹ - ۱۴۰۲
+          - heading "کارشناس وردپرس" [level=3] [ref=f3e260]
+          - generic [ref=f3e261]: شرکت خدمات وب سپهر
+          - generic [ref=f3e262]: • توسعه قالب‌های اختصاصی و پلاگین‌های تجاری• عیب‌یابی و بهبود امنیت وب‌سایت‌ها
+      - generic [ref=f3e263]:
+        - heading "شبکه اجتماعی من" [level=2] [ref=f3e269]
+        - generic [ref=f3e275]:
+          - generic [ref=f3e276]:
+            - generic [ref=f3e277]:
+              - generic [ref=f3e278]:
+                - img "Ali" [ref=f3e280]
+                - generic [ref=f3e281]:
+                  - generic [ref=f3e282]:
+                    - generic [ref=f3e283]: Ali
+                    - img "Verified" [ref=f3e285]
+                  - generic [ref=f3e287]: Iran
+              - button "Options" [ref=f3e288] [cursor=pointer]:
+                - generic [ref=f3e289]: 
+            - generic [ref=f3e290] [cursor=pointer]:
+              - img "Instagram Post Image" [ref=f3e291]
+              - generic: 
+            - generic [ref=f3e292]:
+              - generic [ref=f3e293]:
+                - button "Like" [ref=f3e294] [cursor=pointer]:
+                  - generic [ref=f3e295]: 
+                - button "Comment" [ref=f3e296] [cursor=pointer]:
+                  - generic [ref=f3e297]: 
+                - button "Share" [ref=f3e298] [cursor=pointer]:
+                  - generic [ref=f3e299]: 
+              - button "Save" [ref=f3e300] [cursor=pointer]:
+                - generic [ref=f3e301]: 
+            - generic [ref=f3e302]:
+              - generic [ref=f3e303]: ۱,۴۲۰ پسندیدن
+              - paragraph [ref=f3e304]: Ali چطور صدای پادکست رو حرفه‌ای کنیم؟ رازهای طلایی ادیت صدا...
+          - generic [ref=f3e305]:
+            - generic [ref=f3e306]:
+              - generic [ref=f3e307]:
+                - img "Ali" [ref=f3e309]
+                - generic [ref=f3e310]:
+                  - generic [ref=f3e311]:
+                    - generic [ref=f3e312]: Ali
+                    - img "Verified" [ref=f3e314]
+                  - generic [ref=f3e316]: Iran
+              - button "Options" [ref=f3e317] [cursor=pointer]:
+                - generic [ref=f3e318]: 
+            - generic [ref=f3e319] [cursor=pointer]:
+              - img "Instagram Post Image" [ref=f3e320]
+              - generic: 
+            - generic [ref=f3e321]:
+              - generic [ref=f3e322]:
+                - button "Like" [ref=f3e323] [cursor=pointer]:
+                  - generic [ref=f3e324]: 
+                - button "Comment" [ref=f3e325] [cursor=pointer]:
+                  - generic [ref=f3e326]: 
+                - button "Share" [ref=f3e327] [cursor=pointer]:
+                  - generic [ref=f3e328]: 
+              - button "Save" [ref=f3e329] [cursor=pointer]:
+                - generic [ref=f3e330]: 
+            - generic [ref=f3e331]:
+              - generic [ref=f3e332]: ۴k پسندیدن
+              - paragraph [ref=f3e333]: Ali چطور اولین پادکست رو شروع کنیم؟ از صفر تا صدِ نقشه راه...
+          - generic [ref=f3e334]:
+            - generic [ref=f3e335]:
+              - generic [ref=f3e336]:
+                - img "Ali" [ref=f3e338]
+                - generic [ref=f3e339]:
+                  - generic [ref=f3e340]:
+                    - generic [ref=f3e341]: Ali
+                    - img "Verified" [ref=f3e343]
+                  - generic [ref=f3e345]: Iran
+              - button "Options" [ref=f3e346] [cursor=pointer]:
+                - generic [ref=f3e347]: 
+            - generic [ref=f3e348] [cursor=pointer]:
+              - img "Instagram Post Image" [ref=f3e349]
+              - generic: 
+            - generic [ref=f3e350]:
+              - generic [ref=f3e351]:
+                - button "Like" [ref=f3e352] [cursor=pointer]:
+                  - generic [ref=f3e353]: 
+                - button "Comment" [ref=f3e354] [cursor=pointer]:
+                  - generic [ref=f3e355]: 
+                - button "Share" [ref=f3e356] [cursor=pointer]:
+                  - generic [ref=f3e357]: 
+              - button "Save" [ref=f3e358] [cursor=pointer]:
+                - generic [ref=f3e359]: 
+            - generic [ref=f3e360]:
+              - generic [ref=f3e361]: ۱۵K پسندیدن
+              - paragraph [ref=f3e362]: Ali چطور اولین پادکست رو شروع کنیم؟ از صفر تا صدِ نقشه راه...
+      - heading "دوره های من" [level=2] [ref=f3e369]
+      - generic [ref=f3e375]:
+        - article [ref=f3e376]:
+          - generic [ref=f3e377]:
+            - generic [ref=f3e378]:
+              - generic [ref=f3e379]: "%6"
+              - generic [ref=f3e380]: دوره ها
+              - link [ref=f3e381] [cursor=pointer]:
+                - /url: https://xtrim.codip.ir/product/php/
+            - generic [ref=f3e382]:
+              - heading [level=3] [ref=f3e383]:
+                - link "دوره طراحی سایت پیشرفته PHP" [ref=f3e384] [cursor=pointer]:
+                  - /url: https://xtrim.codip.ir/product/php/
+              - generic [ref=f3e385]:
+                - generic [ref=f3e386]:
+                  - generic [aria-hidden] [ref=f3e387]: 
+                  - generic [ref=f3e388]: مبتدی تا حرفه ای سطح آموزش
+                - generic [ref=f3e389]:
+                  - generic [aria-hidden] [ref=f3e390]: 
+                  - generic [ref=f3e391]: ۳ ماه طول دوره
+              - generic [ref=f3e393]:
+                - img "علی زنگنه" [ref=f3e394]
+                - generic [ref=f3e395]: علی زنگنه
+              - generic [ref=f3e396]:
+                - generic [ref=f3e397]: هزینه ثبت‌نام
+                - generic [ref=f3e398]:
+                  - generic [ref=f3e399]:
+                    - generic [ref=f3e400]: "%6"
+                    - generic [ref=f3e401]: 1,386,000
+                  - generic [ref=f3e402]: 1,300,000
+              - generic [ref=f3e405]:
+                - link "مشاهده دوره" [ref=f3e406] [cursor=pointer]:
+                  - /url: https://xtrim.codip.ir/product/php/
+                  - generic [aria-hidden] [ref=f3e408]: 
+                - link "افزودن به سبد خرید" [ref=f3e409] [cursor=pointer]:
+                  - /url: /modern/?add-to-cart=3665
+                  - generic [aria-hidden] [ref=f3e410]: 
+        - article [ref=f3e411]:
+          - generic [ref=f3e412]:
+            - generic [ref=f3e413]:
+              - generic [ref=f3e414]: "%6"
+              - generic [ref=f3e415]: دوره ها
+              - link [ref=f3e416] [cursor=pointer]:
+                - /url: https://xtrim.codip.ir/product/ele-expert/
+            - generic [ref=f3e417]:
+              - heading [level=3] [ref=f3e418]:
+                - link "دوره طراحی سایت پیشرفته" [ref=f3e419] [cursor=pointer]:
+                  - /url: https://xtrim.codip.ir/product/ele-expert/
+              - generic [ref=f3e420]:
+                - generic [ref=f3e421]:
+                  - generic [aria-hidden] [ref=f3e422]: 
+                  - generic [ref=f3e423]: مبتدی تا حرفه ای سطح آموزش
+                - generic [ref=f3e424]:
+                  - generic [aria-hidden] [ref=f3e425]: 
+                  - generic [ref=f3e426]: ۳ ماه طول دوره
+              - generic [ref=f3e428]:
+                - img "علی زنگنه" [ref=f3e429]
+                - generic [ref=f3e430]: علی زنگنه
+              - generic [ref=f3e431]:
+                - generic [ref=f3e432]: هزینه ثبت‌نام
+                - generic [ref=f3e433]:
+                  - generic [ref=f3e434]:
+                    - generic [ref=f3e435]: "%6"
+                    - generic [ref=f3e436]: 1,386,000
+                  - generic [ref=f3e437]: 1,300,000
+              - generic [ref=f3e440]:
+                - link "مشاهده دوره" [ref=f3e441] [cursor=pointer]:
+                  - /url: https://xtrim.codip.ir/product/ele-expert/
+                  - generic [aria-hidden] [ref=f3e443]: 
+                - link "افزودن به سبد خرید" [ref=f3e444] [cursor=pointer]:
+                  - /url: /modern/?add-to-cart=3054
+                  - generic [aria-hidden] [ref=f3e445]: 
+        - article [ref=f3e446]:
+          - generic [ref=f3e447]:
+            - generic [ref=f3e448]:
+              - generic [ref=f3e449]: دوره ها
+              - link [ref=f3e450] [cursor=pointer]:
+                - /url: https://xtrim.codip.ir/product/wp-course/
+            - generic [ref=f3e451]:
+              - heading [level=3] [ref=f3e452]:
+                - link "آموزش برنامه نویسی وردپرس؛ طراحی قالب و افزونه" [ref=f3e453] [cursor=pointer]:
+                  - /url: https://xtrim.codip.ir/product/wp-course/
+              - generic [ref=f3e454]:
+                - generic [ref=f3e455]: هزینه ثبت‌نام
+                - generic [ref=f3e456]: 30,000,000
+              - generic [ref=f3e460]:
+                - link "مشاهده دوره" [ref=f3e461] [cursor=pointer]:
+                  - /url: https://xtrim.codip.ir/product/wp-course/
+                  - generic [aria-hidden] [ref=f3e463]: 
+                - link "افزودن به سبد خرید" [ref=f3e464] [cursor=pointer]:
+                  - /url: /modern/?add-to-cart=1788
+                  - generic [aria-hidden] [ref=f3e465]: 
+      - generic [ref=f3e471]:
+        - article [ref=f3e472]:
+          - generic [ref=f3e473]:
+            - img "طراحی رابط کاربری مدرن" [ref=f3e474]
+            - generic [ref=f3e476]:
+              - heading "طراحی رابط کاربری مدرن" [level=3] [ref=f3e477]
+              - paragraph [ref=f3e478]: مشاهده نمونه‌کارهای اختصاصی
+            - generic [ref=f3e479]: ویژه
+            - link "طراحی رابط کاربری مدرن" [ref=f3e480] [cursor=pointer]:
+              - /url: "#"
+          - link "مشاهده" [ref=f3e481] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f3e483]: 
+        - article [ref=f3e484]:
+          - generic [ref=f3e485]:
+            - img "طراحی رابط کاربری مدرن" [ref=f3e486]
+            - generic [ref=f3e488]:
+              - heading "طراحی رابط کاربری مدرن" [level=3] [ref=f3e489]
+              - paragraph [ref=f3e490]: مشاهده نمونه‌کارهای اختصاصی
+            - generic [ref=f3e491]: ویژه
+            - link "طراحی رابط کاربری مدرن" [ref=f3e492] [cursor=pointer]:
+              - /url: "#"
+          - link "مشاهده" [ref=f3e493] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f3e495]: 
+      - heading "نوشته های شخصی من" [level=2] [ref=f3e502]
+      - generic [ref=f3e508]:
+        - article [ref=f3e509]:
+          - generic [ref=f3e510]:
+            - img "فیگما (Figma) چیست؟" [ref=f3e511]
+            - generic [ref=f3e512]: مقالات
+            - generic [ref=f3e514]:
+              - generic [aria-hidden] [ref=f3e515]: 
+              - heading [level=4] [ref=f3e516]:
+                - link "فیگما (Figma) چیست؟" [ref=f3e517] [cursor=pointer]:
+                  - /url: https://xtrim.codip.ir/%d9%81%db%8c%da%af%d9%85%d8%a7-figma-%da%86%db%8c%d8%b3%d8%aa%d8%9f/
+          - link "مشاهده نمونه" [ref=f3e518] [cursor=pointer]:
+            - /url: https://xtrim.codip.ir/%d9%81%db%8c%da%af%d9%85%d8%a7-figma-%da%86%db%8c%d8%b3%d8%aa%d8%9f/
+            - generic [aria-hidden] [ref=f3e520]: 
+        - text:    
+      - generic [ref=f3e521]:
+        - heading "نوشته های شخصی من" [level=2] [ref=f3e527]
+        - generic [ref=f3e532]:
+          - generic [ref=f3e533]:
+            - button [expanded] [ref=f3e534] [cursor=pointer]:
+              - generic [ref=f3e535]:
+                - generic: "01"
+                - heading "زمان تحویل یک پروژه به طور معمول چقدر است؟" [level=3] [ref=f3e536]
+            - generic [ref=f3e539]: بسته به پیچیدگی پروژه، طراحی‌های ساده بین ۲ الی ۳ هفته و پروژه‌های جامع‌تر بین ۱ الی ۲ ماه زمان خواهند برد.
+          - button "02 آیا بر روی کدهای از پیش طراحی شده کار می‌کنید؟" [ref=f3e542] [cursor=pointer]:
+            - generic [ref=f3e543]:
+              - generic [ref=f3e544]: "02"
+              - heading "آیا بر روی کدهای از پیش طراحی شده کار می‌کنید؟" [level=3] [ref=f3e545]
+      - generic [ref=f3e549]:
+        - generic [ref=f3e552]:
+          - generic [ref=f3e553]:
+            - generic [ref=f3e554]: در دسترس برای همکاری آزاد
+            - heading "ایده بزرگی در سر دارید؟ بیایید باهم بسازیمش!" [level=2] [ref=f3e557]
+            - paragraph [ref=f3e558]: آماده ارائه مشاوره رایگان و برآورد زمان‌بندی دقیق برای استارتاپ‌ها.
+          - link "شروع گفت‌وگو" [ref=f3e560] [cursor=pointer]:
+            - /url: https://t.me/...
+            - generic [aria-hidden] [ref=f3e562]: 
+        - generic [ref=f3e565]:
+          - link "اینستاگرام ما @xtrim" [ref=f3e566] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f3e568]: 
+            - generic [ref=f3e569]:
+              - generic [ref=f3e570]: اینستاگرام ما
+              - generic [ref=f3e571]: "@xtrim"
+            - generic [aria-hidden] [ref=f3e572]: 
+          - link "کانال تلگرام ما @xtrim_channel" [ref=f3e573] [cursor=pointer]:
+            - /url: "#"
+            - generic [aria-hidden] [ref=f3e575]: 
+            - generic [ref=f3e576]:
+              - generic [ref=f3e577]: کانال تلگرام ما
+              - generic [ref=f3e578]: "@xtrim_channel"
+            - generic [aria-hidden] [ref=f3e579]: 
+  - contentinfo [ref=f3e580]:
+    - contentinfo [ref=f3e582]:
+      - generic [ref=f3e583]:
+        - generic [ref=f3e584]:
+          - generic [ref=f3e585]:
+            - link [ref=f3e587] [cursor=pointer]:
+              - /url: https://xtrim.codip.ir/
+              - img "قالب پورتفولیو" [ref=f3e588]
+            - paragraph [ref=f3e590]: اکستریم فراتر از یک قالب وردپرس است؛ بستری حرفه‌ای برای نمایش خلاقیت، پروژه‌ها و دستاوردهای شما. این قالب با تمرکز بر طراحی مدرن، عملکرد سریع و تجربه کاربری روان توسعه یافته تا افراد، فریلنسرها، آژانس‌ها و شرکت‌ها بتوانند نمونه‌کارهای خود را به شکلی جذاب و تاثیرگذار ارائه کنند. در اکستریم باور داریم که هر پروژه داستانی برای روایت دارد و هدف ما فراهم کردن ابزارهایی است که این داستان را حرفه‌ای، زیبا و ماندگار به نمایش بگذارند.
+          - generic [ref=f3e592]:
+            - link [ref=f3e595] [cursor=pointer]:
+              - /url: ""
+            - link [ref=f3e598] [cursor=pointer]:
+              - /url: ""
+        - generic [ref=f3e600]:
+          - link "" [ref=f3e601] [cursor=pointer]:
+            - /url: https://xtrim.codip.ir/main-demo/
+          - link "" [ref=f3e603] [cursor=pointer]:
+            - /url: https://xtrim.codip.ir/main-demo/
+          - link "" [ref=f3e605] [cursor=pointer]:
+            - /url: https://xtrim.codip.ir/main-demo/
+          - link "" [ref=f3e607] [cursor=pointer]:
+            - /url: https://xtrim.codip.ir/main-demo/
+        - generic [ref=f3e610]:
+          - paragraph [ref=f3e611]: © ۱۴۰۵ قالب پورتفولیو
+          - paragraph [ref=f3e612]: طراحی شده با قالب اکستریم 💜 V 2.0.9
+  - list [ref=f3e614]:
+    - listitem [ref=f3e615]:
+      - link " منو" [ref=f3e616] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=f3e617]: 
+        - generic [ref=f3e619]: منو
+    - listitem [ref=f3e620]:
+      - link " خرید قالب" [ref=f3e621] [cursor=pointer]:
+        - /url: https://www.rtl-theme.com/xtrim-wordpress-theme/
+        - generic [ref=f3e622]: 
+        - generic [ref=f3e624]: خرید قالب
+    - listitem [ref=f3e625]:
+      - link "" [ref=f3e626] [cursor=pointer]:
+        - /url: https://xtrim.codip.ir/
+    - listitem [ref=f3e629]:
+      - link " نسخه آخر" [ref=f3e630] [cursor=pointer]:
+        - /url: https://www.rtl-theme.com/xtrim-wordpress-theme/
+        - generic [ref=f3e631]: 
+        - generic [ref=f3e633]: نسخه آخر
+    - listitem [ref=f3e634]:
+      - link " پروفایل" [ref=f3e635] [cursor=pointer]:
+        - /url: "#cotpl-trigger"
+        - generic [ref=f3e636]: 
+        - generic [ref=f3e638]: پروفایل
+  - button "Contact Menu" [ref=f3e641] [cursor=pointer]:
+    - generic [ref=f3e642]: 
+    - generic: 
+  - button "شروع گفتگو" [ref=f3e645] [cursor=pointer]
+  - generic [ref=f3e649]: mobile

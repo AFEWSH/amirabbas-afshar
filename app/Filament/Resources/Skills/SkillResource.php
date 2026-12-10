@@ -38,6 +38,13 @@ class SkillResource extends Resource
                     'intermediate' => 'Intermediate',
                     'advanced' => 'Advanced',
                 ])->required(),
+                TextInput::make('percentage')
+                    ->label('Percentage')
+                    ->integer()
+                    ->minValue(0)
+                    ->maxValue(100)
+                    ->suffix('%')
+                    ->helperText('Optional. Shown on the homepage skill card.'),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
                 Toggle::make('is_visible')->label('Visible on site')->default(false),
             ]);
@@ -50,6 +57,7 @@ class SkillResource extends Resource
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('category.name')->label('Category')->sortable(),
                 TextColumn::make('proficiency')->badge()->formatStateUsing(fn (string $state): string => ucfirst($state)),
+                TextColumn::make('percentage')->suffix('%'),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_visible')->boolean(),
             ])

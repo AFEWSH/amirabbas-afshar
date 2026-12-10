@@ -1,0 +1,320 @@
+- generic [active] [ref=f4e1]:
+  - link "پرش به محتوا" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f4e3]:
+    - navigation "ناوبری اصلی" [ref=f4e4]:
+      - link [ref=f4e5] [cursor=pointer]:
+        - /url: http://127.0.0.1:8497
+        - img "پیش‌نمایش نمونه‌کار" [ref=f4e6]
+      - generic [ref=f4e7]:
+        - button "حالت روشن" [ref=f4e8] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f4e9]: ☀
+        - button "فهرست" [ref=f4e10]
+  - main [ref=f4e13]:
+    - region "پیش‌نمایش نمونه‌کار" [ref=f4e14]:
+      - heading "پیش‌نمایش نمونه‌کار" [level=1] [ref=f4e15]
+      - list "مهارت‌ها" [ref=f4e17]:
+        - listitem [ref=f4e18]:
+          - generic [ref=f4e19]:
+            - strong [ref=f4e20]: لاراول
+            - generic [ref=f4e21]: پیشرفته
+    - generic [ref=f4e22]:
+      - region "دربارهٔ من" [ref=f4e23]:
+        - generic [ref=f4e24]:
+          - heading "دربارهٔ من" [level=2] [ref=f4e25]
+          - paragraph [ref=f4e27]: این بند آزمایشی برای بررسی خوانایی و طول خطوط در بخش معرفی نوشته شده است.
+          - link "سوابق کاری" [ref=f4e28] [cursor=pointer]:
+            - /url: "#experience"
+            - text: سوابق کاری
+            - generic [aria-hidden] [ref=f4e29]: ↓
+          - generic "رزومه‌ها" [ref=f4e30]:
+            - link "دریافت رزومه" [ref=f4e31] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/resume/fa
+              - text: دریافت رزومه ↓
+      - region "پروژه‌ها" [ref=f4e32]:
+        - generic [ref=f4e33]:
+          - generic [ref=f4e34]:
+            - paragraph [ref=f4e35]: کارهای منتخب
+            - heading "پروژه‌ها" [level=2] [ref=f4e36]
+            - paragraph [ref=f4e37]: چند پروژهٔ منتخب
+          - link "همهٔ پروژه‌ها" [ref=f4e38] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/projects
+            - text: همهٔ پروژه‌ها
+            - generic [aria-hidden] [ref=f4e39]: ←
+        - generic [ref=f4e40]:
+          - article [ref=f4e41]:
+            - img "تصویر پروژهٔ نمایشی 1" [ref=f4e43]
+            - generic [ref=f4e44]:
+              - heading [level=3] [ref=f4e45]:
+                - link "پروژهٔ نمایشی 1" [ref=f4e46] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8497/projects/review-project-1
+              - paragraph [ref=f4e47]: پیش‌نمایش کارت پروژه همراه با تصویر و لینک صفحهٔ جزئیات.
+              - generic [aria-hidden]:
+                - text: مشاهده پروژه
+                - generic: ↗
+          - article [ref=f4e48]:
+            - img "تصویر پروژهٔ نمایشی 2" [ref=f4e50]
+            - generic [ref=f4e51]:
+              - heading [level=3] [ref=f4e52]:
+                - link "پروژهٔ نمایشی 2" [ref=f4e53] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8497/projects/review-project-2
+              - paragraph [ref=f4e54]: پیش‌نمایش کارت پروژه همراه با تصویر و لینک صفحهٔ جزئیات.
+              - generic [aria-hidden]:
+                - text: مشاهده پروژه
+                - generic: ↗
+          - article [ref=f4e55]:
+            - img "تصویر پروژهٔ نمایشی 3" [ref=f4e57]
+            - generic [ref=f4e58]:
+              - heading [level=3] [ref=f4e59]:
+                - link "پروژهٔ نمایشی 3" [ref=f4e60] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8497/projects/review-project-3
+              - paragraph [ref=f4e61]: پیش‌نمایش کارت پروژه همراه با تصویر و لینک صفحهٔ جزئیات.
+              - generic [aria-hidden]:
+                - text: مشاهده پروژه
+                - generic: ↗
+      - region "سرویس‌های من" [ref=f4e62]:
+        - heading "سرویس‌های من" [level=2] [ref=f4e64]
+        - generic [ref=f4e65]:
+          - article [ref=f4e66]:
+            - link "خدمت نمایشی 1 توضیح آزمایشی برای بررسی چیدمان خدمات. مدت زمان پیاده‌سازی · دو هفته قیمت توافقی" [ref=f4e67] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/services#service-1
+              - generic [aria-hidden] [ref=f4e68]: "01"
+              - generic [ref=f4e69]:
+                - heading "خدمت نمایشی 1" [level=3] [ref=f4e70]
+                - paragraph [ref=f4e71]: توضیح آزمایشی برای بررسی چیدمان خدمات.
+                - paragraph [ref=f4e72]: مدت زمان پیاده‌سازی · دو هفته
+              - generic [ref=f4e73]:
+                - generic [ref=f4e74]: قیمت
+                - text: توافقی
+          - article [ref=f4e75]:
+            - link "خدمت نمایشی 2 توضیح آزمایشی برای بررسی چیدمان خدمات. مدت زمان پیاده‌سازی · دو هفته قیمت توافقی" [ref=f4e76] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/services#service-2
+              - generic [aria-hidden] [ref=f4e77]: "02"
+              - generic [ref=f4e78]:
+                - heading "خدمت نمایشی 2" [level=3] [ref=f4e79]
+                - paragraph [ref=f4e80]: توضیح آزمایشی برای بررسی چیدمان خدمات.
+                - paragraph [ref=f4e81]: مدت زمان پیاده‌سازی · دو هفته
+              - generic [ref=f4e82]:
+                - generic [ref=f4e83]: قیمت
+                - text: توافقی
+          - article [ref=f4e84]:
+            - link "خدمت نمایشی 3 توضیح آزمایشی برای بررسی چیدمان خدمات. مدت زمان پیاده‌سازی · دو هفته قیمت توافقی" [ref=f4e85] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/services#service-3
+              - generic [aria-hidden] [ref=f4e86]: "03"
+              - generic [ref=f4e87]:
+                - heading "خدمت نمایشی 3" [level=3] [ref=f4e88]
+                - paragraph [ref=f4e89]: توضیح آزمایشی برای بررسی چیدمان خدمات.
+                - paragraph [ref=f4e90]: مدت زمان پیاده‌سازی · دو هفته
+              - generic [ref=f4e91]:
+                - generic [ref=f4e92]: قیمت
+                - text: توافقی
+        - link "همه خدمات" [ref=f4e93] [cursor=pointer]:
+          - /url: http://127.0.0.1:8497/services
+      - complementary [ref=f4e94]:
+        - paragraph [ref=f4e95]: ما به خلق علاقه‌مندیم.
+        - paragraph [aria-hidden] [ref=f4e96]:
+          - text: ما به خلق
+          - generic [ref=f4e97]: رابط‌های کاربری مدرن
+          - text: علاقه‌مندیم.
+      - region "سوابق کاری" [ref=f4e100]:
+        - heading "سوابق کاری" [level=2] [ref=f4e103]
+        - generic [ref=f4e105]:
+          - article [ref=f4e106]:
+            - generic [ref=f4e111]:
+              - paragraph [ref=f4e112]: دسامبر 2025
+              - heading "نقش نمایشی 1" [level=3] [ref=f4e113]
+              - paragraph [ref=f4e114]: سازمان نمایشی
+              - paragraph [ref=f4e115]: شرح تجربهٔ آزمایشی برای بازبینی چیدمان.
+          - article [ref=f4e116]:
+            - generic [ref=f4e121]:
+              - paragraph [ref=f4e122]: دسامبر 2024
+              - heading "نقش نمایشی 2" [level=3] [ref=f4e123]
+              - paragraph [ref=f4e124]: سازمان نمایشی
+              - paragraph [ref=f4e125]: شرح تجربهٔ آزمایشی برای بازبینی چیدمان.
+          - article [ref=f4e126]:
+            - generic [ref=f4e131]:
+              - paragraph [ref=f4e132]: دسامبر 2023
+              - heading "نقش نمایشی 3" [level=3] [ref=f4e133]
+              - paragraph [ref=f4e134]: سازمان نمایشی
+              - paragraph [ref=f4e135]: شرح تجربهٔ آزمایشی برای بازبینی چیدمان.
+      - region "شبکهٔ اجتماعی من" [ref=f4e136]:
+        - generic [ref=f4e137]:
+          - heading "شبکهٔ اجتماعی من" [level=2] [ref=f4e138]
+          - paragraph [ref=f4e139]: در شبکه‌های اجتماعی همراهم باشید
+        - generic [ref=f4e140]:
+          - link "example.test گیت‌هاب پیش‌نمایش نمونه‌کار توسعه‌دهندهٔ نرم‌افزار" [ref=f4e141] [cursor=pointer]:
+            - /url: https://example.test/preview
+            - generic [ref=f4e143]:
+              - generic [ref=f4e144]:
+                - generic [ref=f4e147]: example.test
+                - generic [aria-hidden] [ref=f4e148]: •••
+              - paragraph [ref=f4e152]: گیت‌هاب
+              - paragraph [ref=f4e153]: پیش‌نمایش نمونه‌کار
+              - paragraph [ref=f4e154]: توسعه‌دهندهٔ نرم‌افزار
+              - generic [aria-hidden] [ref=f4e155]: دنبال کنید ↗
+          - link "instagram.com اینستاگرام پیش‌نمایش نمونه‌کار توسعه‌دهندهٔ نرم‌افزار" [ref=f4e156] [cursor=pointer]:
+            - /url: https://instagram.com/portfolio_fixture
+            - generic [ref=f4e158]:
+              - generic [ref=f4e159]:
+                - generic [ref=f4e164]: instagram.com
+                - generic [aria-hidden] [ref=f4e165]: •••
+              - paragraph [ref=f4e167]: اینستاگرام
+              - paragraph [ref=f4e168]: پیش‌نمایش نمونه‌کار
+              - paragraph [ref=f4e169]: توسعه‌دهندهٔ نرم‌افزار
+              - generic [aria-hidden] [ref=f4e170]: دنبال کنید ↗
+          - link "t.me تلگرام پیش‌نمایش نمونه‌کار توسعه‌دهندهٔ نرم‌افزار" [ref=f4e171] [cursor=pointer]:
+            - /url: https://t.me/portfolio_fixture
+            - generic [ref=f4e173]:
+              - generic [ref=f4e174]:
+                - generic [ref=f4e177]: t.me
+                - generic [aria-hidden] [ref=f4e178]: •••
+              - paragraph [ref=f4e182]: تلگرام
+              - paragraph [ref=f4e183]: پیش‌نمایش نمونه‌کار
+              - paragraph [ref=f4e184]: توسعه‌دهندهٔ نرم‌افزار
+              - generic [aria-hidden] [ref=f4e185]: دنبال کنید ↗
+          - link "linkedin.com لینکدین پیش‌نمایش نمونه‌کار توسعه‌دهندهٔ نرم‌افزار" [ref=f4e186] [cursor=pointer]:
+            - /url: https://linkedin.com/in/portfolio_fixture
+            - generic [ref=f4e188]:
+              - generic [ref=f4e189]:
+                - generic [ref=f4e192]: linkedin.com
+                - generic [aria-hidden] [ref=f4e193]: •••
+              - paragraph [ref=f4e197]: لینکدین
+              - paragraph [ref=f4e198]: پیش‌نمایش نمونه‌کار
+              - paragraph [ref=f4e199]: توسعه‌دهندهٔ نرم‌افزار
+              - generic [aria-hidden] [ref=f4e200]: دنبال کنید ↗
+        - generic [ref=f4e201]:
+          - button "شبکهٔ قبلی" [ref=f4e202] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f4e203]: ←
+          - link "دنبال کنید" [ref=f4e204] [cursor=pointer]:
+            - /url: https://instagram.com/portfolio_fixture
+            - text: دنبال کنید
+            - generic [aria-hidden] [ref=f4e205]: ↗
+          - button "شبکهٔ بعدی" [ref=f4e206] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f4e207]: →
+      - region "آخرین مقاله‌ها" [ref=f4e208]:
+        - heading "آخرین مقاله‌ها" [level=2] [ref=f4e210]
+        - generic [ref=f4e211]:
+          - article [ref=f4e212]:
+            - link [ref=f4e213] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/blog/review-article-1
+              - generic [ref=f4e214]:
+                - generic [aria-hidden] [ref=f4e215]: مقاله
+                - heading "نوشتهٔ نمایشی 1" [level=3] [ref=f4e216]:
+                  - generic [aria-hidden] [ref=f4e217]: +
+                  - text: نوشتهٔ نمایشی 1
+              - generic [aria-hidden] [ref=f4e218]:
+                - text: ↖
+                - generic: مشاهدهٔ مقاله
+          - article [ref=f4e219]:
+            - link [ref=f4e220] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/blog/review-article-2
+              - generic [ref=f4e221]:
+                - generic [aria-hidden] [ref=f4e222]: مقاله
+                - heading "نوشتهٔ نمایشی 2" [level=3] [ref=f4e223]:
+                  - generic [aria-hidden] [ref=f4e224]: +
+                  - text: نوشتهٔ نمایشی 2
+              - generic [aria-hidden] [ref=f4e225]:
+                - text: ↖
+                - generic: مشاهدهٔ مقاله
+          - article [ref=f4e226]:
+            - link [ref=f4e227] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/blog/review-article-3
+              - generic [ref=f4e228]:
+                - generic [aria-hidden] [ref=f4e229]: مقاله
+                - heading "نوشتهٔ نمایشی 3" [level=3] [ref=f4e230]:
+                  - generic [aria-hidden] [ref=f4e231]: +
+                  - text: نوشتهٔ نمایشی 3
+              - generic [aria-hidden] [ref=f4e232]:
+                - text: ↖
+                - generic: مشاهدهٔ مقاله
+      - region "سوالات متداول" [ref=f4e233]:
+        - heading "سوالات متداول" [level=2] [ref=f4e235]
+        - generic [ref=f4e236]:
+          - group [ref=f4e237]:
+            - generic "پرسش نمایشی 1؟" [ref=f4e238] [cursor=pointer]:
+              - generic [ref=f4e239]:
+                - generic [ref=f4e240]: "01"
+                - generic [ref=f4e241]: پرسش نمایشی 1؟
+            - paragraph [ref=f4e245]: این پاسخ آزمایشی برای سنجش رفتار باز و بسته شدن استفاده می‌شود.
+          - group [ref=f4e246]:
+            - generic "پرسش نمایشی 2؟" [ref=f4e247] [cursor=pointer]:
+              - generic [ref=f4e248]:
+                - generic [ref=f4e250]: "02"
+                - generic [ref=f4e251]: پرسش نمایشی 2؟
+          - group [ref=f4e253]:
+            - generic "پرسش نمایشی 3؟" [ref=f4e254] [cursor=pointer]:
+              - generic [ref=f4e255]:
+                - generic [ref=f4e257]: "03"
+                - generic [ref=f4e258]: پرسش نمایشی 3؟
+        - link "همه سوالات متداول" [ref=f4e260] [cursor=pointer]:
+          - /url: http://127.0.0.1:8497/faqs
+      - region "ایده بزرگی در سر دارید؟ بیایید باهم بسازیمش!" [ref=f4e261]:
+        - generic [ref=f4e262]:
+          - paragraph [ref=f4e263]: آمادهٔ گفت‌وگو برای همکاری
+          - heading "ایده بزرگی در سر دارید؟ بیایید باهم بسازیمش!" [level=2] [ref=f4e265]
+          - paragraph [ref=f4e266]: سوالی دارید یا برای همکاری برنامه‌ریزی می‌کنید؟ پیام بفرستید.
+          - button "شروع گفت‌وگو" [ref=f4e267] [cursor=pointer]:
+            - text: شروع گفت‌وگو
+            - generic [aria-hidden] [ref=f4e268]: ➤
+        - list "پیوندهای اجتماعی" [ref=f4e269]:
+          - listitem [ref=f4e270]:
+            - link [ref=f4e271] [cursor=pointer]:
+              - /url: https://example.test/preview
+              - strong [ref=f4e276]: گیت‌هاب
+          - listitem [ref=f4e279]:
+            - link "اینستاگرام @portfolio_fixture" [ref=f4e280] [cursor=pointer]:
+              - /url: https://instagram.com/portfolio_fixture
+              - generic [ref=f4e286]:
+                - strong [ref=f4e287]: اینستاگرام
+                - generic [ref=f4e288]: "@portfolio_fixture"
+          - listitem [ref=f4e291]:
+            - link "تلگرام @portfolio_fixture" [ref=f4e292] [cursor=pointer]:
+              - /url: https://t.me/portfolio_fixture
+              - generic [ref=f4e296]:
+                - strong [ref=f4e297]: تلگرام
+                - generic [ref=f4e298]: "@portfolio_fixture"
+  - contentinfo [ref=f4e301]:
+    - generic [ref=f4e302]:
+      - generic [ref=f4e303]:
+        - link [ref=f4e304] [cursor=pointer]:
+          - /url: http://127.0.0.1:8497
+          - img "پیش‌نمایش نمونه‌کار" [ref=f4e305]
+        - paragraph [ref=f4e306]: توسعه‌دهندهٔ نرم‌افزار
+        - paragraph [ref=f4e307]: متن آزمایشی برای بررسی چیدمان و نمایش واکنش‌گرای صفحهٔ نمونه‌کار.
+      - list "پیوندهای اجتماعی" [ref=f4e309]:
+        - listitem [ref=f4e310]:
+          - link "گیت‌هاب" [ref=f4e311] [cursor=pointer]:
+            - /url: https://example.test/preview
+        - listitem [ref=f4e314]:
+          - link "اینستاگرام" [ref=f4e315] [cursor=pointer]:
+            - /url: https://instagram.com/portfolio_fixture
+        - listitem [ref=f4e320]:
+          - link "تلگرام" [ref=f4e321] [cursor=pointer]:
+            - /url: https://t.me/portfolio_fixture
+        - listitem [ref=f4e324]:
+          - link "لینکدین" [ref=f4e325] [cursor=pointer]:
+            - /url: https://linkedin.com/in/portfolio_fixture
+        - listitem [ref=f4e328]:
+          - link "یا ایمیل بفرستید به" [ref=f4e329] [cursor=pointer]:
+            - /url: mailto:preview@example.test
+      - navigation "ناوبری پابرگ" [ref=f4e332]:
+        - generic [ref=f4e333]:
+          - link "تماس" [ref=f4e334] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497#contact
+          - link "پروژه‌ها" [ref=f4e339] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/projects
+        - generic [ref=f4e344]:
+          - link "درباره من" [ref=f4e345] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497#about
+          - link "مقاله‌ها" [ref=f4e346] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/blog
+          - link "خدمات" [ref=f4e347] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/services
+          - link "سوالات متداول" [ref=f4e348] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/faqs
+      - generic [ref=f4e349]:
+        - paragraph [ref=f4e350]: © 2026 پیش‌نمایش نمونه‌کار
+        - link "بازگشت به بالا" [ref=f4e351] [cursor=pointer]:
+          - /url: "#main"
+          - text: بازگشت به بالا
+          - generic [aria-hidden] [ref=f4e352]: ↑

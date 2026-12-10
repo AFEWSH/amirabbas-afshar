@@ -1,0 +1,319 @@
+- generic [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f2e3]:
+    - navigation "Main navigation" [ref=f2e4]:
+      - link [ref=f2e5] [cursor=pointer]:
+        - /url: http://127.0.0.1:8497/en
+        - img "Portfolio Preview" [ref=f2e6]
+      - generic [ref=f2e7]:
+        - button "Light mode" [ref=f2e8] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f2e9]: ☀
+        - button "Menu" [ref=f2e10]
+  - main [ref=f2e13]:
+    - region "Portfolio Preview" [ref=f2e14]:
+      - heading "Portfolio Preview" [level=1] [ref=f2e15]
+      - list "Skills" [ref=f2e17]:
+        - listitem [ref=f2e18]:
+          - generic [ref=f2e19]:
+            - strong [ref=f2e20]: Laravel
+            - generic [ref=f2e21]: Advanced
+    - generic [ref=f2e22]:
+      - region "About me" [ref=f2e23]:
+        - generic [ref=f2e24]:
+          - heading "About me" [level=2] [ref=f2e25]
+          - paragraph [ref=f2e27]: This sample paragraph exercises the about section with a realistic line length.
+          - link "Work experience" [ref=f2e28] [cursor=pointer]:
+            - /url: "#experience"
+            - text: Work experience
+            - generic [aria-hidden] [ref=f2e29]: ↓
+          - generic "Resumes" [ref=f2e30]:
+            - link "Download resume" [ref=f2e31] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/resume/en
+              - text: Download resume ↓
+      - region "Projects" [ref=f2e32]:
+        - generic [ref=f2e33]:
+          - generic [ref=f2e34]:
+            - paragraph [ref=f2e35]: Selected work
+            - heading "Projects" [level=2] [ref=f2e36]
+            - paragraph [ref=f2e37]: A few selected projects
+          - link "All projects" [ref=f2e38] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/en/projects
+            - text: All projects
+            - generic [aria-hidden] [ref=f2e39]: →
+        - generic [ref=f2e40]:
+          - article [ref=f2e41]:
+            - img "Sample project image 1" [ref=f2e43]
+            - generic [ref=f2e44]:
+              - heading [level=3] [ref=f2e45]:
+                - link "Sample project 1" [ref=f2e46] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8497/en/projects/review-project-1
+              - paragraph [ref=f2e47]: Preview of the portfolio project card and its published link.
+              - generic [aria-hidden]:
+                - text: View project
+                - generic: ↗
+          - article [ref=f2e48]:
+            - img "Sample project image 2" [ref=f2e50]
+            - generic [ref=f2e51]:
+              - heading [level=3] [ref=f2e52]:
+                - link "Sample project 2" [ref=f2e53] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8497/en/projects/review-project-2
+              - paragraph [ref=f2e54]: Preview of the portfolio project card and its published link.
+              - generic [aria-hidden]:
+                - text: View project
+                - generic: ↗
+          - article [ref=f2e55]:
+            - img "Sample project image 3" [ref=f2e57]
+            - generic [ref=f2e58]:
+              - heading [level=3] [ref=f2e59]:
+                - link "Sample project 3" [ref=f2e60] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8497/en/projects/review-project-3
+              - paragraph [ref=f2e61]: Preview of the portfolio project card and its published link.
+              - generic [aria-hidden]:
+                - text: View project
+                - generic: ↗
+      - region "My services" [ref=f2e62]:
+        - heading "My services" [level=2] [ref=f2e64]
+        - generic [ref=f2e65]:
+          - article [ref=f2e66]:
+            - link "Sample service 1 A sample description for the layout review. Implementation duration · Two weeks Price By agreement" [ref=f2e67] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/en/services#service-1
+              - generic [aria-hidden] [ref=f2e68]: "01"
+              - generic [ref=f2e69]:
+                - heading "Sample service 1" [level=3] [ref=f2e70]
+                - paragraph [ref=f2e71]: A sample description for the layout review.
+                - paragraph [ref=f2e72]: Implementation duration · Two weeks
+              - generic [ref=f2e73]:
+                - generic [ref=f2e74]: Price
+                - text: By agreement
+          - article [ref=f2e75]:
+            - link "Sample service 2 A sample description for the layout review. Implementation duration · Two weeks Price By agreement" [ref=f2e76] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/en/services#service-2
+              - generic [aria-hidden] [ref=f2e77]: "02"
+              - generic [ref=f2e78]:
+                - heading "Sample service 2" [level=3] [ref=f2e79]
+                - paragraph [ref=f2e80]: A sample description for the layout review.
+                - paragraph [ref=f2e81]: Implementation duration · Two weeks
+              - generic [ref=f2e82]:
+                - generic [ref=f2e83]: Price
+                - text: By agreement
+          - article [ref=f2e84]:
+            - link "Sample service 3 A sample description for the layout review. Implementation duration · Two weeks Price By agreement" [ref=f2e85] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/en/services#service-3
+              - generic [aria-hidden] [ref=f2e86]: "03"
+              - generic [ref=f2e87]:
+                - heading "Sample service 3" [level=3] [ref=f2e88]
+                - paragraph [ref=f2e89]: A sample description for the layout review.
+                - paragraph [ref=f2e90]: Implementation duration · Two weeks
+              - generic [ref=f2e91]:
+                - generic [ref=f2e92]: Price
+                - text: By agreement
+        - link "All services" [ref=f2e93] [cursor=pointer]:
+          - /url: http://127.0.0.1:8497/en/services
+      - complementary [ref=f2e94]:
+        - paragraph [ref=f2e95]: We love to create.
+        - paragraph [aria-hidden] [ref=f2e96]:
+          - text: We love to create
+          - generic [ref=f2e97]: modern interfaces
+      - region "Work experience" [ref=f2e100]:
+        - heading "Work experience" [level=2] [ref=f2e103]
+        - generic [ref=f2e105]:
+          - article [ref=f2e106]:
+            - generic [ref=f2e111]:
+              - paragraph [ref=f2e112]: Dec 2025
+              - heading "Sample role 1" [level=3] [ref=f2e113]
+              - paragraph [ref=f2e114]: Sample organization
+              - paragraph [ref=f2e115]: Sample experience for the layout review.
+          - article [ref=f2e116]:
+            - generic [ref=f2e121]:
+              - paragraph [ref=f2e122]: Dec 2024
+              - heading "Sample role 2" [level=3] [ref=f2e123]
+              - paragraph [ref=f2e124]: Sample organization
+              - paragraph [ref=f2e125]: Sample experience for the layout review.
+          - article [ref=f2e126]:
+            - generic [ref=f2e131]:
+              - paragraph [ref=f2e132]: Dec 2023
+              - heading "Sample role 3" [level=3] [ref=f2e133]
+              - paragraph [ref=f2e134]: Sample organization
+              - paragraph [ref=f2e135]: Sample experience for the layout review.
+      - region "My social network" [ref=f2e136]:
+        - generic [ref=f2e137]:
+          - heading "My social network" [level=2] [ref=f2e138]
+          - paragraph [ref=f2e139]: Follow me on social media
+        - generic [ref=f2e140]:
+          - link "example.test GitHub Portfolio Preview Full-Stack Developer" [ref=f2e141] [cursor=pointer]:
+            - /url: https://example.test/preview
+            - generic [ref=f2e143]:
+              - generic [ref=f2e144]:
+                - generic [ref=f2e147]: example.test
+                - generic [aria-hidden] [ref=f2e148]: •••
+              - paragraph [ref=f2e152]: GitHub
+              - paragraph [ref=f2e153]: Portfolio Preview
+              - paragraph [ref=f2e154]: Full-Stack Developer
+              - generic [aria-hidden] [ref=f2e155]: Follow ↗
+          - link "instagram.com Instagram Portfolio Preview Full-Stack Developer" [ref=f2e156] [cursor=pointer]:
+            - /url: https://instagram.com/portfolio_fixture
+            - generic [ref=f2e158]:
+              - generic [ref=f2e159]:
+                - generic [ref=f2e164]: instagram.com
+                - generic [aria-hidden] [ref=f2e165]: •••
+              - paragraph [ref=f2e167]: Instagram
+              - paragraph [ref=f2e168]: Portfolio Preview
+              - paragraph [ref=f2e169]: Full-Stack Developer
+              - generic [aria-hidden] [ref=f2e170]: Follow ↗
+          - link "t.me Telegram Portfolio Preview Full-Stack Developer" [ref=f2e171] [cursor=pointer]:
+            - /url: https://t.me/portfolio_fixture
+            - generic [ref=f2e173]:
+              - generic [ref=f2e174]:
+                - generic [ref=f2e177]: t.me
+                - generic [aria-hidden] [ref=f2e178]: •••
+              - paragraph [ref=f2e182]: Telegram
+              - paragraph [ref=f2e183]: Portfolio Preview
+              - paragraph [ref=f2e184]: Full-Stack Developer
+              - generic [aria-hidden] [ref=f2e185]: Follow ↗
+          - link "linkedin.com LinkedIn Portfolio Preview Full-Stack Developer" [ref=f2e186] [cursor=pointer]:
+            - /url: https://linkedin.com/in/portfolio_fixture
+            - generic [ref=f2e188]:
+              - generic [ref=f2e189]:
+                - generic [ref=f2e192]: linkedin.com
+                - generic [aria-hidden] [ref=f2e193]: •••
+              - paragraph [ref=f2e197]: LinkedIn
+              - paragraph [ref=f2e198]: Portfolio Preview
+              - paragraph [ref=f2e199]: Full-Stack Developer
+              - generic [aria-hidden] [ref=f2e200]: Follow ↗
+        - generic [ref=f2e201]:
+          - button "Previous network" [ref=f2e202] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f2e203]: ←
+          - link "Follow" [ref=f2e204] [cursor=pointer]:
+            - /url: https://instagram.com/portfolio_fixture
+            - text: Follow
+            - generic [aria-hidden] [ref=f2e205]: ↗
+          - button "Next network" [ref=f2e206] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f2e207]: →
+      - region "Latest articles" [ref=f2e208]:
+        - heading "Latest articles" [level=2] [ref=f2e210]
+        - generic [ref=f2e211]:
+          - article [ref=f2e212]:
+            - link [ref=f2e213] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/en/blog/review-article-1
+              - generic [ref=f2e214]:
+                - generic [aria-hidden] [ref=f2e215]: Article
+                - heading "Sample article 1" [level=3] [ref=f2e216]:
+                  - generic [aria-hidden] [ref=f2e217]: +
+                  - text: Sample article 1
+              - generic [aria-hidden] [ref=f2e218]:
+                - text: ↗
+                - generic: View article
+          - article [ref=f2e219]:
+            - link [ref=f2e220] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/en/blog/review-article-2
+              - generic [ref=f2e221]:
+                - generic [aria-hidden] [ref=f2e222]: Article
+                - heading "Sample article 2" [level=3] [ref=f2e223]:
+                  - generic [aria-hidden] [ref=f2e224]: +
+                  - text: Sample article 2
+              - generic [aria-hidden] [ref=f2e225]:
+                - text: ↗
+                - generic: View article
+          - article [ref=f2e226]:
+            - link [ref=f2e227] [cursor=pointer]:
+              - /url: http://127.0.0.1:8497/en/blog/review-article-3
+              - generic [ref=f2e228]:
+                - generic [aria-hidden] [ref=f2e229]: Article
+                - heading "Sample article 3" [level=3] [ref=f2e230]:
+                  - generic [aria-hidden] [ref=f2e231]: +
+                  - text: Sample article 3
+              - generic [aria-hidden] [ref=f2e232]:
+                - text: ↗
+                - generic: View article
+      - region "Frequently asked questions" [ref=f2e233]:
+        - heading "Frequently asked questions" [level=2] [ref=f2e235]
+        - generic [ref=f2e236]:
+          - group [ref=f2e237]:
+            - generic "Sample question 1?" [ref=f2e238] [cursor=pointer]:
+              - generic [ref=f2e239]:
+                - generic [ref=f2e240]: "01"
+                - generic [ref=f2e241]: Sample question 1?
+          - group [ref=f2e246]:
+            - generic "Sample question 2?" [active] [ref=f2e247] [cursor=pointer]:
+              - generic [ref=f2e248]:
+                - generic [ref=f2e250]: "02"
+                - generic [ref=f2e251]: Sample question 2?
+            - paragraph [ref=f2e356]: Sample answer for the native disclosure.
+          - group [ref=f2e253]:
+            - generic "Sample question 3?" [ref=f2e254] [cursor=pointer]:
+              - generic [ref=f2e255]:
+                - generic [ref=f2e257]: "03"
+                - generic [ref=f2e258]: Sample question 3?
+        - link "All frequently asked questions" [ref=f2e260] [cursor=pointer]:
+          - /url: http://127.0.0.1:8497/en/faqs
+      - region "Have a big idea? Let’s build it together!" [ref=f2e261]:
+        - generic [ref=f2e262]:
+          - paragraph [ref=f2e263]: Let’s work together
+          - heading "Have a big idea? Let’s build it together!" [level=2] [ref=f2e265]
+          - paragraph [ref=f2e266]: Have a question or a project in mind? Send a message.
+          - button "Start a conversation" [ref=f2e267] [cursor=pointer]:
+            - text: Start a conversation
+            - generic [aria-hidden] [ref=f2e268]: ➤
+        - list "Social links" [ref=f2e269]:
+          - listitem [ref=f2e270]:
+            - link [ref=f2e271] [cursor=pointer]:
+              - /url: https://example.test/preview
+              - strong [ref=f2e276]: GitHub
+          - listitem [ref=f2e279]:
+            - link "Instagram @portfolio_fixture" [ref=f2e280] [cursor=pointer]:
+              - /url: https://instagram.com/portfolio_fixture
+              - generic [ref=f2e286]:
+                - strong [ref=f2e287]: Instagram
+                - generic [ref=f2e288]: "@portfolio_fixture"
+          - listitem [ref=f2e291]:
+            - link "Telegram @portfolio_fixture" [ref=f2e292] [cursor=pointer]:
+              - /url: https://t.me/portfolio_fixture
+              - generic [ref=f2e296]:
+                - strong [ref=f2e297]: Telegram
+                - generic [ref=f2e298]: "@portfolio_fixture"
+  - contentinfo [ref=f2e301]:
+    - generic [ref=f2e302]:
+      - generic [ref=f2e303]:
+        - link [ref=f2e304] [cursor=pointer]:
+          - /url: http://127.0.0.1:8497/en
+          - img "Portfolio Preview" [ref=f2e305]
+        - paragraph [ref=f2e306]: Full-Stack Developer
+        - paragraph [ref=f2e307]: Sample content used to review the portfolio layout and responsive behavior.
+      - list "Social links" [ref=f2e309]:
+        - listitem [ref=f2e310]:
+          - link "GitHub" [ref=f2e311] [cursor=pointer]:
+            - /url: https://example.test/preview
+        - listitem [ref=f2e314]:
+          - link "Instagram" [ref=f2e315] [cursor=pointer]:
+            - /url: https://instagram.com/portfolio_fixture
+        - listitem [ref=f2e320]:
+          - link "Telegram" [ref=f2e321] [cursor=pointer]:
+            - /url: https://t.me/portfolio_fixture
+        - listitem [ref=f2e324]:
+          - link "LinkedIn" [ref=f2e325] [cursor=pointer]:
+            - /url: https://linkedin.com/in/portfolio_fixture
+        - listitem [ref=f2e328]:
+          - link "Or email" [ref=f2e329] [cursor=pointer]:
+            - /url: mailto:preview@example.test
+      - navigation "Footer navigation" [ref=f2e332]:
+        - generic [ref=f2e333]:
+          - link "Contact" [ref=f2e334] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/en#contact
+          - link "Projects" [ref=f2e339] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/en/projects
+        - generic [ref=f2e344]:
+          - link "About" [ref=f2e345] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/en#about
+          - link "Articles" [ref=f2e346] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/en/blog
+          - link "Services" [ref=f2e347] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/en/services
+          - link "FAQ" [ref=f2e348] [cursor=pointer]:
+            - /url: http://127.0.0.1:8497/en/faqs
+      - generic [ref=f2e349]:
+        - paragraph [ref=f2e350]: © 2026 Portfolio Preview
+        - link "Back to top" [ref=f2e351] [cursor=pointer]:
+          - /url: "#main"
+          - text: Back to top
+          - generic [aria-hidden] [ref=f2e352]: ↑

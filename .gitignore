@@ -14,5 +14,6 @@ bootstrap/cache/*.php
 /public/fonts/filament/
 /.phpunit.cache/
 /storage/*.key
+/storage/app/private/social-link-images/
 /storage/logs/*
 !/storage/logs/.gitignore

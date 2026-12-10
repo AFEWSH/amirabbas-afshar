@@ -23,6 +23,13 @@ return [
             'serve' => true,
             'throw' => true,
         ],
+        'social_link_images' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/social-link-images'),
+            'url' => env('APP_URL', 'http://localhost').'/social-link-media',
+            'serve' => true,
+            'throw' => true,
+        ],
         'resumes' => [
             'driver' => 'local',
             'root' => storage_path('app/resumes'),

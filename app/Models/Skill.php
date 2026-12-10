@@ -11,11 +11,11 @@ class Skill extends Model
 {
     use HasPublicTranslations;
 
-    protected $fillable = ['skill_category_id', 'name', 'icon_key', 'proficiency', 'sort_order', 'is_visible', 'name_fa'];
+    protected $fillable = ['skill_category_id', 'name', 'icon_key', 'proficiency', 'percentage', 'sort_order', 'is_visible', 'name_fa'];
 
     protected function casts(): array
     {
-        return ['is_visible' => 'boolean', 'sort_order' => 'integer'];
+        return ['is_visible' => 'boolean', 'sort_order' => 'integer', 'percentage' => 'integer'];
     }
 
     public function category(): BelongsTo

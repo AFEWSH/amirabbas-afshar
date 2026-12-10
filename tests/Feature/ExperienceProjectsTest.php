@@ -165,7 +165,7 @@ class ExperienceProjectsTest extends TestCase
         Livewire::test(ManageProjects::class)->callAction('create', data: [
             'title' => 'Image Project', 'slug' => 'image-project', 'summary' => 'Summary', 'status' => 'published',
             'published_at' => now()->subMinute()->format('Y-m-d H:i:s'), 'sort_order' => 0,
-            'images' => [['path' => [UploadedFile::fake()->image('screenshot.jpg', 800, 600)], 'alt_text' => 'Application screenshot']],
+            'images' => [['path' => [UploadedFile::fake()->image('screenshot.jpg', 800, 600)], 'alt_text' => 'Application screenshot', 'show_in_home_gallery' => true]],
         ])->assertHasNoErrors();
 
         $image = ProjectImage::firstOrFail();
@@ -173,6 +173,16 @@ class ExperienceProjectsTest extends TestCase
         Storage::disk('project_images')->assertExists($image->path);
         $this->get('/en/projects/image-project')->assertOk()->assertSee('Application screenshot');
         $this->get('/project-images/'.$image->id)->assertOk();
+
+        $otherImage = $image->project->images()->create(['path' => $image->path, 'alt_text' => 'Detail only']);
+        $this->get('/en')->assertOk()->assertSee('Project gallery')
+            ->assertSee(route('project-images.show', $image))
+            ->assertDontSee(route('project-images.show', $otherImage));
+        $this->get('/')->assertOk()->assertSee(route('project-images.show', $image));
+
+        $image->project->update(['status' => 'draft']);
+        $this->get('/en')->assertOk()->assertDontSee('data-home-gallery');
+        $this->get('/project-images/'.$image->id)->assertNotFound();
     }
 
     private function signInAsAdmin(): void

@@ -8,7 +8,7 @@ All tables use an `id` primary key and timestamps unless noted. Add foreign keys
 | `profiles` | full_name, title, specialization, introduction, background, expertise, interests, approach, contact_email | Singleton profile; long text for editable sections. |
 | `social_links` | label, url, icon_key, sort_order, is_visible | Administrator-configured links, including GitHub and LinkedIn. |
 | `skill_categories` | name, slug (unique), sort_order, is_visible | Has many skills. |
-| `skills` | skill_category_id, name, icon_key, proficiency, sort_order, is_visible | Proficiency: familiar/intermediate/advanced. |
+| `skills` | skill_category_id, name, icon_key, proficiency, percentage (nullable), sort_order, is_visible | Proficiency: familiar/intermediate/advanced. Homepage skill cards display percentage when set (0–100). |
 | `work_experiences` | company, job_title, employment_type, location, start_date, end_date, is_current, description, responsibilities, achievements, sort_order, is_visible | Text fields can hold concise prose/bullets. |
 | `educations` | institution, degree, field_of_study, start_date, end_date, description, sort_order, is_visible | Independent timeline entries. |
 | `project_categories` | name, slug (unique) | Has many projects. |

@@ -7,6 +7,7 @@ use App\Models\SocialLink;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -36,9 +37,16 @@ class SocialLinkResource extends Resource
                     'github' => 'GitHub', 'linkedin' => 'LinkedIn', 'instagram' => 'Instagram',
                     'telegram' => 'Telegram', 'whatsapp' => 'WhatsApp', 'x' => 'X / Twitter',
                     'youtube' => 'YouTube', 'website' => 'Website',
-                ])->placeholder('Detect automatically from URL')->helperText('Shown beside Send message and in the footer. Add a Persian label to display on Persian pages.'),
+                ])->placeholder('Detect automatically from URL')->helperText('Add a Persian label to display this link on Persian pages.'),
+                FileUpload::make('preview_image_path')->label('Carousel image')
+                    ->disk('social_link_images')->visibility('private')->image()->preventFilePathTampering()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096)
+                    ->rule('dimensions:min_width=320,min_height=180,max_width=4000,max_height=4000')
+                    ->helperText('Shown in this network’s homepage carousel card. Landscape and portrait images are accepted.'),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
                 Toggle::make('is_visible')->label('Visible on site')->default(false),
+                Toggle::make('show_above_footer')->label('Show above the footer')->default(false)
+                    ->helperText('Show this link as a card above the home page footer when it is visible on the site.'),
             ]);
     }
 
@@ -50,6 +58,7 @@ class SocialLinkResource extends Resource
                 TextColumn::make('url')->limit(50),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_visible')->boolean(),
+                IconColumn::make('show_above_footer')->label('Above footer')->boolean(),
             ])
             ->filters([
                 //

@@ -65,7 +65,9 @@ class ProjectResource extends Resource
                         ->rule('dimensions:min_width=320,min_height=180,max_width=4000,max_height=4000')->required(),
                     TextInput::make('alt_text')->required()->maxLength(255),
                     TextInput::make('alt_text_fa')->label('Alt text (Persian)')->maxLength(255),
-                ])->label('Project images')->defaultItems(0)->columnSpanFull(),
+                    Toggle::make('show_in_home_gallery')->label('Show in home gallery')->default(false)
+                        ->helperText('Shown below About me after the project is published.'),
+                ])->label('Project gallery')->defaultItems(0)->columnSpanFull(),
             ]);
     }
 

@@ -11,8 +11,12 @@ use App\Models\Skill;
 use App\Models\SkillCategory;
 use App\Models\SocialLink;
 use App\Models\User;
+use DOMDocument;
+use DOMXPath;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -22,16 +26,89 @@ class ProfileAndSkillsTest extends TestCase
 
     public function test_social_icons_appear_in_contact_and_in_all_public_footers(): void
     {
-        SocialLink::create(['label' => 'Telegram', 'label_fa' => 'تلگرام', 'url' => 'https://t.me/portfolio_test', 'icon_key' => 'telegram', 'is_visible' => true]);
-        SocialLink::create(['label' => 'Hidden', 'label_fa' => 'پنهان', 'url' => 'https://example.test/hidden-network', 'is_visible' => false]);
+        $telegram = SocialLink::create(['label' => 'Telegram', 'label_fa' => 'تلگرام', 'url' => 'https://t.me/portfolio_test', 'icon_key' => 'telegram', 'is_visible' => true, 'show_above_footer' => true]);
+        SocialLink::create(['label' => 'Hidden', 'label_fa' => 'پنهان', 'url' => 'https://example.test/hidden-network', 'is_visible' => false, 'show_above_footer' => true]);
+
+        $socialIcons = static function (string $html, string $scope): int {
+            $document = new DOMDocument;
+            @$document->loadHTML($html);
+
+            return (int) (new DOMXPath($document))->evaluate(
+                'count('.$scope.'//a[@href="https://t.me/portfolio_test"][.//*[local-name()="svg"]])',
+            );
+        };
 
         $home = $this->get('/')->assertOk()->assertSee('aria-label="تلگرام"', false)
             ->assertDontSee('https://example.test/hidden-network');
-        $this->assertSame(2, substr_count($home->getContent(), 'class="contact-social" href="https://t.me/portfolio_test"'));
+        $this->assertSame(1, $socialIcons($home->getContent(), '//*[@id="contact"]'));
+        $this->assertSame(1, $socialIcons($home->getContent(), '//footer'));
+        $telegram->update(['show_above_footer' => false]);
+        $homeWithoutCard = $this->get('/')->assertOk()->getContent();
+        $this->assertSame(0, $socialIcons($homeWithoutCard, '//*[@id="contact"]'));
+        $this->assertSame(1, $socialIcons($homeWithoutCard, '//footer'));
         foreach (['/projects', '/blog', '/en/projects', '/en/blog'] as $route) {
             $response = $this->get($route)->assertOk()->assertDontSee('https://example.test/hidden-network');
-            $this->assertSame(1, substr_count($response->getContent(), 'class="contact-social" href="https://t.me/portfolio_test"'));
+            $this->assertSame(1, $socialIcons($response->getContent(), '//footer'));
         }
+    }
+
+    public function test_admin_can_upload_and_replace_a_social_carousel_image(): void
+    {
+        Storage::fake('social_link_images');
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        $admin = User::create(['name' => 'Admin', 'email' => 'portfolio-admin@example.test', 'password' => 'password']);
+        $admin->forceFill(['is_admin' => true])->save();
+        $this->actingAs($admin);
+
+        $fields = ['label' => 'Instagram', 'url' => 'https://instagram.com/portfolio', 'is_visible' => true, 'sort_order' => 1];
+        foreach ([
+            UploadedFile::fake()->create('preview.svg', 1, 'image/svg+xml'),
+            UploadedFile::fake()->image('small.jpg', 100, 100),
+        ] as $invalidUpload) {
+            Livewire::test(ManageSocialLinks::class)
+                ->callAction('create', data: $fields + ['preview_image_path' => [$invalidUpload]])
+                ->assertHasErrors();
+        }
+
+        Livewire::test(ManageSocialLinks::class)
+            ->callAction('create', data: $fields + ['preview_image_path' => [UploadedFile::fake()->image('preview.jpg', 480, 720)]])
+            ->assertHasNoErrors();
+
+        $link = SocialLink::firstOrFail();
+        $original = $link->preview_image_path;
+        Storage::disk('social_link_images')->assertExists($original);
+
+        Livewire::test(ManageSocialLinks::class)
+            ->callTableAction('edit', $link, data: $fields + ['preview_image_path' => [UploadedFile::fake()->image('replacement.png', 640, 480)]])
+            ->assertHasNoErrors();
+
+        $this->assertNotSame($original, $link->refresh()->preview_image_path);
+        Storage::disk('social_link_images')->assertExists($link->preview_image_path);
+    }
+
+    public function test_carousel_images_are_only_served_for_visible_links_with_valid_files(): void
+    {
+        Storage::fake('social_link_images');
+        $image = UploadedFile::fake()->image('preview.png', 480, 720)->store('', 'social_link_images');
+        $link = SocialLink::create(['label' => 'Instagram', 'label_fa' => 'اینستاگرام', 'url' => 'https://instagram.com/portfolio',
+            'is_visible' => true, 'preview_image_path' => $image]);
+        $url = route('social-link-images.show', $link);
+
+        $this->get('/')->assertOk()->assertSee($url);
+        $this->get('/en')->assertOk()->assertSee($url);
+        $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/png')->assertHeader('X-Content-Type-Options', 'nosniff');
+
+        $link->update(['is_visible' => false]);
+        $this->get('/en')->assertOk()->assertDontSee($url);
+        $this->get($url)->assertNotFound();
+
+        Storage::disk('social_link_images')->put('not-an-image.jpg', '<svg xmlns="http://www.w3.org/2000/svg"></svg>');
+        $link->update(['is_visible' => true, 'preview_image_path' => 'not-an-image.jpg']);
+        $this->get($url)->assertNotFound();
+
+        $link->update(['preview_image_path' => null]);
+        $this->get('/en')->assertOk()->assertDontSee($url)->assertSee('Instagram');
+        $this->get($url)->assertNotFound();
     }
 
     public function test_home_shows_configured_visible_records_only_in_order(): void
@@ -57,6 +134,45 @@ class ProfileAndSkillsTest extends TestCase
             ->assertDontSee('Hidden Skill')
             ->assertDontSee('Private Skill')
             ->assertDontSee('Hidden Category');
+    }
+
+    public function test_hero_shows_the_first_four_public_skills_with_configured_percentages(): void
+    {
+        $later = SkillCategory::create(['name' => 'Later Category', 'slug' => 'later', 'sort_order' => 2, 'is_visible' => true]);
+        $first = SkillCategory::create(['name' => 'First Category', 'slug' => 'first', 'sort_order' => 1, 'is_visible' => true]);
+
+        foreach ([
+            [$later, 'Fourth Skill', 0, 100, true],
+            [$later, 'Fifth Skill', 1, 53, true],
+            [$first, 'Third Skill', 3, null, true],
+            [$first, 'Second Skill', 2, 0, true],
+            [$first, 'First Skill', 1, 87, true],
+            [$first, 'Hidden Skill', 0, 99, false],
+        ] as [$category, $name, $order, $percentage, $visible]) {
+            $category->skills()->create([
+                'name' => $name,
+                'proficiency' => 'advanced',
+                'sort_order' => $order,
+                'percentage' => $percentage,
+                'is_visible' => $visible,
+            ]);
+        }
+
+        $response = $this->get('/en')->assertOk()->assertSee('Fifth Skill')->assertDontSee('Hidden Skill');
+        $document = new DOMDocument;
+        @$document->loadHTML($response->getContent());
+        $xpath = new DOMXPath($document);
+        $cards = $xpath->query('//main/section/ul[@aria-label="Skills"]/li');
+
+        $this->assertSame(4, $cards->length);
+        $this->assertSame(['First Skill', 'Second Skill', 'Third Skill', 'Fourth Skill'], array_map(
+            fn ($card) => $xpath->evaluate('string(.//strong)', $card),
+            iterator_to_array($cards),
+        ));
+        $this->assertSame(['87%', '0%', '', '100%'], array_map(
+            fn ($card) => $xpath->evaluate('string(.//span[@dir="ltr"])', $card),
+            iterator_to_array($cards),
+        ));
     }
 
     public function test_empty_home_has_graceful_profile_and_skill_states(): void
@@ -86,6 +202,41 @@ class ProfileAndSkillsTest extends TestCase
         }
     }
 
+    public function test_admin_can_change_and_hide_the_localized_home_work_status(): void
+    {
+        $this->get('/')->assertOk()->assertDontSee('data-work-status', false);
+
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        $admin = User::create(['name' => 'Admin', 'email' => 'admin@example.test', 'password' => 'password']);
+        $admin->forceFill(['is_admin' => true])->save();
+        $this->actingAs($admin);
+
+        Livewire::test(EditProfile::class)
+            ->set('data.work_status', 'available')
+            ->call('save')->assertHasNoErrors();
+
+        $this->get('/')->assertSee('آماده همکاری');
+        $this->get('/en')->assertSee('Open to work');
+
+        Livewire::test(EditProfile::class)
+            ->set('data.work_status', 'employed')
+            ->call('save')->assertHasNoErrors();
+
+        $this->get('/en')->assertSee('Currently employed')->assertDontSee('Open to work');
+
+        Livewire::test(EditProfile::class)
+            ->set('data.work_status', 'invalid')
+            ->call('save')->assertHasErrors(['data.work_status' => 'in']);
+        $this->assertDatabaseHas('profiles', ['id' => 1, 'work_status' => 'employed']);
+
+        Livewire::test(EditProfile::class)
+            ->set('data.work_status', null)
+            ->call('save')->assertHasNoErrors();
+
+        $this->assertDatabaseHas('profiles', ['id' => 1, 'work_status' => null]);
+        $this->get('/en')->assertDontSee('data-work-status', false);
+    }
+
     public function test_admin_can_save_singleton_profile_and_manage_collections(): void
     {
         Filament::setCurrentPanel(Filament::getPanel('admin'));
@@ -108,14 +259,14 @@ class ProfileAndSkillsTest extends TestCase
             ->assertHasNoErrors();
         $category = SkillCategory::firstOrFail();
         Livewire::test(ManageSkills::class)
-            ->callAction('create', data: ['skill_category_id' => $category->id, 'name' => 'PHP', 'proficiency' => 'advanced', 'sort_order' => 1, 'is_visible' => true])
+            ->callAction('create', data: ['skill_category_id' => $category->id, 'name' => 'PHP', 'proficiency' => 'advanced', 'percentage' => 87, 'sort_order' => 1, 'is_visible' => true])
             ->assertHasNoErrors();
         Livewire::test(ManageSocialLinks::class)
-            ->callAction('create', data: ['label' => 'GitHub', 'url' => 'https://github.com/example', 'icon_key' => 'github', 'sort_order' => 1, 'is_visible' => true])
+            ->callAction('create', data: ['label' => 'GitHub', 'url' => 'https://github.com/example', 'icon_key' => 'github', 'sort_order' => 1, 'is_visible' => true, 'show_above_footer' => true])
             ->assertHasNoErrors();
 
-        $this->assertDatabaseHas('skills', ['name' => 'PHP', 'skill_category_id' => $category->id]);
-        $this->assertDatabaseHas('social_links', ['label' => 'GitHub', 'icon_key' => 'github']);
+        $this->assertDatabaseHas('skills', ['name' => 'PHP', 'skill_category_id' => $category->id, 'percentage' => 87]);
+        $this->assertDatabaseHas('social_links', ['label' => 'GitHub', 'icon_key' => 'github', 'show_above_footer' => true]);
     }
 
     public function test_admin_can_edit_and_delete_records_and_invalid_values_are_rejected(): void
@@ -128,6 +279,12 @@ class ProfileAndSkillsTest extends TestCase
         $category = SkillCategory::create(['name' => 'Backend', 'slug' => 'backend', 'is_visible' => true]);
         $skill = Skill::create(['skill_category_id' => $category->id, 'name' => 'PHP', 'proficiency' => 'familiar', 'is_visible' => true]);
         $link = SocialLink::create(['label' => 'Website', 'url' => 'https://example.test', 'is_visible' => true]);
+
+        foreach ([-1, 101, 80.5] as $percentage) {
+            Livewire::test(ManageSkills::class)
+                ->callTableAction('edit', $skill, ['percentage' => $percentage])
+                ->assertHasErrors();
+        }
 
         Livewire::test(ManageSkills::class)
             ->callTableAction('edit', $skill, ['skill_category_id' => $category->id, 'name' => 'Laravel', 'proficiency' => 'intermediate', 'sort_order' => 0, 'is_visible' => true])

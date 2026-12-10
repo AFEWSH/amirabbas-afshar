@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Models\Profile;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -27,6 +28,12 @@ class EditProfile extends Page
     public function form(Schema $schema): Schema
     {
         return $schema->statePath('data')->components([
+            Select::make('work_status')
+                ->label(__('Work status'))
+                ->options(array_map(fn (string $label) => __($label), Profile::WORK_STATUSES))
+                ->placeholder(__('Hide work status'))
+                ->helperText(__('Shown on the homepage. Leave blank to hide it.'))
+                ->in(array_keys(Profile::WORK_STATUSES)),
             TextInput::make('full_name')->maxLength(255),
             TextInput::make('title')->maxLength(255),
             TextInput::make('specialization')->maxLength(255),

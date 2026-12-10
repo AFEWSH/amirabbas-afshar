@@ -10,11 +10,11 @@ class SocialLink extends Model
 {
     use HasPublicTranslations;
 
-    protected $fillable = ['label', 'url', 'icon_key', 'sort_order', 'is_visible', 'label_fa'];
+    protected $fillable = ['label', 'url', 'icon_key', 'sort_order', 'is_visible', 'label_fa', 'show_above_footer', 'preview_image_path'];
 
     protected function casts(): array
     {
-        return ['is_visible' => 'boolean', 'sort_order' => 'integer'];
+        return ['is_visible' => 'boolean', 'show_above_footer' => 'boolean', 'sort_order' => 'integer'];
     }
 
     public function scopeVisible(Builder $query): Builder

@@ -1,5 +1,5 @@
 @props(['service'])
-<article class="rounded-2xl border border-line bg-surface p-6 sm:p-7">
+<article id="service-{{ $service->id }}" class="rounded-2xl border border-line bg-surface p-6 sm:p-7">
     <h3 class="text-xl font-semibold text-paper">{{ $service->publicText('name') }}</h3>
     <p class="mt-3 whitespace-pre-line break-words leading-7 text-muted">{{ $service->publicText('description') }}</p>
     <dl class="mt-6 space-y-4 border-t border-line pt-5">
