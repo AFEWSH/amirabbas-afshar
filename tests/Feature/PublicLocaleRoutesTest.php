@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\BlogPost;
 use App\Models\Project;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -28,6 +29,41 @@ class PublicLocaleRoutesTest extends TestCase
         $this->get('/en/projects')->assertOk()->assertSee('lang="en" dir="ltr"', false);
         $this->get('/blog')->assertOk()->assertSee('lang="fa" dir="rtl"', false);
         $this->get('/en/blog')->assertOk()->assertSee('lang="en" dir="ltr"', false);
+    }
+
+    public function test_home_mobile_navigation_shows_primary_links_and_moves_remaining_links_into_more(): void
+    {
+        foreach (['/', '/en'] as $path) {
+            $response = $this->get($path)->assertOk();
+            $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+            $nav = $document->querySelector('nav.home-mobile-nav');
+            $this->assertNotNull($nav);
+            $trigger = $nav->querySelector('button[aria-controls="home-more"]');
+            $this->assertNotNull($trigger);
+            $this->assertSame($nav->lastElementChild, $trigger);
+            $this->assertNotNull($trigger->querySelector('svg'));
+            $sheet = $document->querySelector('dialog#home-more');
+            $this->assertNotNull($sheet);
+            $this->assertFalse($sheet->hasAttribute('open'));
+
+            $anchors = [];
+            foreach ($nav->querySelectorAll('a') as $link) {
+                $anchor = $link->getAttribute('href');
+                $anchors[] = $anchor;
+                $this->assertNotNull($document->querySelector('section'.$anchor));
+                $this->assertNotNull($link->querySelector('svg path'));
+            }
+
+            $this->assertSame(['#services', '#projects', '#home', '#contact'], $anchors);
+
+            $moreAnchors = [];
+            foreach ($sheet->querySelectorAll('a') as $link) {
+                $anchor = $link->getAttribute('href');
+                $moreAnchors[] = $anchor;
+                $this->assertNotNull($document->querySelector('section'.$anchor));
+            }
+            $this->assertSame(['#about', '#experience', '#articles', '#faqs'], $moreAnchors);
+        }
     }
 
     public function test_detail_switch_keeps_slug_and_drafts_are_hidden_in_both_locales(): void

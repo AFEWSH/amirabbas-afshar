@@ -1,11 +1,20 @@
-@props(['profile' => null, 'settings' => null, 'title' => 'Home', 'description' => null, 'canonical' => null, 'image' => null, 'type' => 'website', 'variant' => 'default', 'recentPosts' => []])
+@props(['profile' => null, 'settings' => null, 'title' => 'Home', 'description' => null, 'canonical' => null, 'image' => null, 'type' => 'website', 'variant' => 'default'])
 @php
     $isHome = $variant === 'home';
     $homeContainer = 'mx-auto w-[calc(100%-24px)] min-[576px]:max-w-[516px] min-[768px]:max-w-[696px] min-[992px]:max-w-[936px] min-[1200px]:max-w-[1116px] min-[1400px]:max-w-[1296px]';
-    $homeNavLink = 'rounded-lg px-2.5 py-2 transition-colors hover:bg-(--home-subtle) hover:text-(--home-focus)';
-    $homeAction = 'inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-(--home-line) px-3 text-sm font-bold transition-colors hover:border-(--home-focus) hover:text-(--home-focus)';
+    $homeNavigation = [
+        'Home' => '#home',
+        'About' => '#about',
+        'Projects' => '#projects',
+        'Services' => '#services',
+        'Experience' => '#experience',
+        'Articles' => '#articles',
+        'FAQ' => '#faqs',
+        'Contact' => '#contact',
+    ];
+    $homeAction = 'home-nav-action inline-flex min-h-10 shrink-0 items-center justify-center px-3 text-sm font-bold';
     $homeFooterButton = 'group/network flex h-11 min-w-11 items-center justify-center rounded-full border border-(--home-line) bg-(--home-surface) px-0 text-(--home-text)
-        shadow-[0_2px_5px_#0000000d] data-[active]:border-transparent data-[active]:bg-[#a78bfa] data-[active]:text-[#1a0636] data-[active]:shadow-[0_6px_14px_#7c3aed40]
+        shadow-[0_2px_5px_#0000000d] data-[active]:border-transparent data-[active]:bg-home-highlight data-[active]:text-home-on-highlight data-[active]:shadow-[0_6px_14px_color-mix(in_oklab,var(--color-home-primary)_25.1%,transparent)]
         motion-safe:transition-[background-color,color,box-shadow,padding] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.25,1,.5,1)] md:h-12 md:min-w-12 md:px-3 md:data-[active]:px-5';
     $homeFooterLabel = 'hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-bold opacity-0 ltr:-translate-x-2.5 rtl:translate-x-2.5
         motion-safe:transition-[max-width,opacity,translate,margin] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.25,1,.5,1)]
@@ -29,10 +38,10 @@
     $sharingImage = $image ?: (($settings?->og_image_path && \Illuminate\Support\Facades\Storage::disk('site_assets')->exists($settings->og_image_path) && in_array(\Illuminate\Support\Facades\Storage::disk('site_assets')->mimeType($settings->og_image_path), ['image/jpeg', 'image/png', 'image/webp'], true)) ? route('site.sharing-image') : null);
 @endphp
 <!doctype html>
-<html data-theme="dark" lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'fa' ? 'rtl' : 'ltr' }}" @if($isHome) class="has-[#contact-dialog[open]]:overflow-hidden has-[#home-menu[open]]:overflow-hidden" @endif>
+<html data-theme="dark" lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'fa' ? 'rtl' : 'ltr' }}" @if($isHome) class="has-[#contact-dialog[open]]:overflow-hidden has-[#home-more[open]]:overflow-hidden" @endif>
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1{{ $isHome ? ', viewport-fit=cover' : '' }}">
     <meta name="theme-color" content="{{ $darkThemeColor }}" data-dark="{{ $darkThemeColor }}" data-light="{{ $lightThemeColor }}">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
@@ -55,6 +64,14 @@
             document.documentElement.dataset.theme = theme;
             const themeColor = document.querySelector('meta[name="theme-color"]');
             themeColor.content = themeColor.dataset[theme];
+            @if($isHome)
+                try {
+                    const hue = localStorage.getItem('portfolio-home-hue');
+                    if (hue?.trim() && Number.isFinite(Number(hue))) {
+                        document.documentElement.style.setProperty('--home-accent-hue-shift', Number(hue));
+                    }
+                } catch {}
+            @endif
         })();
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -62,97 +79,75 @@
 <body @class([
     'min-h-screen antialiased',
     'bg-canvas text-paper' => ! $isHome,
-    'bg-(--home-canvas) bg-none text-(--home-text)
-     [--home-canvas:#0f051d] [--home-surface:#1e1135] [--home-subtle:#2e1065] [--home-line:#3b0764]
-     [--home-text:#f3e8ff] [--home-muted:#c4b5d8] [--home-focus:#a78bfa] [--home-primary:#7c3aed]
-     [html[data-theme=light]_&]:[--home-canvas:#f9f5ff] [html[data-theme=light]_&]:[--home-surface:#fff]
-     [html[data-theme=light]_&]:[--home-subtle:#ede3ff] [html[data-theme=light]_&]:[--home-line:#e9d5ff]
-     [html[data-theme=light]_&]:[--home-text:#1a0636] [html[data-theme=light]_&]:[--home-muted:#55446c]
-     [html[data-theme=light]_&]:[--home-focus:#6d28d9] [&_a:focus-visible]:outline-(--home-focus)
+    'home-theme bg-(--home-canvas) bg-none text-(--home-text)
+     [&_a:focus-visible]:outline-(--home-focus)
      [&_button:focus-visible]:outline-(--home-focus) [&_summary:focus-visible]:outline-(--home-focus)' => $isHome,
 ])>
     <a href="#main" class="{{ $isHome ? 'sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-(--home-surface) focus:px-4 focus:py-2' : 'skip-link' }}">{{ __('Skip to content') }}</a>
     <header @class([
         'sticky top-0 z-50',
         'site-header' => ! $isHome,
-        'bg-(--home-surface) data-[scrolled]:bg-(--home-surface)/80 data-[scrolled]:shadow-lg data-[scrolled]:shadow-black/15 data-[scrolled]:backdrop-blur-xl motion-safe:transition-[translate,background-color,box-shadow] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.16,1,.3,1)] [&[data-scroll-hidden]:not(:focus-within)]:-translate-y-full
-         after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-linear-to-r after:from-transparent after:via-violet-600 after:to-cyan-500/60' => $isHome,
+        'data-[scrolled]:backdrop-blur-xl motion-safe:transition-[translate] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.16,1,.3,1)] [&[data-scroll-hidden]:not(:focus-within)]:-translate-y-full' => $isHome,
     ]) @if($isHome) data-home-header @endif>
         <nav class="{{ $isHome ? 'relative mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6' : 'site-container site-header-inner' }}" aria-label="{{ __('Main navigation') }}">
-            <a href="{{ \App\Support\PublicUrl::route('home') }}" class="{{ $isHome ? 'shrink-0' : 'site-brand' }}">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ $siteName }}" width="1774" height="887" class="{{ $isHome ? 'h-12 w-24 object-contain sm:h-14 sm:w-28' : 'h-16 w-32 object-contain sm:h-20 sm:w-40' }}">
+            <a href="{{ $isHome ? '#home' : \App\Support\PublicUrl::route('home') }}" class="{{ $isHome ? 'home-header-brand shrink-0' : 'site-brand' }}">
+                <img src="{{ asset('images/logo.png') }}" alt="{{ $siteName }}" width="1774" height="887" class="{{ $isHome ? 'h-12 w-20 object-contain min-[360px]:w-24 sm:h-14 sm:w-28' : 'h-16 w-32 object-contain sm:h-20 sm:w-40' }}">
             </a>
-            <div class="{{ $isHome ? 'hidden min-w-0 flex-wrap items-center gap-x-0.5 text-sm text-(--home-text) min-[992px]:flex' : 'desktop-nav' }}">
-                <a class="{{ $isHome ? $homeNavLink : 'nav-link' }}" href="{{ \App\Support\PublicUrl::route('home') }}#about">{{ __('About') }}</a>
-                <a class="{{ $isHome ? $homeNavLink : 'nav-link' }}" href="{{ \App\Support\PublicUrl::route('home') }}#skills">{{ __('Skills') }}</a>
-                <a class="{{ $isHome ? $homeNavLink : 'nav-link' }}" href="{{ \App\Support\PublicUrl::route('home') }}#experience">{{ __('Experience') }}</a>
-                <a class="{{ $isHome ? $homeNavLink : 'nav-link' }}" href="{{ \App\Support\PublicUrl::route('projects.index') }}" @if(request()->routeIs('projects.*', 'en.projects.*')) aria-current="page" @endif>{{ __('Projects') }}</a>
-                @if($isHome && count($recentPosts))
-                    <div class="relative flex items-center gap-0.5" data-home-nav-group>
-                        <a class="{{ $homeNavLink }}" href="{{ \App\Support\PublicUrl::route('blog.index') }}">{{ __('Articles') }}</a>
-                        <details data-home-nav-disclosure>
-                            <summary class="grid size-7 cursor-pointer list-none place-items-center rounded-md hover:bg-(--home-subtle) [&::-webkit-details-marker]:hidden" aria-label="{{ __('Latest articles') }}"><span aria-hidden="true">⌄</span></summary>
-                            <div class="absolute start-0 top-full z-10 w-64 pt-2">
-                                <ul class="grid gap-1 rounded-xl border border-(--home-line) bg-(--home-surface)/95 p-2 shadow-lg backdrop-blur-xl">
-                                    @foreach($recentPosts as $post)
-                                        <li><a class="{{ $homeNavLink }} block [overflow-wrap:anywhere]" href="{{ \App\Support\PublicUrl::route('blog.show', $post->slug) }}">{{ $post->publicText('title') }}</a></li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
+            <div class="{{ $isHome ? 'home-desktop-nav hidden min-w-0 flex-wrap items-center gap-x-0.5 text-sm font-medium min-[992px]:flex' : 'desktop-nav' }}">
+                @if($isHome)
+                    @foreach($homeNavigation as $label => $anchor)
+                        <a href="{{ $anchor }}">{{ __($label) }}</a>
+                    @endforeach
                 @else
-                <a class="{{ $isHome ? $homeNavLink : 'nav-link' }}" href="{{ \App\Support\PublicUrl::route('blog.index') }}" @if(request()->routeIs('blog.*', 'en.blog.*')) aria-current="page" @endif>{{ __('Articles') }}</a>
+                    <a class="nav-link" href="{{ \App\Support\PublicUrl::route('home') }}#about">{{ __('About') }}</a>
+                    <a class="nav-link" href="{{ \App\Support\PublicUrl::route('home') }}#skills">{{ __('Skills') }}</a>
+                    <a class="nav-link" href="{{ \App\Support\PublicUrl::route('home') }}#experience">{{ __('Experience') }}</a>
+                    <a class="nav-link" href="{{ \App\Support\PublicUrl::route('projects.index') }}" @if(request()->routeIs('projects.*', 'en.projects.*')) aria-current="page" @endif>{{ __('Projects') }}</a>
+                    <a class="nav-link" href="{{ \App\Support\PublicUrl::route('blog.index') }}" @if(request()->routeIs('blog.*', 'en.blog.*')) aria-current="page" @endif>{{ __('Articles') }}</a>
+                    <a class="nav-link" href="{{ \App\Support\PublicUrl::route('services.index') }}" @if(request()->routeIs('services.index', 'en.services.index')) aria-current="page" @endif>{{ __('Services') }}</a>
+                    <a class="nav-link" href="{{ \App\Support\PublicUrl::route('faqs.index') }}" @if(request()->routeIs('faqs.index', 'en.faqs.index')) aria-current="page" @endif>{{ __('FAQ') }}</a>
+                    <a class="nav-link" href="{{ \App\Support\PublicUrl::route('home') }}#contact">{{ __('Contact') }}</a>
                 @endif
-                <a class="{{ $isHome ? $homeNavLink : 'nav-link' }}" href="{{ \App\Support\PublicUrl::route('services.index') }}" @if(request()->routeIs('services.index', 'en.services.index')) aria-current="page" @endif>{{ __('Services') }}</a>
-                <a class="{{ $isHome ? $homeNavLink : 'nav-link' }}" href="{{ \App\Support\PublicUrl::route('faqs.index') }}" @if(request()->routeIs('faqs.index', 'en.faqs.index')) aria-current="page" @endif>{{ __('FAQ') }}</a>
-                <a class="{{ $isHome ? $homeNavLink : 'nav-link' }}" href="{{ \App\Support\PublicUrl::route('home') }}#contact">{{ __('Contact') }}</a>
             </div>
             <div class="{{ $isHome ? 'flex shrink-0 items-center gap-2' : 'header-actions' }}">
-                <button type="button" class="{{ $isHome ? 'grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg bg-(--home-primary) text-lg text-white hover:bg-violet-700 [&[hidden]]:hidden' : 'theme-toggle' }}" data-theme-toggle aria-label="{{ __('Light mode') }}" aria-pressed="false" data-light-label="{{ __('Light mode') }}" data-dark-label="{{ __('Dark mode') }}" hidden>
-                    <span class="{{ $isHome ? '[html[data-theme=light]_&]:hidden' : 'theme-icon-light' }}" aria-hidden="true">☀</span>
-                    <span class="{{ $isHome ? 'hidden [html[data-theme=light]_&]:inline' : 'theme-icon-dark' }}" aria-hidden="true">☾</span>
+                <button type="button" class="{{ $isHome ? 'home-nav-action grid size-10 shrink-0 cursor-pointer place-items-center text-lg [&[hidden]]:hidden' : 'theme-toggle' }}" data-theme-toggle aria-label="{{ __('Light mode') }}" aria-pressed="false" data-light-label="{{ __('Light mode') }}" data-dark-label="{{ __('Dark mode') }}" hidden>
+                    @if($isHome)
+                        <svg class="size-5 [html[data-theme=light]_&]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/>
+                        </svg>
+                        <svg class="hidden size-5 [html[data-theme=light]_&]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.2 15A8.7 8.7 0 0 1 9 3.8 8.8 8.8 0 1 0 20.2 15Z M17 4v5m-2.5-2.5h5"/>
+                        </svg>
+                    @else
+                        <span class="theme-icon-light" aria-hidden="true">☀</span>
+                        <span class="theme-icon-dark" aria-hidden="true">☾</span>
+                    @endif
                 </button>
-                <a class="{{ $isHome ? $homeAction.' max-sm:hidden bg-(--home-primary) text-white hover:bg-violet-700 hover:text-white' : 'header-contact' }}" href="{{ \App\Support\PublicUrl::route('home') }}#contact">{{ __('Get in touch') }}</a>
-                <a class="{{ $isHome ? $homeAction.' max-[992px]:hidden' : 'language-link hidden md:inline-flex' }}" href="{{ \App\Support\PublicUrl::alternate() }}" lang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}" hreflang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}">{{ app()->getLocale() === 'fa' ? 'EN' : 'فا' }}</a>
-                @if($isHome)
-                    <button type="button" class="{{ $homeAction }} gap-2 min-[992px]:hidden" data-home-menu-open aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">
-                        <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                        {{ __('Menu') }}
-                    </button>
-                    <dialog id="home-menu" aria-labelledby="home-menu-title" class="fixed inset-y-0 start-auto end-0 m-0 h-dvh max-h-none w-[min(90vw,365px)] max-w-none
-                        translate-x-full overflow-y-auto border-s border-(--home-line) bg-(--home-surface)/90 p-5 backdrop-blur-xl text-(--home-text) shadow-2xl
-                        backdrop:bg-black/60 open:translate-x-0 rtl:-translate-x-full rtl:open:translate-x-0
-                        motion-safe:transition-[translate,display,overlay] motion-safe:transition-discrete motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.32,.72,0,1)]
-                        motion-safe:starting:open:translate-x-full motion-safe:rtl:starting:open:-translate-x-full">
-                        <div class="mb-5 flex items-center justify-between gap-4 border-b border-(--home-line) pb-4">
-                            <h2 id="home-menu-title" class="text-xl font-bold">{{ __('Menu') }}</h2>
-                            <form method="dialog"><button class="{{ $homeAction }}" autofocus aria-label="{{ __('Close') }}"><span aria-hidden="true">×</span></button></form>
-                        </div>
-                        <div class="grid gap-1 [&>a]:block [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2.5 [&>a:hover]:bg-(--home-subtle)">
-                @else
+                <a class="{{ $isHome ? $homeAction.' home-nav-action-primary max-[992px]:hidden' : 'header-contact' }}" href="{{ $isHome ? '#contact' : \App\Support\PublicUrl::route('home').'#contact' }}">{{ __('Get in touch') }}</a>
+                <a class="{{ $isHome ? $homeAction : 'language-link hidden md:inline-flex' }}" href="{{ \App\Support\PublicUrl::alternate() }}" lang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}" hreflang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}">{{ app()->getLocale() === 'fa' ? 'EN' : 'فا' }}</a>
+                @unless($isHome)
                     <details class="mobile-menu relative">
                         <summary>{{ __('Menu') }}</summary>
                         <div class="mobile-menu-panel">
-                @endif
-                    <a href="{{ \App\Support\PublicUrl::route('home') }}#about">{{ __('About') }}</a>
-                    <a href="{{ \App\Support\PublicUrl::route('home') }}#skills">{{ __('Skills') }}</a>
-                    <a href="{{ \App\Support\PublicUrl::route('home') }}#experience">{{ __('Experience') }}</a>
-                    <a href="{{ \App\Support\PublicUrl::route('projects.index') }}">{{ __('Projects') }}</a>
-                    <a href="{{ \App\Support\PublicUrl::route('blog.index') }}">{{ __('Articles') }}</a>
-                    <a href="{{ \App\Support\PublicUrl::route('services.index') }}">{{ __('Services') }}</a>
-                    <a href="{{ \App\Support\PublicUrl::route('faqs.index') }}">{{ __('FAQ') }}</a>
-                    <a href="{{ \App\Support\PublicUrl::route('home') }}#contact">{{ __('Contact') }}</a>
-                    <a href="{{ \App\Support\PublicUrl::alternate() }}" lang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}" hreflang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}">{{ app()->getLocale() === 'fa' ? 'English' : 'فارسی' }}</a>
+                            <a href="{{ \App\Support\PublicUrl::route('home') }}#about">{{ __('About') }}</a>
+                            <a href="{{ \App\Support\PublicUrl::route('home') }}#skills">{{ __('Skills') }}</a>
+                            <a href="{{ \App\Support\PublicUrl::route('home') }}#experience">{{ __('Experience') }}</a>
+                            <a href="{{ \App\Support\PublicUrl::route('projects.index') }}">{{ __('Projects') }}</a>
+                            <a href="{{ \App\Support\PublicUrl::route('blog.index') }}">{{ __('Articles') }}</a>
+                            <a href="{{ \App\Support\PublicUrl::route('services.index') }}">{{ __('Services') }}</a>
+                            <a href="{{ \App\Support\PublicUrl::route('faqs.index') }}">{{ __('FAQ') }}</a>
+                            <a href="{{ \App\Support\PublicUrl::route('home') }}#contact">{{ __('Contact') }}</a>
+                            <a href="{{ \App\Support\PublicUrl::alternate() }}" lang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}" hreflang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}">{{ app()->getLocale() === 'fa' ? 'English' : 'فارسی' }}</a>
                         </div>
-                @if($isHome)
-                    </dialog>
-                @else
                     </details>
-                @endif
+                @endunless
             </div>
         </nav>
     </header>
+    @if($isHome)
+        <x-home-mobile-nav :navigation="$homeNavigation" />
+    @endif
     <main id="main" @if($isHome) class="{{ $homeContainer }}" @endif>{{ $slot }}</main>
     <footer class="{{ $isHome ? 'mt-8 sm:mt-10' : 'site-footer py-10 sm:py-14' }}">
         <div class="{{ $isHome ? $homeContainer.' grid pt-8 md:grid-cols-[2fr_1fr] md:gap-x-5 md:pt-12' : 'site-container grid gap-8 sm:grid-cols-3 sm:items-start' }}">
@@ -196,7 +191,7 @@
                                 'group/tile relative isolate flex min-h-32 w-24 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/15 p-2 text-center text-sm font-bold text-white shadow-lg
                                  motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-xl
                                  before:absolute before:inset-0 before:-z-10 before:bg-[repeating-radial-gradient(circle_at_50%_35%,transparent_0_8px,#ffffff17_9px_10px)]',
-                                'bg-linear-to-br from-violet-600 to-violet-950 shadow-violet-950/25' => $label === 'Contact',
+                                'bg-linear-to-br from-home-accent-600 to-home-accent-950 shadow-home-accent-950/25' => $label === 'Contact',
                                 'bg-linear-to-br from-emerald-700 to-teal-950 shadow-emerald-950/25' => $label === 'Projects',
                             ]) href="{{ $footerNavigation[$label] }}">
                                 <span class="grid size-12 place-items-center rounded-xl border border-white/20 bg-white/15 shadow-md

@@ -13,12 +13,12 @@
         'available' => 'text-emerald-300',
         'employed' => 'text-sky-300',
         'freelance' => 'text-amber-300',
-        default => 'text-violet-300',
+        default => 'text-home-accent-300',
     };
     $heroSkills = $skillCategories->flatMap(fn ($category) => $category->skills)->take(4);
     $sectionTitle = 'text-[clamp(2rem,4vw,3.125rem)] font-bold leading-tight text-balance';
     $emptyState = 'rounded-[20px] border border-dashed border-(--home-line) bg-(--home-surface) p-6 text-center text-(--home-muted)';
-    $primaryButton = 'inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#a78bfa] px-6 py-3 text-center text-sm font-bold text-[#1a0636] transition-[background-color,translate] duration-[250ms] hover:bg-violet-300 motion-safe:hover:-translate-y-0.5 active:bg-violet-400';
+    $primaryButton = 'inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-full bg-home-highlight px-6 py-3 text-center text-sm font-bold text-home-on-highlight transition-[background-color,translate] duration-[250ms] hover:bg-home-accent-300 motion-safe:hover:-translate-y-0.5 active:bg-home-accent-400';
     $secondaryButton = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-(--home-line) bg-(--home-surface) px-5 py-2 text-center text-sm font-bold text-(--home-text) transition-colors hover:border-(--home-focus) hover:text-(--home-focus)';
     $contactLabel = 'mb-1.5 block text-sm font-bold';
     $contactInput = 'w-full rounded-xl border border-(--home-line) bg-(--home-canvas) px-4 py-3 text-(--home-text) focus:border-(--home-focus) focus:outline-2 focus:outline-offset-2 focus:outline-(--home-focus) aria-invalid:border-red-500';
@@ -34,8 +34,8 @@
     $contactLinks = $networkLinks->where('show_above_footer', true);
 @endphp
 
-<x-layouts.public variant="home" :recent-posts="$latestPosts" :title="__('Home')" :profile="$profile" :description="$profile?->publicText('introduction') ?: null" :canonical="\App\Support\PublicUrl::route('home')">
-    <section aria-labelledby="home-title">
+<x-layouts.public variant="home" :title="__('Home')" :profile="$profile" :description="$profile?->publicText('introduction') ?: null" :canonical="\App\Support\PublicUrl::route('home')">
+    <section id="home" aria-labelledby="home-title">
         <h1 id="home-title" class="sr-only">{{ $heroName }}</h1>
         <div class="relative isolate flex h-[min(112vw,440px)] items-end justify-center min-[768px]:h-[715px] min-[1200px]:max-[1400px]:h-[877px]">
             <div class="pointer-events-none absolute inset-x-0 top-[22%] hidden max-h-[3.5em] select-none overflow-clip text-center text-[clamp(4.5rem,9.4vw,8.4375rem)] font-bold leading-[1.14] text-balance [overflow-wrap:anywhere] min-[992px]:block min-[1200px]:max-[1400px]:top-[13%]" aria-hidden="true">{{ $heroName }}</div>
@@ -44,19 +44,19 @@
             </div>
             @if($workStatusLabel)
                 <div data-work-status class="pointer-events-none absolute bottom-[20%] left-[3%] z-0 size-[clamp(9.5rem,25vw,13rem)] min-[768px]:bottom-[7%] min-[768px]:left-[calc(50%-23rem)]" aria-hidden="true">
-                    <span class="absolute inset-[-8%] rounded-full bg-violet-600/20 blur-2xl"></span>
-                    <span class="absolute inset-0 rounded-full border border-violet-300/25 bg-[conic-gradient(from_30deg,#a78bfa55,transparent_20%,#c4b5fd66_38%,transparent_60%,#7c3aed88_85%,#a78bfa55)] motion-safe:animate-spin motion-safe:[animation-duration:24s]"></span>
-                    <span class="absolute inset-[3%] rounded-full bg-[radial-gradient(circle_at_32%_22%,#7951bc,#30134f_48%,#10091d_85%)] shadow-[inset_0_1px_1px_#ffffff70,0_14px_45px_#160828aa]"></span>
+                    <span class="absolute inset-[-8%] rounded-full bg-home-accent-600/20 blur-2xl"></span>
+                    <span class="absolute inset-0 rounded-full border border-home-accent-300/25 bg-[conic-gradient(from_30deg,color-mix(in_oklab,var(--color-home-highlight)_33.33%,transparent),transparent_20%,color-mix(in_oklab,var(--color-home-glow)_40.0%,transparent)_38%,transparent_60%,color-mix(in_oklab,var(--color-home-primary)_53.33%,transparent)_85%,color-mix(in_oklab,var(--color-home-highlight)_33.33%,transparent))] motion-safe:animate-spin motion-safe:[animation-duration:24s]"></span>
+                    <span class="absolute inset-[3%] rounded-full bg-[radial-gradient(circle_at_32%_22%,var(--color-home-status-light),var(--color-home-status-mid)_48%,var(--color-home-status-dark)_85%)] shadow-[inset_0_1px_1px_#ffffff70,0_14px_45px_color-mix(in_oklab,var(--color-home-status-shadow)_66.67%,transparent)]"></span>
                     <span class="absolute inset-[7%] rounded-full border border-white/20"></span>
-                    <span class="absolute inset-[11%] rounded-full border border-dashed border-violet-200/35 motion-safe:animate-spin motion-safe:[animation-duration:35s] motion-safe:[animation-direction:reverse]"></span>
+                    <span class="absolute inset-[11%] rounded-full border border-dashed border-home-accent-200/35 motion-safe:animate-spin motion-safe:[animation-duration:35s] motion-safe:[animation-direction:reverse]"></span>
                     <span class="absolute inset-[19%] rounded-full bg-[radial-gradient(circle_at_30%_15%,#ffffff18,transparent_65%)]"></span>
-                    <span class="absolute inset-0 motion-safe:animate-spin motion-safe:[animation-duration:18s]"><span class="absolute left-1/2 top-0 size-1.5 rounded-full bg-violet-100 shadow-[0_0_12px_3px_#c4b5fd]"></span></span>
+                    <span class="absolute inset-0 motion-safe:animate-spin motion-safe:[animation-duration:18s]"><span class="absolute left-1/2 top-0 size-1.5 rounded-full bg-home-accent-100 shadow-[0_0_12px_3px_var(--color-home-glow)]"></span></span>
                 </div>
-                <div class="pointer-events-none absolute bottom-[20%] left-[3%] z-20 flex size-[clamp(9.5rem,25vw,13rem)] flex-col items-center justify-center px-6 text-center text-violet-50 min-[768px]:bottom-[7%] min-[768px]:left-[calc(50%-23rem)]">
+                <div class="pointer-events-none absolute bottom-[20%] left-[3%] z-20 flex size-[clamp(9.5rem,25vw,13rem)] flex-col items-center justify-center px-6 text-center text-home-accent-50 min-[768px]:bottom-[7%] min-[768px]:left-[calc(50%-23rem)]">
                     <span class="mb-3 size-1.5 rounded-full bg-current {{ $workStatusColor }} shadow-[0_0_12px_currentColor]" aria-hidden="true"></span>
-                    <strong lang="en" dir="ltr" aria-hidden="true" class="max-w-[8rem] font-[Georgia,serif] text-[clamp(1.05rem,2.4vw,1.55rem)] leading-[1.05] font-normal tracking-[-0.035em] italic text-balance drop-shadow-[0_2px_5px_#10051f]">{{ $workStatusDisplay }}</strong>
+                    <strong lang="en" dir="ltr" aria-hidden="true" class="max-w-[8rem] font-[Georgia,serif] text-[clamp(1.05rem,2.4vw,1.55rem)] leading-[1.05] font-normal tracking-[-0.035em] italic text-balance drop-shadow-[0_2px_5px_var(--color-home-status-ink)]">{{ $workStatusDisplay }}</strong>
                     <span class="sr-only">{{ __('Work status') }}: {{ __($workStatusLabel) }}</span>
-                    <span class="mt-3 h-px w-8 bg-linear-to-r from-transparent via-violet-200/80 to-transparent" aria-hidden="true"></span>
+                    <span class="mt-3 h-px w-8 bg-linear-to-r from-transparent via-home-accent-200/80 to-transparent" aria-hidden="true"></span>
                 </div>
             @endif
         </div>
@@ -66,7 +66,7 @@
                 @foreach($heroSkills as $skill)
                     <li class="flex min-h-[106px] min-w-0 items-center gap-5 rounded-[10px] border border-(--home-line) bg-(--home-surface) px-6 py-5 motion-safe:transition-transform motion-safe:duration-[250ms] motion-safe:hover:-translate-y-1">
                         @if($skill->percentage !== null)
-                            <span class="grid size-14 shrink-0 place-items-center rounded-full bg-[conic-gradient(#a78bfa_var(--skill-percentage),#3b0764_0)]" style="--skill-percentage: {{ $skill->percentage }}%">
+                            <span class="grid size-14 shrink-0 place-items-center rounded-full bg-[conic-gradient(var(--color-home-highlight)_var(--skill-percentage),var(--color-home-dark-line)_0)]" style="--skill-percentage: {{ $skill->percentage }}%">
                                 <span class="grid size-[46px] place-items-center rounded-full bg-(--home-surface) text-xs font-bold" dir="ltr">{{ $skill->percentage }}%</span>
                             </span>
                         @endif
@@ -93,7 +93,7 @@
                         <p class="font-medium text-(--home-muted)">{{ __('Profile details have not been added yet.') }}</p>
                     @endunless
                 </div>
-                <a class="mt-7 inline-flex min-h-11 items-center gap-2 rounded-[11px] border border-(--home-line) bg-white px-8 py-2 text-sm font-bold text-violet-800 transition-colors hover:bg-violet-100" href="#experience">{{ __('Work experience') }} <span aria-hidden="true">↓</span></a>
+                <a class="mt-7 inline-flex min-h-11 items-center gap-2 rounded-[11px] border border-(--home-line) bg-white px-8 py-2 text-sm font-bold text-home-accent-800 transition-colors hover:bg-home-accent-100" href="#experience">{{ __('Work experience') }} <span aria-hidden="true">↓</span></a>
                 @if($resumes->isNotEmpty())
                     <div class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-(--home-muted)" aria-label="{{ __('Resumes') }}">
                         @foreach($resumes as $resume)
@@ -120,7 +120,7 @@
                             @for ($repeat = 0; $repeat < 2; $repeat++)
                                 <div class="flex shrink-0 gap-4 pe-4 min-[768px]:gap-8 min-[768px]:pe-8 min-[1025px]:gap-[70px] min-[1025px]:pe-[70px]" @if($repeat !== 0 || $loop->even) aria-hidden="true" @endif>
                                     @foreach ($row as $image)
-                                        <div class="h-[150px] w-[220px] shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#16131d] text-white grayscale transition-[filter,border-color] duration-[250ms] hover:border-violet-400 hover:grayscale-0 min-[768px]:h-[200px] min-[768px]:w-[300px] min-[1025px]:h-[260px] min-[1025px]:w-[482px]">
+                                        <div class="h-[150px] w-[220px] shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#16131d] text-white grayscale transition-[filter,border-color] duration-[250ms] hover:border-home-accent-400 hover:grayscale-0 min-[768px]:h-[200px] min-[768px]:w-[300px] min-[1025px]:h-[260px] min-[1025px]:w-[482px]">
                                             <img class="size-full object-cover" src="{{ route('project-images.show', $image) }}" alt="{{ $image->publicText('alt_text') ?: $image->alt_text }}" loading="lazy" decoding="async">
                                         </div>
                                     @endforeach
@@ -183,15 +183,15 @@
             <a class="{{ $secondaryButton }} mx-auto mt-6 flex w-fit" href="{{ \App\Support\PublicUrl::route('services.index') }}">{{ __('All services') }}</a>
         </section>
 
-        <aside class="mx-auto grid min-h-[clamp(10rem,16.5vw,15rem)] w-full max-w-[1140px] place-items-center rounded-[20px] border border-(--home-line) bg-white p-8 text-center text-[clamp(2rem,4vw,3.125rem)] leading-tight font-bold text-balance text-[#1a0636]">
+        <aside class="mx-auto grid min-h-[clamp(10rem,16.5vw,15rem)] w-full max-w-[1140px] place-items-center rounded-[20px] border border-(--home-line) bg-white p-8 text-center text-[clamp(2rem,4vw,3.125rem)] leading-tight font-bold text-balance text-home-on-highlight">
             <p class="sr-only">{{ __('We love to create.') }}</p>
             <p class="leading-[1.4]" aria-hidden="true">
                 {{ __('We love to create') }}
-                <span class="inline-grid max-w-full align-baseline text-violet-700" data-home-typewriter>
+                <span class="inline-grid max-w-full align-baseline text-home-accent-700" data-home-typewriter>
                     @foreach($statementTopics as $topic)
                         <span class="invisible [grid-area:1/1]" data-typewriter-topic>{{ $topic }}</span>
                     @endforeach
-                    <span class="[grid-area:1/1]"><span data-typewriter-text>{{ $statementTopics[0] }}</span><span class="ms-0.5 inline-block h-[.85em] w-0.5 align-middle bg-violet-500 motion-safe:animate-pulse motion-safe:[animation-duration:800ms]"></span></span>
+                    <span class="[grid-area:1/1]"><span data-typewriter-text>{{ $statementTopics[0] }}</span><span class="ms-0.5 inline-block h-[.85em] w-0.5 align-middle bg-home-accent-500 motion-safe:animate-pulse motion-safe:[animation-duration:800ms]"></span></span>
                 </span>
                 @if(app()->isLocale('fa')) علاقه‌مندیم. @endif
             </p>
@@ -206,7 +206,7 @@
             <div class="mx-auto max-w-[900px]">
                 <div class="relative grid gap-8 has-[article]:ps-9 has-[article]:before:absolute has-[article]:before:inset-y-0 has-[article]:before:start-3 has-[article]:before:w-px has-[article]:before:bg-(--home-line) min-[992px]:gap-10 min-[992px]:has-[article]:ps-0 min-[992px]:has-[article]:before:start-1/2">
                     @forelse($workExperiences as $experience)
-                        <article class="group/experience relative min-w-0 rounded-[20px] bg-[#8750f7] px-5 py-5 text-white shadow-[0_10px_30px_#0000000d] transition-[box-shadow,scale] duration-300 hover:shadow-[0_16px_38px_#7c3aed55] motion-safe:hover:scale-[1.025] [overflow-wrap:anywhere] min-[992px]:w-[calc(50%-2rem)] min-[992px]:odd:ms-auto" data-home-reveal>
+                        <article class="group/experience relative min-w-0 rounded-[20px] bg-home-strong px-5 py-5 text-white shadow-[0_10px_30px_#0000000d] transition-[box-shadow,scale] duration-300 hover:shadow-[0_16px_38px_color-mix(in_oklab,var(--color-home-primary)_33.33%,transparent)] motion-safe:hover:scale-[1.025] [overflow-wrap:anywhere] min-[992px]:w-[calc(50%-2rem)] min-[992px]:odd:ms-auto" data-home-reveal>
                             <div class="absolute start-[-2.25rem] top-5 grid size-6 place-items-center rounded-full border border-(--home-line) bg-(--home-surface) text-(--home-focus) min-[992px]:size-8 min-[992px]:group-odd/experience:start-[-3rem] min-[992px]:group-even/experience:start-auto min-[992px]:group-even/experience:end-[-3rem]" aria-hidden="true"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
                             <div>
                                 <p class="text-sm font-bold text-white">{{ $experience->start_date->locale(app()->getLocale())->isoFormat('MMM YYYY') }}@if($experience->is_current) – {{ __('Present') }} @elseif($experience->end_date) – {{ $experience->end_date->locale(app()->getLocale())->isoFormat('MMM YYYY') }} @endif</p>
@@ -262,7 +262,7 @@
                                             <img class="size-full object-contain" src="{{ route('social-link-images.show', $link) }}" alt="" width="360" height="450" loading="lazy" decoding="async">
                                         </div>
                                     @else
-                                        <div class="grid place-items-center bg-linear-to-br from-violet-950 via-violet-800 to-fuchsia-800 text-white {{ $hasNetworkPreview ? 'aspect-[4/5]' : 'h-24 sm:h-32' }}">
+                                        <div class="grid place-items-center bg-linear-to-br from-home-accent-950 via-home-accent-800 to-home-gradient-end text-white {{ $hasNetworkPreview ? 'aspect-[4/5]' : 'h-24 sm:h-32' }}">
                                             <x-contact-icon class="size-12" :url="$link->url" :icon="$link->icon_key" />
                                         </div>
                                     @endif
@@ -312,15 +312,15 @@
                                         @endphp
                                         <img class="size-full bg-[radial-gradient(ellipse,var(--home-subtle),var(--home-surface)_72%)] object-contain p-6 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.06]" src="{{ asset('images/illustrations/'.$fallbackImage) }}" alt="" width="1024" height="683" loading="lazy" decoding="async">
                                     @endif
-                                    <span class="absolute top-5 left-5 max-w-[calc(100%-40px)] rounded-full bg-[#1e1135]/90 px-3 py-1 text-xs font-bold text-violet-100 backdrop-blur-md" aria-hidden="true">{{ $post->category?->publicText('name') ?: __('Article') }}</span>
-                                    <h3 id="home-article-{{ $post->id }}" class="absolute inset-0 grid place-content-center gap-2 bg-violet-950/75 px-12 text-center text-lg font-bold opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 [overflow-wrap:anywhere]">
+                                    <span class="absolute top-5 left-5 max-w-[calc(100%-40px)] rounded-full bg-home-dark-surface/90 px-3 py-1 text-xs font-bold text-home-accent-100 backdrop-blur-md" aria-hidden="true">{{ $post->category?->publicText('name') ?: __('Article') }}</span>
+                                    <h3 id="home-article-{{ $post->id }}" class="absolute inset-0 grid place-content-center gap-2 bg-home-accent-950/75 px-12 text-center text-lg font-bold opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 [overflow-wrap:anywhere]">
                                         <span aria-hidden="true" class="text-3xl leading-none font-normal">+</span>{{ $post->publicText('title') }}
                                     </h3>
                                 </div>
-                                <span class="group/arrow absolute right-1 bottom-1 grid size-[52px] place-items-center rounded-full bg-[#8850f7] text-2xl transition-[background-color,scale] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)]
-                                    group-hover:bg-violet-400 group-focus-within:bg-violet-400 motion-safe:group-hover:scale-[1.08]" aria-hidden="true" data-article-arrow>
+                                <span class="group/arrow absolute right-1 bottom-1 grid size-[52px] place-items-center rounded-full bg-home-strong text-2xl transition-[background-color,scale] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)]
+                                    group-hover:bg-home-accent-400 group-focus-within:bg-home-accent-400 motion-safe:group-hover:scale-[1.08]" aria-hidden="true" data-article-arrow>
                                     {{ app()->getLocale() === 'fa' ? '↖' : '↗' }}
-                                    <span class="pointer-events-none absolute right-0 bottom-full mb-2 rounded-full bg-[#1e1135] px-3 py-1 text-xs whitespace-nowrap text-white opacity-0 transition-opacity group-hover/arrow:opacity-100">{{ __('View article') }}</span>
+                                    <span class="pointer-events-none absolute right-0 bottom-full mb-2 rounded-full bg-home-dark-surface px-3 py-1 text-xs whitespace-nowrap text-white opacity-0 transition-opacity group-hover/arrow:opacity-100">{{ __('View article') }}</span>
                                 </span>
                             </a>
                         </article>
@@ -384,7 +384,7 @@
                             $account = explode('/', trim(parse_url($link->url, PHP_URL_PATH) ?? '', '/'))[0];
                         @endphp
                         <li>
-                            <a @class([$contactLink, 'from-[#ed873c] to-[#c12066]' => $network === 'instagram', 'from-[#28a4db] to-[#087caf]' => $network === 'telegram', 'from-violet-800 to-indigo-800' => !in_array($network, ['instagram', 'telegram'], true)])
+                            <a @class([$contactLink, 'from-[#ed873c] to-[#c12066]' => $network === 'instagram', 'from-[#28a4db] to-[#087caf]' => $network === 'telegram', 'from-home-accent-800 to-home-contact-gradient-end' => !in_array($network, ['instagram', 'telegram'], true)])
                                 href="{{ $link->url }}" target="_blank" rel="noopener noreferrer">
                                 <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/20 backdrop-blur-[4px] motion-safe:transition-transform motion-safe:duration-[350ms] motion-safe:group-hover/social:transform-[rotate(-5deg)_scale(1.06)]"><x-contact-icon :url="$link->url" :icon="$link->icon_key" /></span>
                                 <span class="min-w-0 [overflow-wrap:anywhere]">
@@ -407,7 +407,10 @@
         </section>
     </div>
 
-    <dialog id="contact-dialog" class="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-32px)] max-w-xl overflow-y-auto rounded-[24px] border border-(--home-line) bg-(--home-surface) p-0 text-(--home-text) shadow-2xl backdrop:bg-[#0f051d]/75 backdrop:backdrop-blur-sm" aria-labelledby="contact-dialog-title" @if($errors->any() || session('contact_error')) data-auto-open @endif>
+    <x-home-palette />
+    <x-home-quick-contact :links="$networkLinks" />
+
+    <dialog id="contact-dialog" class="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-32px)] max-w-xl overflow-y-auto rounded-[24px] border border-(--home-line) bg-(--home-surface) p-0 text-(--home-text) shadow-2xl backdrop:bg-home-dark-canvas/75 backdrop:backdrop-blur-sm" aria-labelledby="contact-dialog-title" @if($errors->any() || session('contact_error')) data-auto-open @endif>
         <div class="p-6 sm:p-8">
             <div class="flex items-center justify-between gap-4 [&>h2]:text-xl [&>h2]:font-bold">
                 <h2 id="contact-dialog-title">{{ __('Send message') }}</h2>

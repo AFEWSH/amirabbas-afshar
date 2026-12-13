@@ -25,18 +25,78 @@ if (themeToggle) {
     });
 }
 
+const homePalette = document.querySelector('[data-home-palette]');
+
+if (homePalette && typeof homePalette.querySelector('[popover]').showPopover === 'function') {
+    const root = document.documentElement;
+    const hueProperty = '--home-accent-hue-shift';
+    const storageKey = 'portfolio-home-hue';
+    const range = homePalette.querySelector('input[type="range"]');
+    const presets = homePalette.querySelectorAll('[data-palette-shift]');
+    const updateControls = (hue = Number(getComputedStyle(root).getPropertyValue(hueProperty))) => {
+        const shift = hue >= -180 && hue <= 180 ? hue : ((hue + 180) % 360 + 360) % 360 - 180;
+        range.value = shift;
+        presets.forEach((preset) => {
+            preset.setAttribute('aria-pressed', String(Number(preset.dataset.paletteShift) === shift));
+        });
+    };
+    const saveHue = (hue) => {
+        try { localStorage.setItem(storageKey, hue); } catch {}
+    };
+    const applyHue = (hue) => {
+        if (hue?.trim() && Number.isFinite(Number(hue))) {
+            root.style.setProperty(hueProperty, Number(hue));
+            updateControls(Number(hue));
+        } else {
+            root.style.removeProperty(hueProperty);
+            updateControls();
+        }
+    };
+
+    range.addEventListener('input', () => applyHue(range.value));
+    range.addEventListener('change', () => saveHue(range.value));
+    presets.forEach((preset) => preset.addEventListener('click', () => {
+        const shift = preset.dataset.paletteShift;
+        applyHue(shift);
+        saveHue(shift);
+    }));
+    homePalette.querySelector('[data-palette-reset]').addEventListener('click', () => {
+        applyHue(null);
+        try { localStorage.removeItem(storageKey); } catch {}
+    });
+    window.addEventListener('storage', (event) => {
+        if ((event.key === storageKey || event.key === null) && event.storageArea === localStorage) {
+            applyHue(event.newValue);
+        }
+    });
+
+    updateControls();
+    homePalette.hidden = false;
+}
+
 const contactDialog = document.querySelector('#contact-dialog');
+const quickContact = document.querySelector('#home-quick-contact');
+
+quickContact?.addEventListener('click', (event) => {
+    if (event.target.closest('a[href^="#"]')) quickContact.hidePopover();
+});
 
 if (contactDialog) {
-    const opener = document.querySelector('[data-contact-open]');
+    const openers = document.querySelectorAll('[data-contact-open]');
+    let opener = openers[0];
 
-    const openContact = () => {
+    const openContact = (button) => {
         if (contactDialog.open) return;
+        opener = button;
+        if (quickContact?.contains(button)) {
+            quickContact.hidePopover();
+            opener = document.querySelector('#home-quick-contact-trigger');
+        }
         contactDialog.showModal();
         (contactDialog.querySelector('[aria-invalid="true"]') ?? contactDialog.querySelector('#contact-name'))?.focus();
     };
 
-    opener?.addEventListener('click', openContact);
+    openers.forEach(button => button.addEventListener('click', () => openContact(button)));
     contactDialog.querySelector('[data-contact-close]')?.addEventListener('click', () => contactDialog.close());
     contactDialog.addEventListener('click', (event) => {
         if (event.target !== contactDialog) return;
@@ -49,15 +109,103 @@ if (contactDialog) {
         opener?.focus();
     });
 
-    if (contactDialog.hasAttribute('data-auto-open')) openContact();
+    if (contactDialog.hasAttribute('data-auto-open')) openContact(opener);
+}
+
+const homeMore = document.querySelector('#home-more');
+
+if (homeMore) {
+    const trigger = document.querySelector('[data-home-more-open]');
+    const handle = homeMore.querySelector('[data-home-more-handle]');
+    const desktop = matchMedia('(min-width: 992px)');
+    let drag;
+    let didDrag = false;
+
+    const resetDrag = () => {
+        drag = undefined;
+        homeMore.removeAttribute('data-dragging');
+        homeMore.style.removeProperty('--home-more-offset');
+    };
+
+    trigger.addEventListener('click', () => {
+        homeMore.showModal();
+        trigger.setAttribute('aria-expanded', 'true');
+    });
+
+    homeMore.addEventListener('close', () => {
+        resetDrag();
+        trigger.setAttribute('aria-expanded', 'false');
+    });
+
+    homeMore.addEventListener('click', (event) => {
+        if (event.target.closest('a[href^="#"]')) homeMore.close();
+        if (event.target !== homeMore) return;
+
+        const bounds = homeMore.getBoundingClientRect();
+        if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right) {
+            homeMore.close();
+        }
+    });
+
+    handle.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+
+        const transform = getComputedStyle(homeMore).transform;
+        const startOffset = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform).m42;
+        drag = { id: event.pointerId, startY: event.clientY, startOffset, lastY: event.clientY, lastTime: event.timeStamp, velocity: 0 };
+        didDrag = false;
+        homeMore.style.setProperty('--home-more-offset', `${startOffset}px`);
+        homeMore.setAttribute('data-dragging', '');
+        handle.setPointerCapture(event.pointerId);
+    });
+
+    handle.addEventListener('pointermove', (event) => {
+        if (drag?.id !== event.pointerId) return;
+
+        const delta = event.clientY - drag.startY;
+        const elapsed = event.timeStamp - drag.lastTime;
+        if (elapsed > 0) drag.velocity = (event.clientY - drag.lastY) / elapsed;
+        drag.lastY = event.clientY;
+        drag.lastTime = event.timeStamp;
+        didDrag ||= Math.abs(delta) > 6;
+
+        const offset = drag.startOffset + (delta < 0 ? Math.max(-24, delta * .2) : delta);
+        homeMore.style.setProperty('--home-more-offset', `${offset}px`);
+    });
+
+    handle.addEventListener('pointerup', (event) => {
+        if (drag?.id !== event.pointerId) return;
+
+        const delta = event.clientY - drag.startY;
+        const fastSwipe = delta > 30 && drag.velocity > .6 && event.timeStamp - drag.lastTime < 100;
+        if (delta > Math.min(110, homeMore.offsetHeight * .28) || fastSwipe) {
+            drag = undefined;
+            requestAnimationFrame(() => {
+                if (!homeMore.open) return;
+                homeMore.removeAttribute('data-dragging');
+                // Enable the exit transition before closing from the dragged position.
+                void homeMore.offsetHeight;
+                homeMore.close();
+            });
+            return;
+        }
+        resetDrag();
+    });
+
+    handle.addEventListener('lostpointercapture', () => {
+        if (drag) resetDrag();
+    });
+    handle.addEventListener('click', (event) => {
+        if (!didDrag || event.detail === 0) homeMore.close();
+    });
+    desktop.addEventListener('change', () => {
+        if (desktop.matches && homeMore.open) homeMore.close();
+    });
 }
 
 const homeHeader = document.querySelector('[data-home-header]');
-const homeMenu = document.querySelector('#home-menu');
 
-if (homeHeader && homeMenu) {
-    const menuButton = homeHeader.querySelector('[data-home-menu-open]');
-    const desktop = matchMedia('(min-width: 992px)');
+if (homeHeader) {
     let previousY = Math.max(0, window.scrollY);
     let pendingScroll = false;
     homeHeader.toggleAttribute('data-scrolled', previousY > 8);
@@ -69,7 +217,7 @@ if (homeHeader && homeMenu) {
             pendingScroll = false;
             const currentY = Math.max(0, window.scrollY);
             homeHeader.toggleAttribute('data-scrolled', currentY > 8);
-            if (currentY <= homeHeader.offsetHeight || homeMenu.open) {
+            if (currentY <= homeHeader.offsetHeight) {
                 homeHeader.removeAttribute('data-scroll-hidden');
             } else if (Math.abs(currentY - previousY) < 6) {
                 return;
@@ -79,46 +227,6 @@ if (homeHeader && homeMenu) {
             previousY = currentY;
         });
     }, { passive: true });
-
-    menuButton.addEventListener('click', () => {
-        homeHeader.removeAttribute('data-scroll-hidden');
-        homeMenu.showModal();
-        menuButton.setAttribute('aria-expanded', 'true');
-    });
-    homeMenu.addEventListener('click', (event) => {
-        const bounds = homeMenu.getBoundingClientRect();
-        if (event.target === homeMenu && (event.clientX < bounds.left || event.clientX > bounds.right)) {
-            homeMenu.close();
-        }
-        if (event.target.closest('a')) homeMenu.close();
-    });
-    homeMenu.addEventListener('close', () => {
-        menuButton.setAttribute('aria-expanded', 'false');
-        if (!desktop.matches) menuButton.focus({ preventScroll: true });
-    });
-    desktop.addEventListener('change', () => {
-        if (desktop.matches && homeMenu.open) homeMenu.close();
-    });
-
-    const navGroup = homeHeader.querySelector('[data-home-nav-group]');
-    if (navGroup) {
-        const disclosure = navGroup.querySelector('[data-home-nav-disclosure]');
-        navGroup.addEventListener('pointerenter', (event) => {
-            if (event.pointerType === 'mouse') disclosure.open = true;
-        });
-        navGroup.addEventListener('pointerleave', () => {
-            if (!navGroup.contains(document.activeElement)) disclosure.open = false;
-        });
-        navGroup.addEventListener('focusout', (event) => {
-            if (!navGroup.contains(event.relatedTarget) && !navGroup.matches(':hover')) disclosure.open = false;
-        });
-        navGroup.addEventListener('keydown', (event) => {
-            if (event.key !== 'Escape' || !disclosure.open) return;
-            event.preventDefault();
-            disclosure.open = false;
-            disclosure.querySelector('summary').focus();
-        });
-    }
 }
 
 const featuredProjects = document.querySelector('[data-featured-projects]');
