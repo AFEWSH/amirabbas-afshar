@@ -87,13 +87,13 @@
     <header @class([
         'sticky top-0 z-50',
         'site-header' => ! $isHome,
-        'data-[scrolled]:backdrop-blur-xl motion-safe:transition-[translate] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.16,1,.3,1)] [&[data-scroll-hidden]:not(:focus-within)]:-translate-y-full' => $isHome,
+        'data-[scrolled]:backdrop-blur-xl motion-safe:transition-[translate] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.16,1,.3,1)] [&[data-scroll-hidden]:not(:focus-within)]:-translate-y-full backdrop-blur-[14px]' => $isHome,
     ]) @if($isHome) data-home-header @endif>
-        <nav class="{{ $isHome ? 'relative mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6' : 'site-container site-header-inner' }}" aria-label="{{ __('Main navigation') }}">
+        <nav class="{{ $isHome ? 'relative flex h-[72px] w-full items-center justify-between gap-3 px-5' : 'site-container site-header-inner' }}" aria-label="{{ __('Main navigation') }}">
             <a href="{{ $isHome ? '#home' : \App\Support\PublicUrl::route('home') }}" class="{{ $isHome ? 'home-header-brand shrink-0' : 'site-brand' }}">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ $siteName }}" width="1774" height="887" class="{{ $isHome ? 'h-12 w-20 object-contain min-[360px]:w-24 sm:h-14 sm:w-28' : 'h-16 w-32 object-contain sm:h-20 sm:w-40' }}">
+                <img src="{{ asset('images/logo.png') }}" alt="{{ $siteName }}" class="site-header-logo {{ $isHome ? 'w-[190px] object-contain [vertical-align:middle]' : 'object-contain' }}">
             </a>
-            <div class="{{ $isHome ? 'home-desktop-nav hidden min-w-0 flex-wrap items-center gap-x-0.5 text-sm font-medium min-[992px]:flex' : 'desktop-nav' }}">
+            <div class="{{ $isHome ? 'home-desktop-nav hidden min-w-0 grow flex-wrap items-center gap-x-[27px] ps-[33px] text-[16px] font-medium min-[992px]:flex' : 'desktop-nav' }}">
                 @if($isHome)
                     @foreach($homeNavigation as $label => $anchor)
                         <a href="{{ $anchor }}">{{ __($label) }}</a>

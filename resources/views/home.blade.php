@@ -40,7 +40,7 @@
         <div class="relative isolate flex h-[min(112vw,440px)] items-end justify-center min-[768px]:h-[715px] min-[1200px]:max-[1400px]:h-[877px]">
             <div class="pointer-events-none absolute inset-x-0 top-[22%] hidden max-h-[3.5em] select-none overflow-clip text-center text-[clamp(4.5rem,9.4vw,8.4375rem)] font-bold leading-[1.14] text-balance [overflow-wrap:anywhere] min-[992px]:block min-[1200px]:max-[1400px]:top-[13%]" aria-hidden="true">{{ $heroName }}</div>
             <div class="pointer-events-none relative z-10 w-full max-w-[600px]" aria-hidden="true">
-                <img src="{{ asset('images/illustrations/hero-portrait.png') }}" class="aspect-square size-full object-contain" alt="" width="1254" height="1254" fetchpriority="high" decoding="async">
+                <img src="{{ asset('images/illustrations/hero-portrait.png') }}" class="home-hero-portrait aspect-square size-full object-contain" alt="" width="1254" height="1254" fetchpriority="high" decoding="async">
             </div>
             @if($workStatusLabel)
                 <div data-work-status class="pointer-events-none absolute bottom-[20%] left-[3%] z-0 size-[clamp(9.5rem,25vw,13rem)] min-[768px]:bottom-[7%] min-[768px]:left-[calc(50%-23rem)]" aria-hidden="true">
@@ -153,7 +153,7 @@
             <div>
                 @forelse($services as $service)
                     <article>
-                        <a class="group/service grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-[14px] border-b border-(--home-line) px-4 py-6
+                        <a class="{{ $loop->first ? 'border-t' : '' }} home-service-link group/service relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 overflow-hidden rounded-[14px] border-b border-(--home-line) px-4 py-6
                             transition-[background-color,translate] duration-300 ease-[cubic-bezier(.25,.46,.45,.94)] hover:bg-(--home-surface) focus-visible:bg-(--home-surface)
                             motion-safe:hover:-translate-x-1.5 focus-visible:outline-offset-[-3px] min-[768px]:grid-cols-[100px_minmax(0,1fr)_auto] min-[768px]:gap-x-5 min-[768px]:px-5 min-[768px]:py-7 [overflow-wrap:anywhere]"
                             href="{{ \App\Support\PublicUrl::route('services.index') }}#service-{{ $service->id }}">
@@ -167,6 +167,7 @@
                                 @endif
                             </div>
                             <span class="col-span-2 inline-flex min-h-9 w-fit max-w-full items-center rounded-full bg-(--home-primary) px-4 py-1.5 text-center text-sm font-bold text-white
+                                shadow-[0_6px_16px_-6px_color-mix(in_srgb,var(--home-primary)_45%,transparent)]
                                 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:group-hover/service:scale-[1.05] min-[768px]:col-span-1 min-[768px]:max-w-48">
                                 @if($service->publicText('price'))
                                     <span class="sr-only">{{ __('Price') }}</span>{{ $service->publicText('price') }}

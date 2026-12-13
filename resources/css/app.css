@@ -187,6 +187,17 @@ html[data-theme='light'] .home-theme {
     .site-brand-mark { @apply ms-1 font-mono text-pink-light; }
     .desktop-nav { @apply hidden items-center gap-0 rounded-full border border-white/5 bg-white/[0.035] p-1 text-xs text-muted md:flex lg:gap-1 lg:text-sm; }
     .nav-link { @apply rounded-full px-2 py-2 transition-colors hover:text-paper focus-visible:text-paper lg:px-3; }
+    .nav-link:after {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 100px;
+        position: absolute;
+        background: #e6ebee;
+        right: -15px;
+        top: calc(50% - 3px);
+        transition: all 0.3s;
+    }
     .nav-link[aria-current='page'] { @apply bg-sun text-ink hover:text-ink; }
     .header-actions { @apply flex shrink-0 items-center gap-2; }
     .header-contact { @apply hidden rounded-full bg-pink px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-pink/15 transition hover:bg-pink/85 sm:inline-flex; }
@@ -355,28 +366,45 @@ html[data-theme='light'] .home-theme {
 
 .home-desktop-nav a {
     position: relative;
-    padding: .625rem clamp(.45rem, .75vw, .85rem);
-    border-radius: .5rem;
+    padding-block: .375rem;
     white-space: nowrap;
 }
 
-.home-desktop-nav a::after {
+.home-desktop-nav a::before {
     content: "";
     position: absolute;
-    inset: auto .75rem .3rem;
-    height: 2px;
-    border-radius: 999px;
-    background: var(--home-focus);
-    transform: scaleX(0);
+    inset-inline-start: -15px;
+    top: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--home-muted);
 }
 
-.home-desktop-nav a:is(:hover, :focus-visible) {
-    background: var(--home-subtle);
-    color: var(--home-focus);
+.home-desktop-nav a:is(:hover, :focus-visible)::before {
+    background-color: var(--home-focus);
 }
 
-.home-desktop-nav a:is(:hover, :focus-visible)::after {
-    transform: scaleX(1);
+.home-service-link::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 4px;
+    background-color: var(--home-focus);
+    opacity: 0;
+    transform: scaleY(0);
+    pointer-events: none;
+}
+
+.home-service-link:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-service-link::before {
+        transition: transform 300ms ease, opacity 300ms ease;
+    }
 }
 
 .home-nav-link,
@@ -671,8 +699,10 @@ html[data-theme='light'] .home-theme {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .home-desktop-nav a,
-    .home-desktop-nav a::after,
+    .home-desktop-nav a::before {
+        transition: background-color 300ms ease;
+    }
+
     .home-header-brand img,
     .home-quick-trigger,
     .home-quick-trigger svg,
@@ -707,15 +737,18 @@ html[data-theme='light'] .home-theme {
         [data-home-header]::after {
             animation: home-header-gradient 6s ease-in-out infinite alternate;
         }
-
-        .home-header-brand img {
-            animation: home-brand-float 5s ease-in-out infinite;
-        }
-
-        .home-header-brand:is(:hover, :focus-visible) img {
-            transform: rotate(-4deg) scale(1.06);
-        }
     }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-hero-portrait {
+        animation: home-portrait-float 3s ease-in-out infinite;
+    }
+}
+
+@keyframes home-portrait-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
 }
 
 @keyframes home-header-gradient {
@@ -723,7 +756,17 @@ html[data-theme='light'] .home-theme {
     to { background-position: 100% 0; }
 }
 
-@keyframes home-brand-float {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-header-logo {
+        mask: linear-gradient(-60deg, #fff 42%, rgb(0 0 0 / 33%), #fff 58%) right center / 400% 100% no-repeat;
+        animation: Rwshine 4s ease-in-out infinite;
+    }
+}
+
+@keyframes Rwshine {
+    100% {
+        -webkit-mask-position: left center;
+        mask-position: left center;
+    }
 }
