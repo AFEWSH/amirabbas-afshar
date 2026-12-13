@@ -17,6 +17,24 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Dana';
+    src: url('../fonts/Dana-PersianDigits-Regular.woff') format('woff');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0030-0039;
+}
+
+@font-face {
+    font-family: 'Dana';
+    src: url('../fonts/Dana-PersianDigits-Bold.woff') format('woff');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0030-0039;
+}
+
 @theme {
     --color-canvas: #111719;
     --color-ink: #111719;
