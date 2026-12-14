@@ -10,7 +10,7 @@ class SocialLink extends Model
 {
     use HasPublicTranslations;
 
-    protected $fillable = ['label', 'url', 'icon_key', 'sort_order', 'is_visible', 'label_fa', 'show_above_footer', 'preview_image_path'];
+    protected $fillable = ['label', 'url', 'icon_key', 'sort_order', 'is_visible', 'label_fa', 'show_above_footer', 'preview_image_path', 'carousel_icon_path'];
 
     protected function casts(): array
     {

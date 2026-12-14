@@ -1,4 +1,4 @@
-@props(['profile' => null, 'settings' => null, 'title' => 'Home', 'description' => null, 'canonical' => null, 'image' => null, 'type' => 'website', 'variant' => 'default'])
+@props(['profile' => null, 'settings' => null, 'title' => 'Home', 'description' => null, 'canonical' => null, 'image' => null, 'type' => 'website', 'variant' => 'default', 'visibleHomeSections' => []])
 @php
     $isHome = $variant === 'home';
     $homeContainer = 'mx-auto w-[calc(100%-24px)] min-[576px]:max-w-[516px] min-[768px]:max-w-[696px] min-[992px]:max-w-[936px] min-[1200px]:max-w-[1116px] min-[1400px]:max-w-[1296px]';
@@ -12,12 +12,13 @@
         'FAQ' => '#faqs',
         'Contact' => '#contact',
     ];
+    $homeNavigation = array_intersect_key($homeNavigation, $visibleHomeSections);
     $homeAction = 'home-nav-action inline-flex min-h-10 shrink-0 items-center justify-center px-3 text-sm font-bold';
     $homeFooterButton = 'group/network flex h-11 min-w-11 items-center justify-center rounded-full border border-(--home-line) bg-(--home-surface) px-0 text-(--home-text)
         shadow-[0_2px_5px_#0000000d] data-[active]:border-transparent data-[active]:bg-home-highlight data-[active]:text-home-on-highlight data-[active]:shadow-[0_6px_14px_color-mix(in_oklab,var(--color-home-primary)_25.1%,transparent)]
-        motion-safe:transition-[background-color,color,box-shadow,padding] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.25,1,.5,1)] md:h-12 md:min-w-12 md:px-3 md:data-[active]:px-5';
+        motion-safe:transition-[background-color,border-color,color,box-shadow,padding] motion-safe:duration-(--home-hover-duration) motion-safe:ease-[cubic-bezier(.25,1,.5,1)] md:h-12 md:min-w-12 md:px-3 md:data-[active]:px-5';
     $homeFooterLabel = 'hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-bold opacity-0 ltr:-translate-x-2.5 rtl:translate-x-2.5
-        motion-safe:transition-[max-width,opacity,translate,margin] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.25,1,.5,1)]
+        motion-safe:transition-[max-width,opacity,translate,margin] motion-safe:duration-(--home-hover-duration) motion-safe:ease-[cubic-bezier(.25,1,.5,1)]
         group-data-[active]/network:ms-2 group-data-[active]/network:max-w-[150px] group-data-[active]/network:translate-x-0 group-data-[active]/network:opacity-100 md:block';
     $footerNavigation = [
         'About' => \App\Support\PublicUrl::route('home').'#about',
@@ -186,16 +187,16 @@
             @if($isHome)
                 <nav class="order-2 mt-7 grid justify-items-center gap-4 md:mt-2" aria-label="{{ __('Footer navigation') }}">
                     <div class="flex flex-wrap justify-center gap-7 md:gap-9">
-                        @foreach(['Contact', 'Projects'] as $label)
+                        @foreach(array_intersect(['Contact', 'Projects'], array_keys($homeNavigation)) as $label)
                             <a @class([
                                 'group/tile relative isolate flex min-h-32 w-24 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/15 p-2 text-center text-sm font-bold text-white shadow-lg
-                                 motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-xl
+                                 motion-safe:transition-[translate,box-shadow] motion-safe:duration-(--home-hover-duration) motion-safe:hover:-translate-y-0.5 hover:shadow-xl
                                  before:absolute before:inset-0 before:-z-10 before:bg-[repeating-radial-gradient(circle_at_50%_35%,transparent_0_8px,#ffffff17_9px_10px)]',
                                 'bg-linear-to-br from-home-accent-600 to-home-accent-950 shadow-home-accent-950/25' => $label === 'Contact',
                                 'bg-linear-to-br from-emerald-700 to-teal-950 shadow-emerald-950/25' => $label === 'Projects',
-                            ]) href="{{ $footerNavigation[$label] }}">
+                            ]) href="{{ $homeNavigation[$label] }}">
                                 <span class="grid size-12 place-items-center rounded-xl border border-white/20 bg-white/15 shadow-md
-                                    motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/tile:-rotate-6 motion-safe:group-hover/tile:scale-105" aria-hidden="true">
+                                    motion-safe:transition-transform motion-safe:duration-(--home-hover-duration) motion-safe:group-hover/tile:-rotate-6 motion-safe:group-hover/tile:scale-105" aria-hidden="true">
                                     @if($label === 'Contact')
                                         <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.5-3.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 10h7m-7 4h5"/></svg>
                                     @else
@@ -207,8 +208,8 @@
                         @endforeach
                     </div>
                     <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-medium text-(--home-muted)">
-                        @foreach(['About', 'Articles', 'Services', 'FAQ'] as $label)
-                            <a class="rounded-sm underline-offset-4 transition-colors hover:text-(--home-focus) hover:underline" href="{{ $footerNavigation[$label] }}">{{ __($label) }}</a>
+                        @foreach(array_intersect(['About', 'Articles', 'Services', 'FAQ'], array_keys($homeNavigation)) as $label)
+                            <a class="rounded-sm underline decoration-transparent underline-offset-4 transition-colors duration-(--home-hover-duration) hover:text-(--home-focus) hover:decoration-current" href="{{ $homeNavigation[$label] }}">{{ __($label) }}</a>
                         @endforeach
                     </div>
                 </nav>
@@ -236,12 +237,18 @@
                 </div>
                 <div class="order-5 flex flex-col items-center justify-center gap-2 py-4 text-center text-[13px] text-(--home-muted) md:col-span-2 md:flex-row md:gap-4">
                     <p class="[overflow-wrap:anywhere]">© {{ date('Y') }} {{ $siteName }}</p>
-                    <a class="group/top inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors hover:text-(--home-focus) md:border-s md:border-(--home-line) md:ps-4"
-                        href="#main">{{ __('Back to top') }} <span class="motion-safe:transition-transform motion-safe:group-hover/top:-translate-y-0.5" aria-hidden="true">↑</span></a>
+                    <a class="group/top inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors duration-(--home-hover-duration) hover:text-(--home-focus) md:border-s md:border-(--home-line) md:ps-4"
+                        href="#main">{{ __('Back to top') }} <span class="motion-safe:transition-transform motion-safe:duration-(--home-hover-duration) motion-safe:group-hover/top:-translate-y-0.5" aria-hidden="true">↑</span></a>
                 </div>
             @else
                 <div class="sm:text-end">
-                    <a class="button-secondary" href="#main">{{ __('Back to top') }} <span aria-hidden="true">↑</span></a>
+                    <a class="button-secondary" href="#main">
+                        {{ __('Back to top') }}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                            <path d="M0 0h24v24H0z" fill="none" />
+                            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 14l6-6l6 6" />
+                        </svg>
+                    </a>
                     <p class="mt-5 text-xs text-muted">© {{ date('Y') }} {{ $siteName }}</p>
                 </div>
             @endif

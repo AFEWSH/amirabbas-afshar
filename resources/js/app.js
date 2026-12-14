@@ -386,21 +386,27 @@ const socialCarousel = document.querySelector('[data-social-carousel]');
 if (socialCarousel) {
     const track = socialCarousel.querySelector('[data-social-track]');
     const cards = [...track.querySelectorAll('[data-social-card]')];
+    const icons = [...socialCarousel.querySelectorAll('[data-social-icon]')];
     const follow = socialCarousel.querySelector('[data-social-follow]');
+    const followLabel = follow.querySelector('[data-social-follow-label]').textContent;
     const previous = socialCarousel.querySelector('[data-social-prev]');
     const next = socialCarousel.querySelector('[data-social-next]');
 
     if (previous && next) {
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         let current = cards.findIndex((card) => card.hasAttribute('data-current'));
+        let trackWidth = track.clientWidth;
         let frame = 0;
         let cardMotion = [];
 
         const activate = (index) => {
             cards[current].removeAttribute('data-current');
+            icons[current].removeAttribute('data-current');
             current = index;
             cards[current].setAttribute('data-current', '');
+            icons[current].setAttribute('data-current', '');
             follow.href = cards[current].href;
+            follow.setAttribute('aria-label', `${followLabel} · ${cards[current].getAttribute('aria-label')}`);
             previous.disabled = current === 0;
             next.disabled = current === cards.length - 1;
         };
@@ -450,7 +456,13 @@ if (socialCarousel) {
         previous.addEventListener('click', () => move(-1));
         next.addEventListener('click', () => move(1));
         track.addEventListener('scroll', scheduleCards, { passive: true });
-        new ResizeObserver(scheduleCards).observe(track);
+        new ResizeObserver(() => {
+            if (trackWidth !== track.clientWidth) {
+                trackWidth = track.clientWidth;
+                move(0, true);
+            }
+            scheduleCards();
+        }).observe(track);
         reducedMotion.addEventListener('change', syncMotion);
         activate(current);
         move(0, true);

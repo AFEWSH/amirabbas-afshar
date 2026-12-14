@@ -52,7 +52,7 @@ class ProfileAndSkillsTest extends TestCase
         }
     }
 
-    public function test_admin_can_upload_and_replace_a_social_carousel_image(): void
+    public function test_admin_can_upload_and_replace_social_carousel_images_and_icons(): void
     {
         Storage::fake('social_link_images');
         Filament::setCurrentPanel(Filament::getPanel('admin'));
@@ -71,40 +71,65 @@ class ProfileAndSkillsTest extends TestCase
         }
 
         Livewire::test(ManageSocialLinks::class)
-            ->callAction('create', data: $fields + ['preview_image_path' => [UploadedFile::fake()->image('preview.jpg', 480, 720)]])
+            ->callAction('create', data: $fields + ['carousel_icon_path' => [UploadedFile::fake()->create('icon.svg', 1, 'image/svg+xml')]])
+            ->assertHasErrors();
+
+        Livewire::test(ManageSocialLinks::class)
+            ->callAction('create', data: $fields + [
+                'preview_image_path' => [UploadedFile::fake()->image('preview.jpg', 480, 720)],
+                'carousel_icon_path' => [UploadedFile::fake()->image('icon.png', 96, 96)],
+            ])
             ->assertHasNoErrors();
 
         $link = SocialLink::firstOrFail();
         $original = $link->preview_image_path;
-        Storage::disk('social_link_images')->assertExists($original);
+        $originalIcon = $link->carousel_icon_path;
+        Storage::disk('social_link_images')->assertExists([$original, $originalIcon]);
 
         Livewire::test(ManageSocialLinks::class)
-            ->callTableAction('edit', $link, data: $fields + ['preview_image_path' => [UploadedFile::fake()->image('replacement.png', 640, 480)]])
+            ->callTableAction('edit', $link, data: $fields + [
+                'preview_image_path' => [UploadedFile::fake()->image('replacement.png', 640, 480)],
+                'carousel_icon_path' => [UploadedFile::fake()->image('replacement-icon.png', 128, 128)],
+            ])
             ->assertHasNoErrors();
 
         $this->assertNotSame($original, $link->refresh()->preview_image_path);
-        Storage::disk('social_link_images')->assertExists($link->preview_image_path);
+        $this->assertNotSame($originalIcon, $link->carousel_icon_path);
+        Storage::disk('social_link_images')->assertExists([$link->preview_image_path, $link->carousel_icon_path]);
     }
 
     public function test_carousel_images_are_only_served_for_visible_links_with_valid_files(): void
     {
         Storage::fake('social_link_images');
         $image = UploadedFile::fake()->image('preview.png', 480, 720)->store('', 'social_link_images');
+        $icon = UploadedFile::fake()->image('icon.png', 96, 96)->store('icons', 'social_link_images');
         $link = SocialLink::create(['label' => 'Instagram', 'label_fa' => 'اینستاگرام', 'url' => 'https://instagram.com/portfolio',
-            'is_visible' => true, 'preview_image_path' => $image]);
-        $url = route('social-link-images.show', $link);
+            'is_visible' => true, 'preview_image_path' => $image, 'carousel_icon_path' => $icon]);
+        SocialLink::create(['label' => 'No upload', 'url' => 'https://example.test/no-upload', 'is_visible' => true, 'preview_image_path' => 'missing.png']);
+        $url = route('social-link-images.show', $link, absolute: false);
+        $iconUrl = route('social-link-icons.show', $link, absolute: false);
 
-        $this->get('/')->assertOk()->assertSee($url);
-        $this->get('/en')->assertOk()->assertSee($url);
+        $this->get('/')->assertOk()->assertSee($url)->assertSee($iconUrl);
+        $home = $this->get('/en')->assertOk()->assertSee($url)->assertSee($iconUrl)->assertDontSee('data-social-next');
+        $document = new DOMDocument;
+        @$document->loadHTML($home->getContent());
+        $xpath = new DOMXPath($document);
+        $this->assertSame(1.0, $xpath->evaluate('count(//*[@data-social-card])'));
+        $this->assertSame(1.0, $xpath->evaluate('count(//*[@data-social-card]//img)'));
+        $this->assertSame('', $xpath->evaluate('normalize-space(//*[@data-social-card])'));
+        $this->assertSame('https://instagram.com/portfolio', $xpath->evaluate('string(//*[@data-social-follow]/@href)'));
         $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/png')->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->get($iconUrl)->assertOk()->assertHeader('Content-Type', 'image/png')->assertHeader('X-Content-Type-Options', 'nosniff');
 
         $link->update(['is_visible' => false]);
-        $this->get('/en')->assertOk()->assertDontSee($url);
+        $this->get('/en')->assertOk()->assertDontSee($url)->assertDontSee($iconUrl);
         $this->get($url)->assertNotFound();
+        $this->get($iconUrl)->assertNotFound();
 
         Storage::disk('social_link_images')->put('not-an-image.jpg', '<svg xmlns="http://www.w3.org/2000/svg"></svg>');
-        $link->update(['is_visible' => true, 'preview_image_path' => 'not-an-image.jpg']);
+        $link->update(['is_visible' => true, 'preview_image_path' => 'not-an-image.jpg', 'carousel_icon_path' => 'not-an-image.jpg']);
         $this->get($url)->assertNotFound();
+        $this->get($iconUrl)->assertNotFound();
 
         $link->update(['preview_image_path' => null]);
         $this->get('/en')->assertOk()->assertDontSee($url)->assertSee('Instagram');
@@ -204,7 +229,7 @@ class ProfileAndSkillsTest extends TestCase
 
     public function test_admin_can_change_and_hide_the_localized_home_work_status(): void
     {
-        $this->get('/')->assertOk()->assertDontSee('data-work-status', false);
+        $this->get('/')->assertOk()->assertDontSee('data-work-status', false)->assertDontSee('data-contact-work-status', false);
 
         Filament::setCurrentPanel(Filament::getPanel('admin'));
         $admin = User::create(['name' => 'Admin', 'email' => 'admin@example.test', 'password' => 'password']);
@@ -215,14 +240,14 @@ class ProfileAndSkillsTest extends TestCase
             ->set('data.work_status', 'available')
             ->call('save')->assertHasNoErrors();
 
-        $this->get('/')->assertSee('آماده همکاری');
+        $this->get('/')->assertSeeInOrder(['data-contact-work-status', 'text-emerald-300', 'آماده همکاری'], false);
         $this->get('/en')->assertSee('Open to work');
 
         Livewire::test(EditProfile::class)
             ->set('data.work_status', 'employed')
             ->call('save')->assertHasNoErrors();
 
-        $this->get('/en')->assertSee('Currently employed')->assertDontSee('Open to work');
+        $this->get('/en')->assertSeeInOrder(['data-contact-work-status', 'text-sky-300', 'Currently employed'], false)->assertDontSee('Open to work');
 
         Livewire::test(EditProfile::class)
             ->set('data.work_status', 'invalid')
@@ -234,7 +259,7 @@ class ProfileAndSkillsTest extends TestCase
             ->call('save')->assertHasNoErrors();
 
         $this->assertDatabaseHas('profiles', ['id' => 1, 'work_status' => null]);
-        $this->get('/en')->assertDontSee('data-work-status', false);
+        $this->get('/en')->assertDontSee('data-work-status', false)->assertDontSee('data-contact-work-status', false);
     }
 
     public function test_admin_can_save_singleton_profile_and_manage_collections(): void

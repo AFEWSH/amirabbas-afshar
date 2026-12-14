@@ -43,6 +43,11 @@ class SocialLinkResource extends Resource
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096)
                     ->rule('dimensions:min_width=320,min_height=180,max_width=4000,max_height=4000')
                     ->helperText('Shown in this network’s homepage carousel card. Landscape and portrait images are accepted.'),
+                FileUpload::make('carousel_icon_path')->label('Carousel icon')
+                    ->disk('social_link_images')->directory('icons')->visibility('private')->image()->preventFilePathTampering()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(512)
+                    ->rule('dimensions:max_width=1024,max_height=1024')
+                    ->helperText('Shown beside the active carousel image. Leave blank to use the network icon above.'),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
                 Toggle::make('is_visible')->label('Visible on site')->default(false),
                 Toggle::make('show_above_footer')->label('Show above the footer')->default(false)

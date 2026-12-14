@@ -22,6 +22,7 @@ Route::get('/sharing-image', SiteAssetController::class)->name('site.sharing-ima
 Route::get('/project-images/{image}', ProjectImageController::class)->name('project-images.show');
 Route::get('/blog-images/{post}', BlogImageController::class)->name('blog-images.show');
 Route::get('/social-link-images/{socialLink}', SocialLinkImageController::class)->name('social-link-images.show');
+Route::get('/social-link-icons/{socialLink}', SocialLinkImageController::class)->defaults('variant', 'icon')->name('social-link-icons.show');
 Route::get('/resume/{language}', ResumeDownloadController::class)->name('resume.download');
 
 foreach (['fa' => '', 'en' => 'en'] as $locale => $prefix) {

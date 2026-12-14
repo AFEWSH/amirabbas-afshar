@@ -7,6 +7,7 @@
         ['Home', '#home', 'm3 10 8-6.5a1.6 1.6 0 0 1 2 0l8 6.5 M5 9v9a2 2 0 0 0 2 2h3v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5h3a2 2 0 0 0 2-2V9'],
         ['Contact', '#contact', 'M20.6 3.5 4 10.1a.8.8 0 0 0 0 1.5l6 2.4 2.4 6a.8.8 0 0 0 1.5 0l6.6-16.6ZM10 14l5-5'],
     ];
+    $items = array_filter($items, fn ($item) => isset($navigation[$item[0]]));
     $moreLinks = array_diff($navigation, array_column($items, 1));
 @endphp
 
@@ -21,6 +22,7 @@
             <span @class(['sr-only' => $anchor === '#home'])>{{ __($label) }}</span>
         </a>
     @endforeach
+    @if($moreLinks !== [])
     <button type="button" class="home-mobile-nav-link cursor-pointer" data-home-more-open
         aria-haspopup="dialog" aria-controls="home-more" aria-expanded="false">
         <span class="home-mobile-nav-icon" aria-hidden="true">
@@ -32,7 +34,10 @@
         </span>
         <span>{{ __('More') }}</span>
     </button>
+    @endif
 </nav>
+
+@if($moreLinks !== [])
 
 <dialog id="home-more" class="home-more-sheet" aria-labelledby="home-more-title">
     <button type="button" class="home-more-handle" data-home-more-handle aria-label="{{ __('Close') }}">
@@ -61,3 +66,4 @@
         @endforeach
     </ul>
 </dialog>
+@endif

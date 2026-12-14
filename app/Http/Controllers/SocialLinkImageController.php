@@ -8,9 +8,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SocialLinkImageController
 {
-    public function __invoke(SocialLink $socialLink): StreamedResponse
+    public function __invoke(SocialLink $socialLink, string $variant = 'preview'): StreamedResponse
     {
-        $path = $socialLink->preview_image_path;
+        $path = $variant === 'icon' ? $socialLink->carousel_icon_path : $socialLink->preview_image_path;
         abort_unless($socialLink->is_visible && $path, 404);
 
         $disk = Storage::disk('social_link_images');

@@ -3,7 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\BlogPost;
+use App\Models\Faq;
+use App\Models\Profile;
 use App\Models\Project;
+use App\Models\Service;
+use App\Models\WorkExperience;
 use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -16,23 +20,29 @@ class PublicLocaleRoutesTest extends TestCase
     {
         $this->get('/')->assertOk()
             ->assertSee('lang="fa" dir="rtl"', false)
-            ->assertSee('href="'.route('en.home').'"', false)
-            ->assertSee('href="'.route('projects.index').'"', false);
+            ->assertSee('href="'.route('en.home').'"', false);
 
         $this->get('/en')->assertOk()
             ->assertSee('lang="en" dir="ltr"', false)
-            ->assertSee('href="'.route('home').'"', false)
+            ->assertSee('href="'.route('home').'"', false);
+
+        $this->get('/projects')->assertOk()
+            ->assertSee('lang="fa" dir="rtl"', false)
+            ->assertSee('href="'.route('projects.index').'"', false);
+
+        $this->get('/en/projects')->assertOk()
+            ->assertSee('lang="en" dir="ltr"', false)
             ->assertSee('href="'.route('en.projects.index').'"', false)
             ->assertSee('href="'.route('en.blog.index').'"', false);
 
-        $this->get('/projects')->assertOk()->assertSee('lang="fa" dir="rtl"', false);
-        $this->get('/en/projects')->assertOk()->assertSee('lang="en" dir="ltr"', false);
         $this->get('/blog')->assertOk()->assertSee('lang="fa" dir="rtl"', false);
         $this->get('/en/blog')->assertOk()->assertSee('lang="en" dir="ltr"', false);
     }
 
     public function test_home_mobile_navigation_shows_primary_links_and_moves_remaining_links_into_more(): void
     {
+        $this->createHomeContent();
+
         foreach (['/', '/en'] as $path) {
             $response = $this->get($path)->assertOk();
             $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
@@ -66,6 +76,45 @@ class PublicLocaleRoutesTest extends TestCase
         }
     }
 
+    public function test_home_footer_links_to_page_sections_in_both_locales(): void
+    {
+        $this->createHomeContent();
+
+        foreach (['/', '/en'] as $path) {
+            $response = $this->get($path)->assertOk();
+            $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+
+            $anchors = [];
+            foreach ($document->querySelectorAll('footer nav a') as $link) {
+                $anchors[] = $link->getAttribute('href');
+            }
+
+            $this->assertSame(['#contact', '#projects', '#about', '#articles', '#services', '#faqs'], $anchors);
+
+            foreach ($anchors as $anchor) {
+                $this->assertNotNull($document->querySelector('section'.$anchor));
+            }
+        }
+    }
+
+    public function test_home_hides_empty_sections_and_their_navigation_links(): void
+    {
+        Project::create(['title' => 'Draft project', 'slug' => 'draft', 'summary' => 'Draft', 'status' => 'draft', 'is_featured' => true]);
+
+        foreach (['/', '/en'] as $path) {
+            $response = $this->get($path)->assertOk();
+            $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+
+            foreach (['about', 'projects', 'services', 'experience', 'articles', 'faqs'] as $id) {
+                $this->assertNull($document->querySelector('section#'.$id));
+                $this->assertNull($document->querySelector('a[href="#'.$id.'"]'));
+            }
+
+            $this->assertNull($document->querySelector('#home-more'));
+            $this->assertNotNull($document->querySelector('section#contact'));
+        }
+    }
+
     public function test_detail_switch_keeps_slug_and_drafts_are_hidden_in_both_locales(): void
     {
         Project::create(['title' => 'Live project', 'title_fa' => 'پروژه زنده', 'summary_fa' => 'خلاصه', 'slug' => 'live-project', 'summary' => 'Summary', 'status' => 'published', 'published_at' => now()->subDay()]);
@@ -89,5 +138,15 @@ class PublicLocaleRoutesTest extends TestCase
             ->assertRedirect(route('en.home').'#contact');
 
         $this->get('/admin/login')->assertOk()->assertSee('lang="en"', false);
+    }
+
+    private function createHomeContent(): void
+    {
+        Profile::create(['id' => 1, 'full_name' => 'Name', 'approach' => 'Approach', 'approach_fa' => 'رویکرد']);
+        WorkExperience::create(['company' => 'Company', 'company_fa' => 'شرکت', 'job_title' => 'Developer', 'job_title_fa' => 'توسعه‌دهنده', 'start_date' => '2024-01-01', 'is_visible' => true]);
+        Project::create(['title' => 'Project', 'title_fa' => 'پروژه', 'summary' => 'Summary', 'summary_fa' => 'خلاصه', 'slug' => 'featured', 'status' => 'published', 'published_at' => now()->subDay(), 'is_featured' => true]);
+        Service::create(['name' => 'Service', 'name_fa' => 'خدمت', 'duration' => 'One week', 'duration_fa' => 'یک هفته', 'price' => 'Fixed', 'price_fa' => 'ثابت', 'description' => 'Description', 'description_fa' => 'توضیحات', 'is_published' => true]);
+        BlogPost::create(['title' => 'Article', 'title_fa' => 'مقاله', 'excerpt' => 'Excerpt', 'excerpt_fa' => 'خلاصه', 'content' => 'Content', 'content_fa' => 'متن', 'slug' => 'article', 'status' => 'published', 'published_at' => now()->subDay()]);
+        Faq::create(['question' => 'Question', 'question_fa' => 'سؤال', 'answer' => 'Answer', 'answer_fa' => 'پاسخ', 'is_published' => true]);
     }
 }
