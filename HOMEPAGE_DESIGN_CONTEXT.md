@@ -270,16 +270,11 @@ Current implementation displays section-specific empty messages. A redesign must
 
 | Context | Current font setup |
 |---|---|
-| Persian | Locally bundled Dana Regular and Bold; fallback fonts include Tahoma |
+| Persian | Locally bundled Dana Pro variable webfont with Tahoma among its fallbacks |
 | English | System sans-serif stack |
 | Small code-like details | System monospace utilities |
 
-Available font files:
-
-- `resources/fonts/Dana-Regular.ttf`
-- `resources/fonts/Dana-Bold.ttf`
-
-Only weights 400 and 700 are explicitly supplied. Current heavier utility weights may rely on browser synthesis.
+The webfont at `resources/fonts/DanaVF.woff2` supports weights 10–990. Persian pages enable the OpenType feature `ss02` to display Latin digits with Persian glyphs.
 
 Fonts use `font-display: swap`.
 

@@ -2,37 +2,11 @@
 @source '../views/**/*.blade.php';
 
 @font-face {
-    font-family: 'Dana';
-    src: url('../fonts/Dana-Regular.ttf') format('truetype');
+    font-family: 'Dana Pro';
+    src: url('../fonts/DanaVF.woff2') format('woff2');
     font-style: normal;
-    font-weight: 400;
+    font-weight: 10 990;
     font-display: swap;
-}
-
-@font-face {
-    font-family: 'Dana';
-    src: url('../fonts/Dana-Bold.ttf') format('truetype');
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Dana';
-    src: url('../fonts/Dana-PersianDigits-Regular.woff') format('woff');
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    unicode-range: U+0030-0039;
-}
-
-@font-face {
-    font-family: 'Dana';
-    src: url('../fonts/Dana-PersianDigits-Bold.woff') format('woff');
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    unicode-range: U+0030-0039;
 }
 
 /* Change the hue shift to preview a different accent palette. */
@@ -171,7 +145,12 @@ html[data-theme='light'] .home-theme {
         background-size: 7px 7px;
         background-attachment: fixed;
     }
-    html[lang='fa'] body { font-family: 'Dana', Tahoma, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif; line-height: 1.8; }
+    html[lang='fa'] body {
+        font-family: 'Dana Pro', Tahoma, 'Noto Sans Arabic', 'DejaVu Sans', sans-serif;
+        /* Dana's stylistic set displays Latin digits with Persian glyphs. */
+        font-feature-settings: "ss02";
+        line-height: 1.8;
+    }
     html[lang='fa'] [type='email'], html[lang='fa'] [type='url'] { direction: ltr; text-align: left; }
     html[lang='fa'] .uppercase { text-transform: none; letter-spacing: normal; }
     a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }

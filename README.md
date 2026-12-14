@@ -2,7 +2,7 @@
 
 A bilingual portfolio and technical blog for Amir Abbas Afshar, a full-stack developer focused on PHP and Laravel. One Laravel application serves the public website and a private Filament administration panel, backed by a shared relational database.
 
-The public site supports Persian (RTL) and English (LTR), with a responsive dark interface, custom 3D illustrations, and Dana typography for Persian content.
+The public site supports Persian (RTL) and English (LTR), with a responsive dark interface, custom 3D illustrations, and Dana Pro variable typography for Persian content.
 
 ## Features
 

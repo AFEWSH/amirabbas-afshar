@@ -14,7 +14,7 @@ Dark developer portfolio based on `homepage-reference.png`: deep charcoal with a
 
 Use a consistent content width, generous spacing, rounded surfaces, restrained hover transitions, semantic headings, keyboard focus, reduced-motion support, and responsive layouts. Reuse the reference's accent colors while keeping each section readable. Hero skill cards use optional admin-configured percentage rings. Grouped skills use textual proficiency labels. Avoid generic admin styling and empty link buttons. Images use useful alt text, responsive sizing, and lazy loading outside the first viewport.
 
-Use Tailwind tokens for color/type/spacing. Keep English on the system font stack and use the locally bundled Dana Regular/Bold fonts for Persian, with no runtime external dependency. Keep markup easy to adapt to `dir="rtl"` later.
+Use Tailwind tokens for color/type/spacing. Keep English on the system font stack and use the locally bundled Dana Pro variable font for Persian, with no runtime external dependency. Keep markup easy to adapt to `dir="rtl"` later.
 
 ## Theme selection
 
@@ -29,7 +29,7 @@ Public pages default to dark and offer a light/dark button in the shared header,
 | رنگ تیره | بوم `#0f051d`، سطح `#1e1135`، مرز `#3b0764`، متن `#f3e8ff` و متن ثانویه `#c4b5d8`. |
 | رنگ روشن | بوم `#f9f5ff`، سطح `#ffffff`، مرز `#e9d5ff`، متن `#1a0636` و متن ثانویه `#55446c`. |
 | رنگ تأکید | بنفش اصلی `#7c3aed`، تأکید روشن `#a78bfa` و سطح کارت تایم‌لاین `#8750f7`. متن روی CTA روشن تیره است. Focus از بنفش روشن در پوستهٔ تیره و بنفش عمیق در پوستهٔ روشن استفاده می‌کند. |
-| تایپوگرافی | Dana محلی برای فارسی و فونت سیستمی برای انگلیسی. تیتر سکشن ۳۲ تا ۵۰ پیکسل، نوشتهٔ نمایشی Hero تا ۱۳۵ پیکسل و متن اصلی ۱۶ پیکسل. نام بزرگ Hero از پروفایل در زبان مسیر و سپس از مقدار جایگزین همان زبان خوانده می‌شود. در موبایل نام خوانا همراه با اطلاعات و اقدامات پروفایل دیده می‌شود. |
+| تایپوگرافی | Dana Pro متغیر و محلی برای فارسی و فونت سیستمی برای انگلیسی. تیتر سکشن ۳۲ تا ۵۰ پیکسل، نوشتهٔ نمایشی Hero تا ۱۳۵ پیکسل و متن اصلی ۱۶ پیکسل. نام بزرگ Hero از پروفایل در زبان مسیر و سپس از مقدار جایگزین همان زبان خوانده می‌شود. در موبایل نام خوانا همراه با اطلاعات و اقدامات پروفایل دیده می‌شود. |
 | کانتینر و فاصله | حاشیهٔ پایه ۱۲ پیکسل. از ۵۷۶، ۷۶۸، ۹۹۲، ۱۲۰۰ و ۱۴۰۰ پیکسل، سقف بیرونی ۵۱۶، ۶۹۶، ۹۳۶، ۱۱۱۶ و ۱۲۹۶ پیکسل است. بخش‌های باکس‌شده سقف ۱۱۴۰ پیکسل دارند و در عرض کم ۱۰ پیکسل دیگر از هر لبه فاصله می‌گیرند. فاصله‌های پرتکرار ۸، ۱۲، ۱۶، ۲۰، ۲۴، ۲۸ و ۳۲ پیکسل‌اند. |
 | Grid و Flex | نمونه‌های مهارت تا ۷۶۷ یک ستون و سپس دو ستون‌اند. نوشته‌ها در ۷۶۸ و ۱۰۲۵ از یک به دو و سپس سه ستون می‌رسند. پیش‌نمایش اجتماعی زیر ۱۰۲۵ یک ستون است. هدر ۷۲ پیکسل و نقطهٔ تغییر ناوبری ۹۹۲ پیکسل است. |
 | سطح و سایه | گوشهٔ کارت مهارت ۱۰، اجتماعی ۱۲، خدمات ۱۴، FAQ و تایم‌لاین ۲۰ و تماس ۲۴ پیکسل است. گوشهٔ کارت پروژه تا ۴۰ پیکسل افزایش می‌یابد. تایم‌لاین از سایهٔ `0 10px 30px rgb(0 0 0 / 5%)` و پیش‌نمایش اجتماعی از `0 15px 40px rgb(0 0 0 / 35%)` استفاده می‌کند. ابعاد ذاتی تصاویر و نسبت قاب از قبل تعیین می‌شود. |
