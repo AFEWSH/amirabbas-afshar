@@ -284,7 +284,7 @@ if (homeHeader) {
     };
     const syncScroll = () => {
         pending = false;
-        const lit = reducedMotion.matches ? words.length : Math.floor(fraction(about, .88, .3) * words.length);
+        const lit = reducedMotion.matches ? words.length : Math.floor(fraction(about, .78, .3) * words.length);
         for (let i = Math.min(lit, lastLit); i < Math.max(lit, lastLit); i++) {
             words[i].toggleAttribute('data-lit', i < lit);
         }

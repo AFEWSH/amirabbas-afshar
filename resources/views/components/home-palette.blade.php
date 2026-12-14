@@ -11,7 +11,7 @@
 
 <div data-home-palette hidden>
     <button type="button" popovertarget="home-palette-panel" aria-label="{{ __('Color palette') }}"
-        class="fixed bottom-[calc(1rem+var(--home-mobile-nav-clearance)+env(safe-area-inset-bottom))] left-[calc(1rem+env(safe-area-inset-left))] z-40 grid size-12 cursor-pointer place-items-center rounded-full border border-(--home-focus) bg-(--home-surface) text-(--home-text) shadow-lg hover:bg-(--home-subtle)">
+        class="fixed bottom-[calc(1rem+var(--home-mobile-nav-clearance)+env(safe-area-inset-bottom))] left-[calc(1rem+env(safe-area-inset-left))] z-40 grid size-12 min-[992px]:size-14 cursor-pointer place-items-center rounded-full border border-(--home-focus) bg-(--home-surface) text-(--home-text) shadow-lg hover:bg-(--home-subtle)">
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a9 9 0 1 0 0 18h1.3a1.8 1.8 0 0 0 1.4-2.9 1.8 1.8 0 0 1 1.4-2.9H18a3 3 0 0 0 3-3C21 7 17 3 12 3Z"/>
             <path d="M7.5 12h.01M9 8h.01m4-1h.01m4 2h.01" stroke-width="2.5"/>

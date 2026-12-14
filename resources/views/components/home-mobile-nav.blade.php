@@ -12,13 +12,13 @@
 
 <nav class="home-mobile-nav grid min-[992px]:hidden" aria-label="{{ __('Main navigation') }}">
     @foreach($items as [$label, $anchor, $path])
-        <a class="home-mobile-nav-link" href="{{ $anchor }}">
+        <a class="home-mobile-nav-link" href="{{ $anchor }}" @if($anchor === '#home') aria-current="page" @endif>
             <span class="home-mobile-nav-icon" aria-hidden="true">
                 <svg class="size-[1.3125rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                     <path d="{{ $path }}"/>
                 </svg>
             </span>
-            <span>{{ __($label) }}</span>
+            <span @class(['sr-only' => $anchor === '#home'])>{{ __($label) }}</span>
         </a>
     @endforeach
     <button type="button" class="home-mobile-nav-link cursor-pointer" data-home-more-open

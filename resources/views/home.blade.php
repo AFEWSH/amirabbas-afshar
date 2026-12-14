@@ -84,23 +84,31 @@
         <section id="about" class="mx-auto w-full max-w-[1140px] text-center" aria-labelledby="about-title">
             <div class="mx-auto max-w-[57rem]">
                 <h2 id="about-title" class="{{ $sectionTitle }}">{{ __('About me') }}</h2>
-                <div class="mx-auto mt-7 space-y-3 text-[clamp(1rem,2.1vw,1.5rem)] leading-[1.8] text-(--home-muted) [overflow-wrap:anywhere] [&_[data-lit]]:text-(--home-text) [&_[data-reveal-word]]:transition-colors [&_[data-reveal-word]]:duration-200" data-about-reveal>
+                <div class="mx-auto mt-7 space-y-3 text-[clamp(1rem,2.1vw,1.5rem)] leading-[1.8] text-(--home-about-text,var(--home-muted)) [overflow-wrap:anywhere] [&_[data-lit]]:text-(--home-about-lit,var(--home-text)) [&_[data-reveal-word]]:transition-colors [&_[data-reveal-word]]:duration-200" data-about-reveal>
                     @if($profile?->publicText('approach'))<p class="whitespace-pre-line">{{ $profile->publicText('approach') }}</p>@endif
-                    @if($profile?->publicText('background'))<p class="whitespace-pre-line">{{ $profile->publicText('background') }}</p>@endif
-                    @if($profile?->publicText('expertise'))<p><strong class="text-(--home-text)">{{ __('Expertise') }}:</strong> {{ $profile->publicText('expertise') }}</p>@endif
-                    @if($profile?->publicText('interests'))<p><strong class="text-(--home-text)">{{ __('Interests') }}:</strong> {{ $profile->publicText('interests') }}</p>@endif
+{{--                    @if($profile?->publicText('background'))<p class="whitespace-pre-line">{{ $profile->publicText('background') }}</p>@endif--}}
+{{--                    @if($profile?->publicText('expertise'))<p><strong class="text-(--home-text)">{{ __('Expertise') }}:</strong> {{ $profile->publicText('expertise') }}</p>@endif--}}
+{{--                    @if($profile?->publicText('interests'))<p><strong class="text-(--home-text)">{{ __('Interests') }}:</strong> {{ $profile->publicText('interests') }}</p>@endif--}}
                     @unless($profile?->publicText('approach') || $profile?->publicText('background') || $profile?->publicText('expertise') || $profile?->publicText('interests'))
                         <p class="font-medium text-(--home-muted)">{{ __('Profile details have not been added yet.') }}</p>
                     @endunless
                 </div>
-                <a class="mt-7 inline-flex min-h-11 items-center gap-2 rounded-[11px] border border-(--home-line) bg-white px-8 py-2 text-sm font-bold text-home-accent-800 transition-colors hover:bg-home-accent-100" href="#experience">{{ __('Work experience') }} <span aria-hidden="true">↓</span></a>
-                @if($resumes->isNotEmpty())
-                    <div class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-(--home-muted)" aria-label="{{ __('Resumes') }}">
-                        @foreach($resumes as $resume)
-                            <a class="underline decoration-(--home-line) underline-offset-4 hover:decoration-(--home-focus)" href="{{ route('resume.download', $resume->language) }}">{{ __('Download resume') }} <span aria-hidden="true">↓</span></a>
-                        @endforeach
-                    </div>
-                @endif
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <a class="home-about-action home-about-action-primary" href="#experience">
+                        {{ __('Work experience') }}
+                        <span class="home-about-action-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
+                        </span>
+                    </a>
+                    @foreach($resumes as $resume)
+                        <a class="home-about-action home-about-action-secondary" href="{{ route('resume.download', $resume->language) }}">
+                            {{ __('Download resume') }}
+                            <span class="home-about-action-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </section>
 
