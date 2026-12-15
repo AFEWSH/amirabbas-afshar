@@ -216,9 +216,9 @@
         @endif
 
         <aside class="mx-auto grid min-h-[clamp(10rem,16.5vw,15rem)] w-full max-w-[1140px] place-items-center rounded-[20px] border border-(--home-line) bg-white p-8 text-center text-[clamp(2rem,4vw,3.125rem)] leading-tight font-black text-balance text-home-on-highlight">
-            <p class="sr-only">{{ __('We love to create.') }}</p>
+            <p class="sr-only">{{ __('I love to create.') }}</p>
             <p class="leading-[1.4]" aria-hidden="true">
-                {{ __('We love to create') }}
+                {{ __('I love to create') }}
                 <span class="inline-grid max-w-full align-baseline text-home-accent-700" data-home-typewriter>
                     @foreach($statementTopics as $topic)
                         <span class="invisible [grid-area:1/1]" data-typewriter-topic>{{ $topic }}</span>
