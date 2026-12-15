@@ -225,7 +225,7 @@
                     @endforeach
                     <span class="[grid-area:1/1]"><span data-typewriter-text>{{ $statementTopics[0] }}</span><span class="ms-0.5 inline-block h-[.85em] w-0.5 align-middle bg-home-accent-500 motion-safe:animate-pulse motion-safe:[animation-duration:800ms]"></span></span>
                 </span>
-                @if(app()->isLocale('fa')) علاقه‌مندیم. @endif
+                @if(app()->isLocale('fa')) علاقه‌مندم. @endif
             </p>
         </aside>
 
