@@ -20,8 +20,6 @@
     $primaryButton = 'inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-full bg-home-highlight px-6 py-3 text-center text-sm font-bold text-home-on-highlight transition-[background-color,translate] duration-(--home-hover-duration) hover:bg-home-accent-300 motion-safe:hover:-translate-y-0.5 active:bg-home-accent-400';
     $socialArrow = 'absolute top-1/2 z-10 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-(--home-line) bg-(--home-surface) text-(--home-text) transition-colors duration-(--home-hover-duration) hover:border-(--home-focus) hover:text-(--home-focus) disabled:cursor-default disabled:opacity-35 [&[hidden]]:hidden sm:size-12';
     $secondaryButton = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-(--home-line) bg-(--home-surface) px-5 py-2 text-center text-sm font-bold text-(--home-text) transition-colors duration-(--home-hover-duration) hover:border-(--home-focus) hover:text-(--home-focus)';
-    $contactLabel = 'mb-1.5 block text-sm font-bold';
-    $contactInput = 'w-full rounded-xl border border-(--home-line) bg-(--home-canvas) px-4 py-3 text-(--home-text) focus:border-(--home-focus) focus:outline-2 focus:outline-offset-2 focus:outline-(--home-focus) aria-invalid:border-red-500';
     $contactLink = 'group/social relative isolate grid min-h-[76px] grid-cols-[44px_minmax(0,1fr)_20px] items-center gap-3.5 overflow-hidden rounded-[18px] rtl:bg-linear-135 ltr:bg-linear-225 px-5 py-4 text-white
         shadow-[0_8px_20px_#0000001a] transition-shadow duration-(--home-hover-duration) hover:shadow-[0_14px_30px_#00000033] focus-visible:shadow-[0_14px_30px_#00000033]
         motion-safe:transition-[translate,box-shadow] motion-safe:hover:-translate-y-1
@@ -49,7 +47,7 @@
     ]);
 @endphp
 
-<x-layouts.public variant="home" :visible-home-sections="$visibleHomeSections" :title="__('Home')" :profile="$profile" :description="$profile?->publicText('introduction') ?: null" :canonical="\App\Support\PublicUrl::route('home')">
+<x-layouts.public variant="home" :success-notification="session('contact_success')" :visible-home-sections="$visibleHomeSections" :title="__('Home')" :profile="$profile" :description="$profile?->publicText('introduction') ?: null" :canonical="\App\Support\PublicUrl::route('home')">
     <section id="home" aria-labelledby="home-title">
         <div class="relative isolate flex h-[min(112vw,440px)] items-end justify-center min-[768px]:h-[715px] min-[1200px]:max-[1400px]:h-[877px]">
             @if(app()->isLocale('fa'))
@@ -412,7 +410,6 @@
                     </svg>
                 </button>
 
-                @if(session('contact_success'))<p class="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-100 p-4 font-medium text-emerald-950" role="status">{{ session('contact_success') }}</p>@endif
             </div>
             @if($contactLinks->isNotEmpty())
                 <ul class="mt-4 grid gap-4 min-[768px]:grid-cols-2" aria-label="{{ __('Social links') }}" data-above-footer-socials>
@@ -453,26 +450,5 @@
     <x-home-palette />
     <x-home-quick-contact :links="$networkLinks" />
 
-    <dialog id="contact-dialog" class="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-32px)] max-w-xl overflow-y-auto rounded-[24px] border border-(--home-line) bg-(--home-surface) p-0 text-(--home-text) shadow-2xl backdrop:bg-home-dark-canvas/75 backdrop:backdrop-blur-sm" aria-labelledby="contact-dialog-title" @if($errors->any() || session('contact_error')) data-auto-open @endif>
-        <div class="p-6 sm:p-8">
-            <div class="flex items-center justify-between gap-4 [&>h2]:text-xl [&>h2]:font-bold">
-                <h2 id="contact-dialog-title">{{ __('Send message') }}</h2>
-                <button type="button" class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border border-(--home-line) bg-(--home-subtle) text-2xl text-(--home-text) transition-colors duration-(--home-hover-duration) hover:border-(--home-focus)" data-contact-close aria-label="{{ __('Close') }}"><span aria-hidden="true">×</span></button>
-            </div>
-            <p class="mt-2 text-sm leading-7 text-(--home-muted)">{{ __('Have a question or a project in mind? Send a message.') }}</p>
-            @if(session('contact_error'))<p class="mt-5 rounded-xl border border-red-900/20 bg-red-50/70 p-4 font-medium text-red-900" role="alert">{{ session('contact_error') }}</p>@endif
-            @if($errors->any())<div class="mt-5 rounded-xl border border-red-900/20 bg-red-50/70 p-4 text-red-900" role="alert"><p>{{ __('Please correct the following:') }}</p><ul class="mt-2 list-disc ps-5">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
-            <form method="POST" action="{{ \App\Support\PublicUrl::route('contact.store') }}" class="mt-6 grid gap-4">
-                @csrf
-                <div class="sr-only" aria-hidden="true"><label for="website">{{ __('Website') }}</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-                <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label class="{{ $contactLabel }}" for="contact-name">{{ __('Name') }}</label><input class="{{ $contactInput }}" id="contact-name" name="name" type="text" maxlength="120" autocomplete="name" value="{{ old('name') }}" required aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"></div>
-                    <div><label class="{{ $contactLabel }}" for="contact-email">{{ __('Email') }}</label><input class="{{ $contactInput }}" id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" value="{{ old('email') }}" required aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"></div>
-                </div>
-                <div><label class="{{ $contactLabel }}" for="contact-subject">{{ __('Subject') }}</label><input class="{{ $contactInput }}" id="contact-subject" name="subject" type="text" maxlength="200" value="{{ old('subject') }}" required aria-invalid="{{ $errors->has('subject') ? 'true' : 'false' }}"></div>
-                <div><label class="{{ $contactLabel }}" for="contact-message">{{ __('Message') }}</label><textarea class="{{ $contactInput }} min-h-32" id="contact-message" name="message" maxlength="5000" required aria-invalid="{{ $errors->has('message') ? 'true' : 'false' }}">{{ old('message') }}</textarea></div>
-                <button class="{{ $primaryButton }}" type="submit">{{ __('Send message') }} <span aria-hidden="true">↗</span></button>
-            </form>
-        </div>
-    </dialog>
+    <livewire:contact-form />
 </x-layouts.public>

@@ -1,4 +1,4 @@
-@props(['profile' => null, 'settings' => null, 'title' => 'Home', 'description' => null, 'canonical' => null, 'image' => null, 'type' => 'website', 'variant' => 'default', 'visibleHomeSections' => []])
+@props(['profile' => null, 'settings' => null, 'title' => 'Home', 'description' => null, 'canonical' => null, 'image' => null, 'type' => 'website', 'variant' => 'default', 'visibleHomeSections' => [], 'successNotification' => null])
 @php
     $isHome = $variant === 'home';
     $homeContainer = 'mx-auto w-[calc(100%-24px)] min-[576px]:max-w-[516px] min-[768px]:max-w-[696px] min-[992px]:max-w-[936px] min-[1200px]:max-w-[1116px] min-[1400px]:max-w-[1296px]';
@@ -254,5 +254,6 @@
             @endif
         </div>
     </footer>
+    <x-site-notifications :success="$successNotification" />
 </body>
 </html>

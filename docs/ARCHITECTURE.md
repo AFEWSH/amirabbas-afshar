@@ -1,6 +1,8 @@
 # Architecture
 
-One Laravel application serves Blade public pages and a Filament admin panel. Both use the same database, Eloquent models, migrations, validation, Laravel Storage, and Vite assets. Tailwind styles the public site; a native HTML disclosure handles the mobile menu. The contact form uses a conventional POST controller with redirect feedback, while Livewire powers Filament interactions.
+One Laravel application serves Blade public pages and a Filament admin panel. Both use the same database, Eloquent models, migrations, validation, Laravel Storage, and Vite assets. Tailwind styles the public site; a native HTML disclosure handles the mobile menu. Livewire powers the public contact dialog and Filament interactions. The contact form also retains a conventional POST fallback with redirect feedback.
+
+The public Blade layout includes a shared notification component. Livewire components can call `$this->dispatch('site-notify', type: 'success', message: __('Changes saved.'))`. Browser code can dispatch the same event on `window` with `new CustomEvent('site-notify', { detail: { type: 'success', message } })`. Supported types are `success`, `info`, and `error`. Messages display as text. Success and info notifications dismiss automatically, and errors stay visible until dismissed.
 
 ## Application shape
 

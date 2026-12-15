@@ -1,3 +1,5 @@
+import './site-notifications';
+
 const themeToggle = document.querySelector('[data-theme-toggle]');
 
 if (themeToggle) {
@@ -106,8 +108,9 @@ if (contactDialog) {
         }
     });
     contactDialog.addEventListener('close', () => {
-        opener?.focus();
+        opener?.focus({ preventScroll: true });
     });
+    contactDialog.addEventListener('contact-sent', () => contactDialog.close());
 
     if (contactDialog.hasAttribute('data-auto-open')) openContact(opener);
 }

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Filament\Pages\ManageResumes;
 use App\Filament\Pages\SiteSettings;
 use App\Filament\Resources\ContactMessages\Pages\ManageContactMessages;
+use App\Livewire\ContactForm;
 use App\Models\ContactMessage;
 use App\Models\ResumeFile;
 use App\Models\SiteSetting;
@@ -24,7 +25,8 @@ class ContactAndSettingsTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('name="_token"', false)->assertSee('ارسال پیام')
             ->assertSee('aria-controls="contact-dialog"', false)
-            ->assertSee('<dialog id="contact-dialog"', false)
+            ->assertSee('id="contact-dialog"', false)
+            ->assertSee('wire:submit="send"', false)
             ->assertDontSee('data-auto-open');
 
         $this->post('/contact', ['name' => 'A', 'email' => 'bad', 'subject' => '', 'message' => 'short'])
@@ -50,6 +52,58 @@ class ContactAndSettingsTest extends TestCase
             $this->post('/contact', $this->validMessage())->assertSessionHas('contact_success');
         }
         $this->post('/contact', $this->validMessage())->assertSessionHas('contact_error');
+        $this->assertDatabaseCount('contact_messages', 4);
+    }
+
+    public function test_livewire_contact_keeps_the_draft_on_error_and_notifies_after_saving(): void
+    {
+        app()->setLocale('fa');
+
+        $form = Livewire::test(ContactForm::class)
+            ->set($this->validMessage())
+            ->set('message', 'short')
+            ->call('send')
+            ->assertHasErrors(['message' => 'min'])
+            ->assertSet('message', 'short')
+            ->assertNotDispatched('contact-sent')
+            ->assertNotDispatched('site-notify');
+        $this->assertDatabaseCount('contact_messages', 0);
+
+        app()->setLocale('en');
+
+        $form->set('message', $this->validMessage()['message'])
+            ->call('send')
+            ->assertHasNoErrors()
+            ->assertNoRedirect()
+            ->assertSet('name', '')
+            ->assertSet('email', '')
+            ->assertSet('subject', '')
+            ->assertSet('message', '')
+            ->assertDispatched('contact-sent')
+            ->assertDispatched('site-notify', type: 'success', message: 'پیام شما دریافت شد.');
+        $this->assertDatabaseCount('contact_messages', 1);
+        $this->assertDatabaseHas('contact_messages', $this->validMessage());
+    }
+
+    public function test_livewire_contact_shares_the_honeypot_and_rate_limit_with_the_post_route(): void
+    {
+        $form = Livewire::test(ContactForm::class)
+            ->set($this->validMessage())
+            ->set('website', 'https://spam.example')
+            ->call('send')
+            ->assertDispatched('contact-sent');
+        $this->assertDatabaseCount('contact_messages', 0);
+
+        for ($i = 0; $i < 4; $i++) {
+            $this->post('/en/contact', $this->validMessage())->assertSessionHas('contact_success');
+        }
+
+        $form->set($this->validMessage())
+            ->call('send')
+            ->assertHasErrors('submission')
+            ->assertSet('subject', $this->validMessage()['subject'])
+            ->assertNotDispatched('contact-sent')
+            ->assertNotDispatched('site-notify');
         $this->assertDatabaseCount('contact_messages', 4);
     }
 

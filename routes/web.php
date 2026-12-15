@@ -34,6 +34,6 @@ foreach (['fa' => '', 'en' => 'en'] as $locale => $prefix) {
         Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
         Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
         Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
-        Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
+        Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
     });
 }
