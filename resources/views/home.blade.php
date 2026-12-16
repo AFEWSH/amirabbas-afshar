@@ -242,7 +242,15 @@
                                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
                             </div>
                             <div class="group/card rounded-[18px] border border-home-accent-400/30 bg-home-accent-800 px-5 py-5 text-white shadow-[0_10px_30px_#00000012] [overflow-wrap:anywhere] transition-[background-color,border-color,box-shadow,translate] duration-(--home-hover-duration) hover:border-home-accent-300/55 hover:bg-home-accent-900 hover:shadow-[0_20px_35px_#00000026] motion-safe:hover:-translate-y-2 sm:px-6 [html[data-theme=light]_&]:border-(--home-line) [html[data-theme=light]_&]:bg-(--home-surface) [html[data-theme=light]_&]:text-(--home-text) [html[data-theme=light]_&]:hover:border-(--home-focus)/45 [html[data-theme=light]_&]:hover:bg-home-accent-50" data-home-reveal>
-                                <p class="mb-2 text-[0.8rem]/[1.5] font-semibold text-home-accent-100 transition-colors duration-(--home-hover-duration) group-hover/card:text-white [html[data-theme=light]_&]:text-(--home-focus) [html[data-theme=light]_&]:group-hover/card:text-home-accent-900">{{ $experience->start_date->locale(app()->getLocale())->isoFormat('MMM YYYY') }}@if($experience->is_current) – {{ __('Present') }} @elseif($experience->end_date) – {{ $experience->end_date->locale(app()->getLocale())->isoFormat('MMM YYYY') }} @endif</p>
+                                <p class="mb-2 text-[0.8rem]/[1.5] font-semibold text-home-accent-100 transition-colors duration-(--home-hover-duration) group-hover/card:text-white [html[data-theme=light]_&]:text-(--home-focus) [html[data-theme=light]_&]:group-hover/card:text-home-accent-900">
+                                    {{ app()->getLocale() === 'fa' ? jdate($experience->start_date)->format('Y/m/d') : $experience->start_date->format('Y/m/d') }}
+
+                                    @if($experience->is_current)
+                                        – {{ __('Present') }}
+                                    @elseif($experience->end_date)
+                                        – {{ app()->getLocale() === 'fa' ? jdate($experience->end_date)->format('Y/m/d') : $experience->end_date->format('Y/m/d') }}
+                                    @endif
+                                </p>
                                 <h3 class="mb-1.5 text-[1.3rem]/[1.2] font-bold">{{ $experience->publicText('job_title') }}</h3>
                                 <p class="inline-block max-w-full border-b-2 border-current/30 pb-1 text-[0.85rem]/[1.5] font-medium text-white/85 [html[data-theme=light]_&]:text-(--home-muted)">{{ $experience->publicText('company') }}@if($experience->publicText('employment_type')) · {{ $experience->publicText('employment_type') }}@endif @if($experience->publicText('location')) · {{ $experience->publicText('location') }}@endif</p>
                                 @foreach(['description', 'responsibilities', 'achievements'] as $field)
