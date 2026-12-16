@@ -444,9 +444,9 @@
                                 <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/20 backdrop-blur-[4px] motion-safe:transition-transform motion-safe:duration-(--home-hover-duration) motion-safe:group-hover/social:transform-[rotate(-5deg)_scale(1.06)]"><x-contact-icon :url="$link->url" :icon="$network" /></span>
                                 <span class="min-w-0 [overflow-wrap:anywhere]">
                                     <strong class="block text-[13.5px] leading-[1.4] font-bold">{{ $link->publicText('label') }}</strong>
-                                    @if(in_array($network, ['telegram', 'instagram'], true) && preg_match('/^[a-zA-Z0-9._]{1,64}$/', $account))
-                                        <small class="mt-0.5 block w-fit text-[11.5px] leading-normal font-semibold text-white/90" dir="ltr">{{ '@'.$account }}</small>
-                                    @endif
+{{--                                    @if(in_array($network, ['telegram', 'instagram'], true) && preg_match('/^[a-zA-Z0-9._]{1,64}$/', $account))--}}
+{{--                                        <small class="mt-0.5 block w-fit text-[11.5px] leading-normal font-semibold text-white/90" dir="ltr">{{ '@'.$account }}</small>--}}
+{{--                                    @endif--}}
                                 </span>
                                 <svg class="size-5 drop-shadow-[0_1px_2px_#00000080] motion-safe:transition-transform motion-safe:duration-(--home-hover-duration)
                                     motion-safe:group-hover/social:ltr:transform-[translate(3px,-3px)_scale(1.1)] motion-safe:group-hover/social:rtl:transform-[translate(-3px,-3px)_scale(1.1)]"
