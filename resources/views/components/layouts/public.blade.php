@@ -92,7 +92,7 @@
     ]) @if($isHome) data-home-header @endif>
         <nav class="{{ $isHome ? 'relative flex h-[72px] w-full items-center justify-between gap-3 px-5' : 'site-container site-header-inner' }}" aria-label="{{ __('Main navigation') }}">
             <a href="{{ $isHome ? '#home' : \App\Support\PublicUrl::route('home') }}" class="{{ $isHome ? 'home-header-brand shrink-0' : 'site-brand' }}">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ $siteName }}" class="site-header-logo {{ $isHome ? 'w-[190px] object-contain [vertical-align:middle]' : 'object-contain' }}">
+                <x-site-logo :alt="$siteName" class="site-header-logo {{ $isHome ? 'w-[190px] object-contain [vertical-align:middle]' : 'w-[190px] object-contain' }}" />
             </a>
             <div class="{{ $isHome ? 'home-desktop-nav hidden min-w-0 grow flex-wrap items-center gap-x-[27px] ps-[33px] text-[16px] font-medium min-[992px]:flex' : 'desktop-nav' }}">
                 @if($isHome)
@@ -154,7 +154,7 @@
         <div class="{{ $isHome ? $homeContainer.' grid pt-8 md:grid-cols-[2fr_1fr] md:gap-x-5 md:pt-12' : 'site-container grid gap-8 sm:grid-cols-3 sm:items-start' }}">
             <div class="{{ $isHome ? 'min-w-0 max-md:text-center' : '' }}">
                 <a href="{{ \App\Support\PublicUrl::route('home') }}" class="{{ $isHome ? 'inline-flex' : 'site-brand inline-flex' }}">
-                    <img src="{{ asset('images/logo.png') }}" alt="{{ $siteName }}" width="1774" height="887" class="{{ $isHome ? 'h-[58px] w-[150px] object-contain md:ltr:object-left md:rtl:object-right' : 'h-20 w-40 object-contain' }}" loading="lazy">
+                    <x-site-logo :alt="$siteName" class="{{ $isHome ? 'h-[58px] w-[150px] object-contain md:ltr:object-left md:rtl:object-right' : 'h-20 w-40 object-contain' }}" loading="lazy" />
                 </a>
                 <p class="{{ $isHome ? 'mt-2 text-sm font-bold text-(--home-text)' : 'mt-3 max-w-xs text-sm leading-6 text-muted' }}">{{ $profile?->publicText('title') ?: __('Full-Stack Developer') }}</p>
                 @if($isHome && $profile?->publicText('introduction'))

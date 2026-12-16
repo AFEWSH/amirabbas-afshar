@@ -97,7 +97,7 @@ Project and article visibility follows their publication settings and dates. Rep
 
 ## Assets and uploads
 
-- Site logo: `public/images/logo.png`.
+- Site logos: `public/images/logo*.webp` (Persian and English, with white variants for dark mode and black variants for light mode).
 - Homepage illustrations: `public/images/illustrations/`; generation prompts are recorded in [Illustrations](docs/ILLUSTRATIONS.md).
 - Persian fonts: `resources/fonts/`, bundled by Vite.
 - Uploaded project images, article images, résumés, and sharing images: dedicated private directories under `storage/app/`, served through controlled application routes.
