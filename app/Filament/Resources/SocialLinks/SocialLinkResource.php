@@ -36,7 +36,8 @@ class SocialLinkResource extends Resource
                 Select::make('icon_key')->label('Network icon')->options([
                     'github' => 'GitHub', 'linkedin' => 'LinkedIn', 'instagram' => 'Instagram',
                     'telegram' => 'Telegram', 'whatsapp' => 'WhatsApp', 'x' => 'X / Twitter',
-                    'youtube' => 'YouTube', 'website' => 'Website',
+                    'youtube' => 'YouTube', 'bale' => 'Bale (بله)', 'eitaa' => 'Eitaa (ایتا)',
+                    'website' => 'Website',
                 ])->placeholder('Detect automatically from URL')->helperText('Add a Persian label to display this link on Persian pages.'),
                 FileUpload::make('preview_image_path')->label('Carousel image')
                     ->disk('social_link_images')->visibility('private')->image()->preventFilePathTampering()

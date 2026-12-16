@@ -52,6 +52,44 @@ class ProfileAndSkillsTest extends TestCase
         }
     }
 
+    public function test_bale_and_eitaa_use_their_network_icons_and_contact_card_colors(): void
+    {
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        $admin = User::create(['name' => 'Admin', 'email' => 'social-admin@example.test', 'password' => 'password']);
+        $admin->forceFill(['is_admin' => true])->save();
+        $this->actingAs($admin);
+
+        foreach (['bale' => 'https://ble.ir/sample', 'eitaa' => 'https://eitaa.com/sample'] as $network => $url) {
+            Livewire::test(ManageSocialLinks::class)
+                ->callAction('create', data: [
+                    'label' => ucfirst($network),
+                    'url' => $url,
+                    'icon_key' => $network,
+                    'is_visible' => true,
+                    'show_above_footer' => true,
+                    'sort_order' => 0,
+                ])
+                ->assertHasNoErrors();
+            $this->assertDatabaseHas('social_links', ['url' => $url, 'icon_key' => $network]);
+        }
+
+        SocialLink::where('icon_key', 'eitaa')->update(['icon_key' => null]);
+
+        $response = $this->get('/en')->assertOk();
+        $document = new DOMDocument;
+        @$document->loadHTML($response->getContent());
+        $xpath = new DOMXPath($document);
+
+        foreach ([
+            'https://ble.ir/sample' => ['from-[#008f74]', 'M11.425 23.987'],
+            'https://eitaa.com/sample' => ['from-[#c45c0c]', 'M5.968 23.942'],
+        ] as $url => [$color, $pathStart]) {
+            $card = '//*[@id="contact"]//a[@href="'.$url.'"]';
+            $this->assertStringContainsString($color, $xpath->evaluate('string('.$card.'/@class)'));
+            $this->assertStringStartsWith($pathStart, $xpath->evaluate('string('.$card.'/span/*[local-name()="svg"]/*[local-name()="path"]/@d)'));
+        }
+    }
+
     public function test_admin_can_upload_and_replace_social_carousel_images_and_icons(): void
     {
         Storage::fake('social_link_images');

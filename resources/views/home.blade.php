@@ -423,18 +423,25 @@
                 <ul class="mt-4 grid gap-4 min-[768px]:grid-cols-2" aria-label="{{ __('Social links') }}" data-above-footer-socials>
                     @foreach($contactLinks as $link)
                         @php
-                            $host = strtolower(parse_url($link->url, PHP_URL_HOST) ?: '');
-                            $network = $link->icon_key ?: match ($host) {
-                                'instagram.com', 'www.instagram.com' => 'instagram',
-                                't.me', 'telegram.me', 'www.telegram.me' => 'telegram',
-                                default => null,
+                            $network = \App\Models\SocialLink::resolveNetwork($link->url, $link->icon_key);
+                            $networkGradient = match ($network) {
+                                'github' => 'from-[#444c56] to-[#181717]',
+                                'linkedin' => 'from-[#0a66c2] to-[#004182]',
+                                'instagram' => 'from-[#ed873c] to-[#c12066]',
+                                'telegram' => 'from-[#28a4db] to-[#087caf]',
+                                'whatsapp' => 'from-[#138449] to-[#075e54]',
+                                'x' => 'from-[#303030] to-black',
+                                'youtube' => 'from-[#dc1818] to-[#9b0000]',
+                                'bale' => 'from-[#008f74] to-[#006a56]',
+                                'eitaa' => 'from-[#c45c0c] to-[#9b3900]',
+                                default => 'from-home-accent-800 to-home-contact-gradient-end',
                             };
                             $account = explode('/', trim(parse_url($link->url, PHP_URL_PATH) ?? '', '/'))[0];
                         @endphp
                         <li>
-                            <a @class([$contactLink, 'from-[#ed873c] to-[#c12066]' => $network === 'instagram', 'from-[#28a4db] to-[#087caf]' => $network === 'telegram', 'from-home-accent-800 to-home-contact-gradient-end' => !in_array($network, ['instagram', 'telegram'], true)])
+                            <a class="{{ $contactLink }} {{ $networkGradient }}"
                                 href="{{ $link->url }}" target="_blank" rel="noopener noreferrer">
-                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/20 backdrop-blur-[4px] motion-safe:transition-transform motion-safe:duration-(--home-hover-duration) motion-safe:group-hover/social:transform-[rotate(-5deg)_scale(1.06)]"><x-contact-icon :url="$link->url" :icon="$link->icon_key" /></span>
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/20 backdrop-blur-[4px] motion-safe:transition-transform motion-safe:duration-(--home-hover-duration) motion-safe:group-hover/social:transform-[rotate(-5deg)_scale(1.06)]"><x-contact-icon :url="$link->url" :icon="$network" /></span>
                                 <span class="min-w-0 [overflow-wrap:anywhere]">
                                     <strong class="block text-[13.5px] leading-[1.4] font-bold">{{ $link->publicText('label') }}</strong>
                                     @if(in_array($network, ['telegram', 'instagram'], true) && preg_match('/^[a-zA-Z0-9._]{1,64}$/', $account))
