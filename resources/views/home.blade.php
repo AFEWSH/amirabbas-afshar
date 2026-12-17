@@ -173,7 +173,10 @@
                 </div>
 {{--                <a class="{{ $secondaryButton }}" href="{{ \App\Support\PublicUrl::route('projects.index') }}">{{ __('All projects') }} <span aria-hidden="true">{{ app()->getLocale() === 'fa' ? '←' : '→' }}</span></a>--}}
             </div>
-                <div class="group/grid isolate grid min-w-0 gap-8 pb-1" data-featured-projects>@foreach($featuredProjects as $project)<x-project-card :project="$project" variant="featured" />@endforeach</div>
+                <div class="group/grid isolate grid min-w-0 gap-8 pb-1" data-featured-projects>
+                    @foreach($featuredProjects as $project)
+                        <x-project-card :project="$project" variant="featured" />
+                    @endforeach</div>
         </section>
         @endif
 

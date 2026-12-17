@@ -46,7 +46,7 @@ class HomeController
             'educations' => Education::visible()->availableInPublicLocale('institution')->orderBy('sort_order')->orderByDesc('start_date')->orderBy('id')->get(),
             'featuredProjects' => Project::published()->availableInPublicLocale('title')->availableInPublicLocale('summary')->where('is_featured', true)
                 ->with(['category', 'technologies', 'images' => fn ($query) => $query->orderBy('sort_order')->orderBy('id')])
-                ->orderBy('sort_order')->orderByDesc('published_at')->orderBy('id')->limit(3)->get(),
+                ->orderBy('sort_order')->orderByDesc('published_at')->orderBy('id')->limit(6)->get(),
             'latestPosts' => BlogPost::published()->availableInPublicLocale('title')->availableInPublicLocale('excerpt')->availableInPublicLocale('content')->with('category')->orderByDesc('published_at')->orderByDesc('id')->limit(3)->get(),
             'resumes' => ResumeFile::where('language', app()->getLocale())->get()->filter(fn (ResumeFile $resume): bool => $resume->isAvailable()),
         ]);

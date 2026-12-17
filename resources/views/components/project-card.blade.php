@@ -29,7 +29,7 @@
             @endif
             <h3 class="{{ $featured ? 'text-[clamp(1.5rem,3vw,1.8rem)] leading-tight font-extrabold' : 'mt-3 text-xl font-semibold text-paper' }}">
                 <a class="{{ $featured ? 'after:absolute after:inset-0 transition-colors duration-(--home-hover-duration) hover:text-home-accent-800 focus-visible:outline-home-accent-700' : 'after:absolute after:inset-0' }}"
-                    href="{{ \App\Support\PublicUrl::route('projects.show', $project->slug) }}">{{ $project->publicText('title') }}</a>
+                    href="{{ $project->live_url }}">{{ $project->publicText('title') }}</a>
             </h3>
         </div>
         @if($featured)
