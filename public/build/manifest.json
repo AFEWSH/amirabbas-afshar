@@ -1,0 +1,33 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-mZizeen7.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/DanaVF-4Tkbr4Se.woff2"
+    ]
+  },
+  "resources/fonts/DanaVF.woff2": {
+    "file": "assets/DanaVF-4Tkbr4Se.woff2",
+    "src": "resources/fonts/DanaVF.woff2"
+  },
+  "resources/js/admin-jalali.js": {
+    "file": "assets/admin-jalali-DjyuhIxS.js",
+    "name": "admin-jalali",
+    "src": "resources/js/admin-jalali.js",
+    "isEntry": true,
+    "css": [
+      "assets/admin-jalali-DRvaHeGB.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-B9Hnga5d.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
