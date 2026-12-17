@@ -40,7 +40,7 @@ class SkillCategoryResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable()->sortable(),
+                TextColumn::make('name_fa')->label('Name')->searchable(['name_fa', 'name'])->sortable(),
                 TextColumn::make('slug'),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_visible')->boolean(),

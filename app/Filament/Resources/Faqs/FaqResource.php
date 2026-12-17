@@ -42,8 +42,7 @@ class FaqResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('question')->searchable()->sortable(),
-                TextColumn::make('question_fa')->label('Question (Persian)')->searchable(),
+                TextColumn::make('question_fa')->label('Question')->searchable(['question_fa', 'question'])->sortable(),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_published')->boolean(),
             ])

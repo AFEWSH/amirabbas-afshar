@@ -33,7 +33,7 @@ class PublicLocaleRoutesTest extends TestCase
         $this->get('/en/projects')->assertOk()
             ->assertSee('lang="en" dir="ltr"', false)
             ->assertSee('href="'.route('en.projects.index').'"', false)
-            ->assertSee('href="'.route('en.blog.index').'"', false);
+            ->assertSee('href="'.route('en.home').'#contact'.'"', false);
 
         $this->get('/blog')->assertOk()->assertSee('lang="fa" dir="rtl"', false);
         $this->get('/en/blog')->assertOk()->assertSee('lang="en" dir="ltr"', false);

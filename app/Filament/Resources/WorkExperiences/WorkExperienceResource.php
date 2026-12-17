@@ -57,8 +57,8 @@ class WorkExperienceResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('job_title')->searchable()->sortable(),
-                TextColumn::make('company')->searchable(),
+                TextColumn::make('job_title_fa')->label('Job title')->searchable(['job_title_fa', 'job_title'])->sortable(),
+                TextColumn::make('company_fa')->label('Company')->searchable(['company_fa', 'company']),
                 TextColumn::make('start_date')->formatStateUsing(JalaliDate::date(...))->sortable(),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_visible')->boolean(),

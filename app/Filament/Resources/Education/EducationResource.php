@@ -50,8 +50,8 @@ class EducationResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('institution')->searchable()->sortable(),
-                TextColumn::make('degree'),
+                TextColumn::make('institution_fa')->label('Institution')->searchable(['institution_fa', 'institution'])->sortable(),
+                TextColumn::make('degree_fa')->label('Degree'),
                 TextColumn::make('start_date')->formatStateUsing(JalaliDate::date(...))->sortable(),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_visible')->boolean(),

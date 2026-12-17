@@ -64,8 +64,8 @@ class BlogPostResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('title')->searchable()->sortable(),
-                TextColumn::make('category.name')->label('Category'),
+                TextColumn::make('title_fa')->label('Title')->searchable(['title_fa', 'title'])->sortable(),
+                TextColumn::make('category.name_fa')->label('Category'),
                 TextColumn::make('status')->badge(),
                 TextColumn::make('published_at')->formatStateUsing(JalaliDate::dateTime(...))->sortable(),
             ])

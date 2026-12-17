@@ -141,7 +141,7 @@ if (homeMore) {
     });
 
     homeMore.addEventListener('click', (event) => {
-        if (event.target.closest('a[href^="#"]')) homeMore.close();
+        if (event.target.closest('a')) homeMore.close();
         if (event.target !== homeMore) return;
 
         const bounds = homeMore.getBoundingClientRect();
@@ -246,7 +246,9 @@ if (featuredProjects) {
     updateSticky();
 }
 
-if (homeHeader) {
+const typewriter = document.querySelector('[data-home-typewriter]');
+
+if (typewriter) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const gallery = document.querySelector('[data-home-gallery]');
     const pauseButton = document.querySelector('[data-gallery-pause]');
@@ -259,9 +261,9 @@ if (homeHeader) {
     let lastLit = 0;
 
     // Keep Persian letters joined and preserve both whitespace and existing emphasis.
-    const walker = document.createTreeWalker(about, NodeFilter.SHOW_TEXT);
+    const walker = about && document.createTreeWalker(about, NodeFilter.SHOW_TEXT);
     const textNodes = [];
-    while (walker.nextNode()) {
+    while (walker?.nextNode()) {
         if (walker.currentNode.textContent.trim()) textNodes.push(walker.currentNode);
     }
     for (const node of textNodes) {
@@ -287,7 +289,7 @@ if (homeHeader) {
     };
     const syncScroll = () => {
         pending = false;
-        const lit = reducedMotion.matches ? words.length : Math.floor(fraction(about, .78, .3) * words.length);
+        const lit = reducedMotion.matches || !about ? words.length : Math.floor(fraction(about, .78, .3) * words.length);
         for (let i = Math.min(lit, lastLit); i < Math.max(lit, lastLit); i++) {
             words[i].toggleAttribute('data-lit', i < lit);
         }
@@ -337,7 +339,6 @@ if (homeHeader) {
     }, { threshold: .12 });
     document.querySelectorAll('[data-home-reveal]').forEach((section) => timelineObserver.observe(section));
 
-    const typewriter = document.querySelector('[data-home-typewriter]');
     const output = typewriter.querySelector('[data-typewriter-text]');
     const segmenter = Intl.Segmenter ? new Intl.Segmenter(document.documentElement.lang) : null;
     const phrases = [...typewriter.querySelectorAll('[data-typewriter-topic]')].map((item) =>

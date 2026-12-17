@@ -46,10 +46,9 @@ class ServiceResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable()->sortable(),
-                TextColumn::make('name_fa')->label('Name (Persian)')->searchable(),
-                TextColumn::make('duration')->label('Implementation duration'),
-                TextColumn::make('price'),
+                TextColumn::make('name_fa')->label('Name')->searchable(['name_fa', 'name'])->sortable(),
+                TextColumn::make('duration_fa')->label('Implementation duration'),
+                TextColumn::make('price_fa')->label('Price'),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_published')->boolean(),
             ])

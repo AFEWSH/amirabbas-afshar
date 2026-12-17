@@ -60,7 +60,7 @@ class SocialLinkResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('label')->searchable()->sortable(),
+                TextColumn::make('label_fa')->label('Label')->searchable(['label_fa', 'label'])->sortable(),
                 TextColumn::make('url')->limit(50),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_visible')->boolean(),

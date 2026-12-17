@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Service;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -32,5 +33,35 @@ class PublicPagesTest extends TestCase
             ->assertSee('aria-label="ناوبری اصلی"', false)
             ->assertSee('href="'.route('projects.index').'"', false)
             ->assertSee('href="'.route('blog.index').'"', false);
+    }
+
+    public function test_internal_pages_share_the_home_header_footer_and_mobile_navigation(): void
+    {
+        Service::create([
+            'name' => 'Example service',
+            'name_fa' => 'خدمت نمونه',
+            'duration' => 'Two weeks',
+            'price' => 'Negotiable',
+            'duration_fa' => 'دو هفته',
+            'price_fa' => 'توافقی',
+            'description' => 'Example description',
+            'description_fa' => 'توضیح نمونه',
+            'is_published' => true,
+        ]);
+
+        foreach (['' => 'home', '/en' => 'en.home'] as $prefix => $homeRoute) {
+            $this->get($prefix ?: '/')->assertOk()->assertSee('href="#services"', false);
+
+            foreach (['projects', 'blog', 'services', 'faqs'] as $page) {
+                $this->get($prefix.'/'.$page)
+                    ->assertOk()
+                    ->assertSee('data-home-header', false)
+                    ->assertSee('home-mobile-nav grid', false)
+                    ->assertSee('data-footer-socials', false)
+                    ->assertSee('data-footer-bubbles', false)
+                    ->assertSee('href="'.route($homeRoute).'#services"', false)
+                    ->assertSee('href="'.route($homeRoute).'#contact"', false);
+            }
+        }
     }
 }

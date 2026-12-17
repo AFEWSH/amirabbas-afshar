@@ -503,7 +503,7 @@ html[data-theme='light'] .home-theme {
     place-items: center;
 }
 
-.home-mobile-nav-link[aria-current='page'] {
+.home-mobile-nav-link[data-home-link] {
     position: relative;
     display: grid;
     grid-template-rows: 1fr;
@@ -521,11 +521,11 @@ html[data-theme='light'] .home-theme {
     box-shadow: 0 0 0 4px var(--home-canvas);
 }
 
-.home-mobile-nav-link[aria-current='page']:focus-visible {
+.home-mobile-nav-link[data-home-link]:focus-visible {
     outline-offset: 5px;
 }
 
-.home-mobile-nav-link[aria-current='page'] .home-mobile-nav-icon svg {
+.home-mobile-nav-link[data-home-link] .home-mobile-nav-icon svg {
     width: 1.625rem;
     height: 1.625rem;
     stroke-width: 2;

@@ -54,8 +54,8 @@ class SkillResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable()->sortable(),
-                TextColumn::make('category.name')->label('Category')->sortable(),
+                TextColumn::make('name_fa')->label('Name')->searchable(['name_fa', 'name'])->sortable(),
+                TextColumn::make('category.name_fa')->label('Category')->sortable(),
                 TextColumn::make('proficiency')->badge()->formatStateUsing(fn (string $state): string => ucfirst($state)),
                 TextColumn::make('percentage')->suffix('%'),
                 TextColumn::make('sort_order')->sortable(),

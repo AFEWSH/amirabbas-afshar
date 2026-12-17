@@ -9,6 +9,7 @@ use App\Filament\Resources\Projects\Pages\ManageProjects;
 use App\Models\BlogPost;
 use App\Models\Profile;
 use App\Models\Project;
+use App\Models\ProjectCategory;
 use App\Models\SiteSetting;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -19,6 +20,35 @@ use Tests\TestCase;
 class BilingualContentTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_admin_project_table_shows_only_persian_titles_and_categories(): void
+    {
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        $admin = User::create(['name' => 'Admin', 'email' => 'table@example.test', 'password' => 'password']);
+        $admin->forceFill(['is_admin' => true])->save();
+        $this->actingAs($admin);
+
+        $category = ProjectCategory::create(['name' => 'Translated category', 'name_fa' => 'دستهٔ فارسی', 'slug' => 'translated-category']);
+        $englishCategory = ProjectCategory::create(['name' => 'English category', 'slug' => 'english-category']);
+        $translated = Project::create(['title' => 'Translated title', 'title_fa' => 'پروژهٔ فارسی', 'slug' => 'translated', 'summary' => 'Summary', 'project_category_id' => $category->id]);
+        $englishOnly = Project::create(['title' => 'English title', 'slug' => 'english-only', 'summary' => 'Summary', 'project_category_id' => $englishCategory->id]);
+
+        Livewire::test(ManageProjects::class)
+            ->assertCanSeeTableRecords([$translated, $englishOnly])
+            ->assertTableColumnStateSet('title_fa', 'پروژهٔ فارسی', $translated)
+            ->assertTableColumnStateSet('category.name_fa', 'دستهٔ فارسی', $translated)
+            ->assertTableColumnStateSet('title_fa', null, $englishOnly)
+            ->assertTableColumnStateSet('category.name_fa', null, $englishOnly)
+            ->assertDontSee('Translated title')
+            ->assertDontSee('English title')
+            ->assertDontSee('English category')
+            ->searchTable('پروژهٔ فارسی')
+            ->assertCanSeeTableRecords([$translated])
+            ->assertCanNotSeeTableRecords([$englishOnly])
+            ->searchTable('English title')
+            ->assertCanSeeTableRecords([$englishOnly])
+            ->assertCanNotSeeTableRecords([$translated]);
+    }
 
     public function test_persian_pages_only_show_records_with_persian_primary_content(): void
     {

@@ -32,9 +32,7 @@
 @endphp
 
 @php
-    $aboutContent = collect(['approach', 'background', 'expertise', 'interests'])
-        ->map(fn ($field) => $profile?->publicText($field))
-        ->first(fn ($text) => filled($text));
+    $aboutContent = $profile?->publicAboutContent();
     $visibleHomeSections = array_filter([
         'Home' => true,
         'About' => filled($aboutContent) || $resumes->isNotEmpty(),

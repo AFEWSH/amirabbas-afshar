@@ -1,25 +1,25 @@
-@props(['navigation'])
+@props(['navigation', 'isHome' => false])
 
 @php
     $items = [
-        ['Services', '#services', 'M12 3 3 7.5 12 12l9-4.5L12 3Z M3 12l9 4.5 9-4.5 M3 16.5l9 4.5 9-4.5'],
-        ['Projects', '#projects', 'M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z M10 10.5 8 13l2 2.5m4-5 2 2.5-2 2.5'],
-        ['Home', '#home', 'm3 10 8-6.5a1.6 1.6 0 0 1 2 0l8 6.5 M5 9v9a2 2 0 0 0 2 2h3v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5h3a2 2 0 0 0 2-2V9'],
-        ['Contact', '#contact', 'M20.6 3.5 4 10.1a.8.8 0 0 0 0 1.5l6 2.4 2.4 6a.8.8 0 0 0 1.5 0l6.6-16.6ZM10 14l5-5'],
+        'Services' => 'M12 3 3 7.5 12 12l9-4.5L12 3Z M3 12l9 4.5 9-4.5 M3 16.5l9 4.5 9-4.5',
+        'Projects' => 'M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z M10 10.5 8 13l2 2.5m4-5 2 2.5-2 2.5',
+        'Home' => 'm3 10 8-6.5a1.6 1.6 0 0 1 2 0l8 6.5 M5 9v9a2 2 0 0 0 2 2h3v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5h3a2 2 0 0 0 2-2V9',
+        'Contact' => 'M20.6 3.5 4 10.1a.8.8 0 0 0 0 1.5l6 2.4 2.4 6a.8.8 0 0 0 1.5 0l6.6-16.6ZM10 14l5-5',
     ];
-    $items = array_filter($items, fn ($item) => isset($navigation[$item[0]]));
-    $moreLinks = array_diff($navigation, array_column($items, 1));
+    $items = array_intersect_key($items, $navigation);
+    $moreLinks = array_diff_key($navigation, $items);
 @endphp
 
 <nav class="home-mobile-nav grid min-[992px]:hidden" aria-label="{{ __('Main navigation') }}">
-    @foreach($items as [$label, $anchor, $path])
-        <a class="home-mobile-nav-link" href="{{ $anchor }}" @if($anchor === '#home') aria-current="page" @endif>
+    @foreach($items as $label => $path)
+        <a class="home-mobile-nav-link" href="{{ $navigation[$label] }}" @if($label === 'Home') data-home-link @if($isHome) aria-current="page" @endif @endif>
             <span class="home-mobile-nav-icon" aria-hidden="true">
                 <svg class="size-[1.3125rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                     <path d="{{ $path }}"/>
                 </svg>
             </span>
-            <span @class(['sr-only' => $anchor === '#home'])>{{ __($label) }}</span>
+            <span @class(['sr-only' => $label === 'Home'])>{{ __($label) }}</span>
         </a>
     @endforeach
     @if($moreLinks !== [])

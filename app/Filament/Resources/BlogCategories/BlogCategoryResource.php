@@ -36,7 +36,7 @@ class BlogCategoryResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable()->sortable(),
+                TextColumn::make('name_fa')->label('Name')->searchable(['name_fa', 'name'])->sortable(),
                 TextColumn::make('slug'),
             ])
             ->filters([
