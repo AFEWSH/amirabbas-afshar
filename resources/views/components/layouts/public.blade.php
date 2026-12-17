@@ -105,7 +105,7 @@
                 <a href="{{ \App\Support\PublicUrl::route('home') }}" class="inline-flex">
                     <x-site-logo :alt="$siteName" class="h-[58px] w-[150px] object-contain md:ltr:object-left md:rtl:object-right" loading="lazy" />
                 </a>
-                <p class="mt-2 text-sm font-bold text-(--home-text)">{{ $profile?->publicText('title') ?: __('Full-Stack Developer') }}</p>
+{{--                <p class="mt-2 text-sm font-bold text-(--home-text)">{{ $profile?->publicText('title') ?: __('Full-Stack Developer') }}</p>--}}
                 @if($profile?->publicText('introduction'))
                     <p class="mt-2 whitespace-pre-line text-sm leading-7 text-(--home-muted) [overflow-wrap:anywhere] md:text-base">{{ $profile->publicText('introduction') }}</p>
                 @endif

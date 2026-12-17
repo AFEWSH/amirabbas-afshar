@@ -75,7 +75,7 @@
                     <span class="absolute inset-[19%] rounded-full bg-[radial-gradient(circle_at_30%_15%,#ffffff18,transparent_65%)]"></span>
                     <span class="absolute inset-0 motion-safe:animate-spin motion-safe:[animation-duration:18s]"><span class="absolute left-1/2 top-0 size-1.5 rounded-full bg-home-accent-100 shadow-[0_0_12px_3px_var(--color-home-glow)]"></span></span>
                 </div>
-                <div class="pointer-events-none absolute bottom-[20%] left-[3%] z-20 flex size-[clamp(9.5rem,25vw,13rem)] flex-col items-center justify-center px-6 text-center text-home-accent-50 min-[768px]:bottom-[7%] min-[768px]:left-[calc(50%-23rem)]">
+                <div class="pointer-events-none absolute bottom-[20%] left-[3%] z-0 flex size-[clamp(9.5rem,25vw,13rem)] flex-col items-center justify-center px-6 text-center text-home-accent-50 min-[768px]:bottom-[7%] min-[768px]:left-[calc(50%-23rem)]">
                     <span class="mb-3 size-1.5 rounded-full bg-current {{ $workStatusColor }} shadow-[0_0_12px_currentColor]" aria-hidden="true"></span>
                     <strong lang="en" dir="ltr" aria-hidden="true" class="max-w-[8rem] font-[Georgia,serif] text-[clamp(1.05rem,2.4vw,1.55rem)] leading-[1.05] font-normal tracking-[-0.035em] italic text-balance drop-shadow-[0_2px_5px_var(--color-home-status-ink)]">{{ $workStatusDisplay }}</strong>
                     <span class="sr-only">{{ __('Work status') }}: {{ __($workStatusLabel) }}</span>
