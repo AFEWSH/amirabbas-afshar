@@ -1,0 +1,76 @@
+.admin-jalali-trigger,
+.admin-jalali-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    width: 100%;
+    padding: .5rem .75rem;
+}
+
+.admin-jalali-trigger:not(:disabled),
+.admin-jalali-calendar button {
+    cursor: pointer;
+}
+
+.admin-jalali-calendar {
+    max-width: 24rem;
+    margin-block-start: .5rem;
+    padding: .5rem;
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: .5rem;
+}
+
+.admin-jalali-navigation,
+.admin-jalali-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem;
+}
+
+.admin-jalali-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .125rem;
+    margin-block: .5rem;
+    text-align: center;
+}
+
+.admin-jalali-days abbr {
+    text-decoration: none;
+}
+
+.admin-jalali-calendar button {
+    min-height: 2rem;
+    padding-inline: .25rem;
+    border-radius: .375rem;
+}
+
+.admin-jalali-calendar button:hover,
+.admin-jalali-calendar button:focus-visible,
+.admin-jalali-calendar button[aria-pressed="true"] {
+    background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.admin-jalali-calendar button[aria-current="date"] {
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.admin-jalali-days .outside-month {
+    opacity: .62;
+}
+
+.admin-jalali-time {
+    justify-content: flex-start;
+}
+
+.admin-jalali-time input {
+    color: inherit;
+    color-scheme: light;
+}
+
+.dark .admin-jalali-time input {
+    color-scheme: dark;
+}
