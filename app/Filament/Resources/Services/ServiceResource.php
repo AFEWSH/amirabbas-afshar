@@ -38,7 +38,7 @@ class ServiceResource extends Resource
                 TextInput::make('duration_fa')->label('Implementation duration (Persian)')->maxLength(255),
                 TextInput::make('price_fa')->label('Price (Persian)')->maxLength(255),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
-                Toggle::make('is_published')->label('Published on site')->default(false),
+                Toggle::make('is_published')->label('Published on site')->default(true),
             ]);
     }
 

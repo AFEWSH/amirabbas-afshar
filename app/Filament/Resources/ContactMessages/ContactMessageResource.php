@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ContactMessages;
 
 use App\Filament\Resources\ContactMessages\Pages\ManageContactMessages;
+use App\Filament\Support\JalaliDate;
 use App\Models\ContactMessage;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -37,8 +38,8 @@ class ContactMessageResource extends Resource
             TextEntry::make('email'),
             TextEntry::make('subject'),
             TextEntry::make('message')->columnSpanFull(),
-            TextEntry::make('created_at')->dateTime(),
-            TextEntry::make('read_at')->dateTime()->placeholder('Unread'),
+            TextEntry::make('created_at')->formatStateUsing(JalaliDate::dateTime(...)),
+            TextEntry::make('read_at')->formatStateUsing(JalaliDate::dateTime(...))->placeholder('Unread'),
         ]);
     }
 
@@ -49,8 +50,8 @@ class ContactMessageResource extends Resource
                 TextColumn::make('subject')->searchable()->sortable(),
                 TextColumn::make('name')->searchable(),
                 TextColumn::make('email')->searchable(),
-                TextColumn::make('created_at')->dateTime()->sortable(),
-                TextColumn::make('read_at')->dateTime()->placeholder('Unread'),
+                TextColumn::make('created_at')->formatStateUsing(JalaliDate::dateTime(...))->sortable(),
+                TextColumn::make('read_at')->formatStateUsing(JalaliDate::dateTime(...))->placeholder('Unread'),
             ])
             ->filters([
                 //

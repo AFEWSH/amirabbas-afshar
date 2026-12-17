@@ -110,16 +110,20 @@ class ExperienceProjectsTest extends TestCase
 
         Livewire::test(ManageProjects::class)->callAction('create', data: [
             'title' => 'Draft', 'slug' => 'draft', 'summary' => 'Summary', 'status' => 'published', 'sort_order' => 0,
+            'published_at' => null,
         ])->assertHasErrors();
         $this->assertDatabaseMissing('projects', ['slug' => 'draft']);
 
+        $this->freezeSecond();
         Livewire::test(ManageProjects::class)->callAction('create', data: [
             'title' => 'Real Project', 'slug' => 'real-project', 'summary' => 'Summary', 'project_category_id' => $category->id,
-            'technologies' => [$technology->id], 'status' => 'published', 'published_at' => now()->subMinute()->format('Y-m-d H:i:s'),
+            'technologies' => [$technology->id],
             'sort_order' => 0, 'is_featured' => true,
         ])->assertHasNoErrors();
 
         $project = Project::where('slug', 'real-project')->firstOrFail();
+        $this->assertSame('published', $project->status);
+        $this->assertSame(now()->toDateTimeString(), $project->published_at->toDateTimeString());
         $this->assertSame($category->id, $project->project_category_id);
         $this->assertTrue($project->technologies->contains($technology));
         $this->get('/en/projects/real-project')->assertOk();

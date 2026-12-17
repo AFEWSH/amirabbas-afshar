@@ -34,7 +34,7 @@ class FaqResource extends Resource
                 Textarea::make('answer')->required()->maxLength(20000)->rows(6),
                 Textarea::make('answer_fa')->label('Answer (Persian)')->requiredWith('question_fa')->maxLength(20000)->rows(6),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
-                Toggle::make('is_published')->label('Published on site')->default(false),
+                Toggle::make('is_published')->label('Published on site')->default(true),
             ]);
     }
 

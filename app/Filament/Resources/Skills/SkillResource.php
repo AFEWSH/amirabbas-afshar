@@ -46,7 +46,7 @@ class SkillResource extends Resource
                     ->suffix('%')
                     ->helperText('Optional. Shown on the homepage skill card.'),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
-                Toggle::make('is_visible')->label('Visible on site')->default(false),
+                Toggle::make('is_visible')->label('Visible on site')->default(true),
             ]);
     }
 

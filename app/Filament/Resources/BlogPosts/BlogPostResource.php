@@ -2,12 +2,13 @@
 
 namespace App\Filament\Resources\BlogPosts;
 
+use App\Filament\Forms\Components\JalaliDateTimePicker;
 use App\Filament\Resources\BlogPosts\Pages\ManageBlogPosts;
+use App\Filament\Support\JalaliDate;
 use App\Models\BlogPost;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -46,8 +47,8 @@ class BlogPostResource extends Resource
                     ->rule('dimensions:min_width=320,min_height=180,max_width=4000,max_height=4000'),
                 TextInput::make('featured_image_alt')->label('Featured image description')->maxLength(255)
                     ->required(fn (Get $get): bool => filled($get('featured_image_path'))),
-                Select::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->default('draft')->required()->live(),
-                DateTimePicker::make('published_at')->label('Publish at')->required(fn (Get $get): bool => $get('status') === 'published'),
+                Select::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->default('published')->required()->live(),
+                JalaliDateTimePicker::make('published_at')->label('Publish at')->timezone(JalaliDate::TIMEZONE)->default(fn () => now())->required(fn (Get $get): bool => $get('status') === 'published'),
                 TextInput::make('seo_title')->maxLength(255),
                 TextInput::make('seo_description')->maxLength(255),
                 TextInput::make('title_fa')->label('Title (Persian)')->maxLength(255),
@@ -66,7 +67,7 @@ class BlogPostResource extends Resource
                 TextColumn::make('title')->searchable()->sortable(),
                 TextColumn::make('category.name')->label('Category'),
                 TextColumn::make('status')->badge(),
-                TextColumn::make('published_at')->dateTime()->sortable(),
+                TextColumn::make('published_at')->formatStateUsing(JalaliDate::dateTime(...))->sortable(),
             ])
             ->filters([
                 //

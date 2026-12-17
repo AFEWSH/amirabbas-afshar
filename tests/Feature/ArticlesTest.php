@@ -74,16 +74,19 @@ class ArticlesTest extends TestCase
         Livewire::test(ManageBlogPosts::class)->callAction('create', data: [
             'title' => 'Invalid', 'slug' => 'invalid', 'blog_category_id' => $category->id,
             'excerpt' => 'Excerpt', 'content' => '<p>Body</p>', 'status' => 'published',
+            'published_at' => null,
         ])->assertHasErrors();
         $this->assertDatabaseMissing('blog_posts', ['slug' => 'invalid']);
 
+        $this->freezeSecond();
         Livewire::test(ManageBlogPosts::class)->callAction('create', data: [
             'title' => 'Article', 'slug' => 'article', 'blog_category_id' => $category->id,
-            'excerpt' => 'Excerpt', 'content' => '<p>Body</p>', 'status' => 'published',
-            'published_at' => now()->subMinute()->format('Y-m-d H:i:s'),
+            'excerpt' => 'Excerpt', 'content' => '<p>Body</p>',
             'seo_title' => 'Search title', 'seo_description' => 'Search description',
         ])->assertHasNoErrors();
         $post = BlogPost::where('slug', 'article')->firstOrFail();
+        $this->assertSame('published', $post->status);
+        $this->assertSame(now()->toDateTimeString(), $post->published_at->toDateTimeString());
         $this->assertSame($category->id, $post->blog_category_id);
         $this->assertSame('Search title', $post->seo_title);
         $this->get('/en/blog/article')->assertOk();

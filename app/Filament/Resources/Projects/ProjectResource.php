@@ -2,12 +2,13 @@
 
 namespace App\Filament\Resources\Projects;
 
+use App\Filament\Forms\Components\JalaliDateTimePicker;
 use App\Filament\Resources\Projects\Pages\ManageProjects;
+use App\Filament\Support\JalaliDate;
 use App\Models\Project;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -46,8 +47,8 @@ class ProjectResource extends Resource
                 TextInput::make('github_url')->label('GitHub URL')->url()->rule('url:http,https')->maxLength(2048),
                 TextInput::make('live_url')->label('Live URL')->url()->rule('url:http,https')->maxLength(2048),
                 Toggle::make('is_featured')->label('Featured on home')->default(false),
-                Select::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->default('draft')->required()->live(),
-                DateTimePicker::make('published_at')->label('Publish at')->required(fn (Get $get): bool => $get('status') === 'published'),
+                Select::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->default('published')->required()->live(),
+                JalaliDateTimePicker::make('published_at')->label('Publish at')->timezone(JalaliDate::TIMEZONE)->default(fn () => now())->required(fn (Get $get): bool => $get('status') === 'published'),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
                 TextInput::make('seo_title')->maxLength(255),
                 TextInput::make('seo_description')->maxLength(255),
@@ -78,7 +79,7 @@ class ProjectResource extends Resource
                 TextColumn::make('title')->searchable()->sortable(),
                 TextColumn::make('category.name')->label('Category'),
                 TextColumn::make('status')->badge(),
-                TextColumn::make('published_at')->dateTime()->sortable(),
+                TextColumn::make('published_at')->formatStateUsing(JalaliDate::dateTime(...))->sortable(),
                 IconColumn::make('is_featured')->boolean(),
                 TextColumn::make('sort_order')->sortable(),
             ])

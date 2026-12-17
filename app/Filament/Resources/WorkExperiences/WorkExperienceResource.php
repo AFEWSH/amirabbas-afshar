@@ -2,12 +2,13 @@
 
 namespace App\Filament\Resources\WorkExperiences;
 
+use App\Filament\Forms\Components\JalaliDateTimePicker;
 use App\Filament\Resources\WorkExperiences\Pages\ManageWorkExperiences;
+use App\Filament\Support\JalaliDate;
 use App\Models\WorkExperience;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -34,8 +35,8 @@ class WorkExperienceResource extends Resource
                 TextInput::make('job_title')->required()->maxLength(255),
                 TextInput::make('employment_type')->maxLength(255),
                 TextInput::make('location')->maxLength(255),
-                DatePicker::make('start_date')->required(),
-                DatePicker::make('end_date')->rule('after_or_equal:start_date'),
+                JalaliDateTimePicker::make('start_date')->time(false)->required(),
+                JalaliDateTimePicker::make('end_date')->time(false)->rule('after_or_equal:start_date'),
                 Toggle::make('is_current')->label('Current role')->default(false),
                 Textarea::make('description')->rows(3),
                 Textarea::make('responsibilities')->rows(4)->helperText('Plain text; use one line per point.'),
@@ -48,7 +49,7 @@ class WorkExperienceResource extends Resource
                 Textarea::make('responsibilities_fa')->label('Responsibilities (Persian)')->rows(4),
                 Textarea::make('achievements_fa')->label('Achievements (Persian)')->rows(4),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
-                Toggle::make('is_visible')->label('Visible on site')->default(false),
+                Toggle::make('is_visible')->label('Visible on site')->default(true),
             ]);
     }
 
@@ -58,7 +59,7 @@ class WorkExperienceResource extends Resource
             ->columns([
                 TextColumn::make('job_title')->searchable()->sortable(),
                 TextColumn::make('company')->searchable(),
-                TextColumn::make('start_date')->date()->sortable(),
+                TextColumn::make('start_date')->formatStateUsing(JalaliDate::date(...))->sortable(),
                 TextColumn::make('sort_order')->sortable(),
                 IconColumn::make('is_visible')->boolean(),
             ])

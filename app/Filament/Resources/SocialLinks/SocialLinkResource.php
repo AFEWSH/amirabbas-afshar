@@ -50,7 +50,7 @@ class SocialLinkResource extends Resource
                     ->rule('dimensions:max_width=1024,max_height=1024')
                     ->helperText('Shown beside the active carousel image. Leave blank to use the network icon above.'),
                 TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
-                Toggle::make('is_visible')->label('Visible on site')->default(false),
+                Toggle::make('is_visible')->label('Visible on site')->default(true),
                 Toggle::make('show_above_footer')->label('Show above the footer')->default(false)
                     ->helperText('Show this link as a card above the home page footer when it is visible on the site.'),
             ]);
