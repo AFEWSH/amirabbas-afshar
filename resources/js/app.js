@@ -235,14 +235,15 @@ if (homeHeader) {
 const featuredProjects = document.querySelector('[data-featured-projects]');
 
 if (featuredProjects) {
-    const cards = [...featuredProjects.children];
     const updateSticky = () => {
-        const availableHeight = window.innerHeight - (homeHeader?.offsetHeight ?? 0) - 48;
-        featuredProjects.toggleAttribute('data-stack', cards.every((card) => card.offsetHeight <= availableHeight));
+        featuredProjects.toggleAttribute(
+            'data-stack',
+            window.innerWidth >= 768
+        );
     };
-    const projectObserver = new ResizeObserver(updateSticky);
-    cards.forEach((card) => projectObserver.observe(card));
+
     window.addEventListener('resize', updateSticky, { passive: true });
+
     updateSticky();
 }
 
