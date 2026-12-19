@@ -56,9 +56,9 @@
             @else
                 <h1 id="home-title" class="home-hero-greeting home-heading-shimmer pointer-events-none absolute inset-x-0 select-none text-center font-bold" aria-label="سلام من افشار هستم">
                     <span class="block [font-variation-settings:normal]">hi <span class='[font-variation-settings:"KASH"_90]'>i am</span></span>
-                    <span class="flex gap-48 justify-center">
-                    <span class="ml-[170px]">af</span>
-                    <span>shar</span>
+                    <span class="flex justify-center gap-[min(24vw,12rem)]">
+                        <span class="ml-[min(21vw,170px)]">af</span>
+                        <span>shar</span>
                     </span>
                 </h1>
             @endif
@@ -402,7 +402,7 @@
 {{--        </section>--}}
 
         <section id="contact" class="mx-auto w-[calc(100%-20px)] max-w-[1140px] min-w-0" aria-labelledby="contact-title">
-            <div class="grid justify-items-center gap-3 rounded-[24px] border border-(--home-line) bg-(--home-surface) px-5 py-10 text-center sm:px-8 sm:py-[50px]">
+            <div class="grid grid-cols-1 justify-items-center gap-3 rounded-[24px] border border-(--home-line) bg-(--home-surface) px-5 py-10 text-center sm:px-8 sm:py-[50px]">
                 @if($workStatusLabel)
                     <p class="inline-flex items-center gap-2 rounded-full bg-(--home-subtle) px-3.5 py-1.5 text-xs font-bold text-(--home-focus)" data-contact-work-status>
                         <span class="size-2 rounded-full bg-current {{ $workStatusColor }}" aria-hidden="true"></span>
