@@ -8,7 +8,7 @@
         'Projects' => '#projects',
         'Services' => '#services',
         'Experience' => '#experience',
-        'Articles' => '#articles',
+//        'Articles' => '#articles',
         'FAQ' => '#faqs',
         'Contact' => '#contact',
     ];
