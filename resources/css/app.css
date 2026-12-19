@@ -11,7 +11,7 @@
 
 /* Change the hue shift to preview a different accent palette. */
 :root {
-    --home-accent-hue-shift: 0;
+    --home-accent-hue-shift: -45;
 }
 
 @theme static {
