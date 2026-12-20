@@ -92,7 +92,7 @@
                         <path d="M20.2 15A8.7 8.7 0 0 1 9 3.8 8.8 8.8 0 1 0 20.2 15Z M17 4v5m-2.5-2.5h5"/>
                     </svg>
                 </button>
-                <a class="{{ $homeAction }} home-nav-action-primary" href="{{ $contactUrl }}">{{ __('Contact') }}</a>
+                <a class="{{ $homeAction }} home-nav-action-primary" href="{{ $contactUrl }}">{{ __('Get in touch') }}</a>
                 <a class="{{ $homeAction }}" href="{{ \App\Support\PublicUrl::alternate() }}" lang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}" hreflang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}">{{ app()->getLocale() === 'fa' ? 'EN' : 'فا' }}</a>
             </div>
         </nav>
