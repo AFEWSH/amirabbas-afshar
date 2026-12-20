@@ -411,13 +411,23 @@
                 @endif
                 <h2 id="contact-title" class="home-heading-shimmer text-[clamp(1.5rem,3vw,2rem)] leading-tight font-bold text-balance">{{ __('Have a big idea? Let’s build it together!') }}</h2>
                 <p class="mb-2 text-(--home-muted)">{{ __('Have a question or a project in mind? Send a message.') }}</p>
-                <button type="button" class="{{ $primaryButton }}" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog">
-                    {{ __('Start a conversation') }}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-                        <path d="M0 0h24v24H0z" fill="none" />
-                        <path fill="currentColor" d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10H2l2.929-2.929A9.97 9.97 0 0 1 2 12m4.828 8H12a8 8 0 1 0-8-8c0 2.152.851 4.165 2.343 5.657l1.414 1.414zM8 13h8a4 4 0 0 1-8 0" />
-                    </svg>
-                </button>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" class="{{ $primaryButton }}" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog">
+                        {{ __('Start a conversation') }}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                            <path d="M0 0h24v24H0z" fill="none" />
+                            <path fill="currentColor" d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10H2l2.929-2.929A9.97 9.97 0 0 1 2 12m4.828 8H12a8 8 0 1 0-8-8c0 2.152.851 4.165 2.343 5.657l1.414 1.414zM8 13h8a4 4 0 0 1-8 0" />
+                        </svg>
+                    </button>
+                    @if(filled($contactPhone))
+                        <a class="{{ $secondaryButton }}" href="tel:{{ $contactPhone }}">
+                            {{ __('Call me') }}
+                            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.5 2.1l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.5l2.8.5a2 2 0 0 1 1 1.8z" />
+                            </svg>
+                        </a>
+                    @endif
+                </div>
 
             </div>
             @if($contactLinks->isNotEmpty())

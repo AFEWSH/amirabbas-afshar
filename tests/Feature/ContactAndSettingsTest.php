@@ -214,6 +214,29 @@ class ContactAndSettingsTest extends TestCase
         Storage::disk('site_assets')->assertExists(SiteSetting::find(1)->og_image_path);
     }
 
+    public function test_admin_can_configure_and_hide_the_public_call_button(): void
+    {
+        $this->get('/')->assertDontSee('href="tel:', false);
+        $this->signInAsAdmin();
+
+        Livewire::test(SiteSettings::class)
+            ->set('data.contact_phone', '09123456789;ext=1')
+            ->call('save')->assertHasErrors(['data.contact_phone']);
+
+        Livewire::test(SiteSettings::class)
+            ->set('data.contact_phone', '+98 (912) 345-6789')
+            ->call('save')->assertHasNoErrors();
+
+        $this->get('/')->assertOk()->assertSee('تماس تلفنی')->assertSee('href="tel:+989123456789"', false);
+        $this->get('/en')->assertOk()->assertSee('Call me')->assertSee('href="tel:+989123456789"', false);
+
+        Livewire::test(SiteSettings::class)
+            ->set('data.contact_phone', '')
+            ->call('save')->assertHasNoErrors();
+
+        $this->get('/')->assertDontSee('href="tel:', false);
+    }
+
     private function validMessage(): array
     {
         return ['name' => 'Visitor', 'email' => 'visitor@example.test', 'subject' => 'Portfolio question', 'message' => 'Hello, I would like to discuss a project.'];

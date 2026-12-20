@@ -20,7 +20,7 @@ All tables use an `id` primary key and timestamps unless noted. Add foreign keys
 | `blog_posts` | blog_category_id, title, slug (unique), excerpt, content, featured_image_path, featured_image_alt, status, published_at, seo_title, seo_description | Public only when published and publication time has arrived. Image description supports useful alt text. |
 | `contact_messages` | name, email, subject, message, read_at | Stored submissions; no public read access. |
 | `resume_files` | language (unique: `en`/`fa`), path, original_name | At most one PDF per language. |
-| `site_settings` | site_name, default_seo_description, og_image_path | Singleton; keep narrow and extend only when needed. |
+| `site_settings` | site_name, default_seo_description, og_image_path, contact_phone | Singleton; keep narrow and extend only when needed. |
 
 Use normalized category and technology relations. Do not add seed data claiming real experience or skill proficiency. Store file paths, not binary files. Index `status` with `published_at`, category foreign keys, `sort_order` where queried, and contact `created_at`.
 

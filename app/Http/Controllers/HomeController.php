@@ -10,6 +10,7 @@ use App\Models\Project;
 use App\Models\ProjectImage;
 use App\Models\ResumeFile;
 use App\Models\Service;
+use App\Models\SiteSetting;
 use App\Models\SkillCategory;
 use App\Models\SocialLink;
 use App\Models\WorkExperience;
@@ -24,6 +25,7 @@ class HomeController
         $socialImageDisk = Storage::disk('social_link_images');
 
         return view('home', [
+            'contactPhone' => SiteSetting::find(1)?->contact_phone,
             'services' => Service::publiclyAvailable()->limit(3)->get(),
             'faqs' => Faq::publiclyAvailable()->limit(5)->get(),
             'galleryImages' => ProjectImage::query()
