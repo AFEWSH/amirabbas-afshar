@@ -641,3 +641,5 @@ if (faqSearch) {
         faqSearch.querySelector('[data-faq-no-results]').hidden = count > 0 || items.length === 0;
     });
 }
+
+import "./service-configurator.js";

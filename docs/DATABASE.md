@@ -34,6 +34,35 @@ On Persian routes, projects require `title_fa` and `summary_fa`; articles requir
 
 `faqs` stores English `question`/`answer`, nullable Persian `question_fa`/`answer_fa`, `is_published` (false by default), and nonnegative `sort_order`. A composite publication/order/id index supports public queries. The additive migration preserves existing tables. Persian public pages require both translated fields; answers are escaped plain text. The homepage selects the first five published records; the FAQ index exposes all published localized records for instant browser search.
 
-## Display-only services
+## Services and project inquiries
 
-`services` stores required English `name`, plain-text `description`, `duration`, and `price`, with nullable Persian counterparts for all four fields. Duration and price are `VARCHAR(255)` display strings, with no numeric casts, currency processing, payments, reservations, or pricing calculations. `is_published` defaults to false; nonnegative `sort_order` and an `(is_published, sort_order, id)` index support deterministic public ordering. Laravel's conventional bigint primary key matches existing tables. Persian public pages require all four translated fields, following the site's existing translation rules. The homepage selects three records; `/services` and `/en/services` show all published records for their locale. No relationships or seed data are needed.
+Existing service display strings remain the legacy price and duration fields. The localized title and description determine whether the Persian detail is available. An optional slug provides the public URL, which falls back to the stable service ID. The migration adds the configurator without changing existing service or contact records.
+
+| Data | Storage |
+| --- | --- |
+| Service overview, media, SEO, starting price and currency | `services` |
+| Ordered, bilingual content rows for benefits, base features, deliverables, process and terms | `services.detail_sections` |
+| Reusable module definitions and groups | `service_modules`, `service_module_categories` |
+| Per-service prices, included units, default choices, requirements and visibility | `service_module_assignments` |
+| Prerequisites and mutual exclusions | `service_module_dependencies`, `service_module_conflicts` |
+| Package base amounts, optional defaults and covered units | `service_packages`, `service_package_modules` |
+| Reused projects, technologies, FAQs and related services | Service relationship tables |
+| Inquiry workflow, filterable status, searchable contact information and sortable totals | `contact_messages` |
+| Historical quote line items, quantities, names and timeline | Immutable `contact_messages.configuration` snapshot |
+
+```mermaid
+erDiagram
+    SERVICES ||--o{ SERVICE_MODULE_ASSIGNMENTS : offers
+    SERVICE_MODULES ||--o{ SERVICE_MODULE_ASSIGNMENTS : assigned_through
+    SERVICE_MODULE_CATEGORIES o|--o{ SERVICE_MODULES : groups
+    SERVICE_MODULES ||--o{ SERVICE_MODULE_DEPENDENCIES : defines
+    SERVICE_MODULES ||--o{ SERVICE_MODULE_CONFLICTS : defines
+    SERVICES ||--o{ SERVICE_PACKAGES : offers
+    SERVICE_PACKAGES ||--o{ SERVICE_PACKAGE_MODULES : includes
+    SERVICE_MODULE_ASSIGNMENTS ||--o{ SERVICE_PACKAGE_MODULES : configures
+    SERVICES o|--o{ CONTACT_MESSAGES : receives
+```
+
+Amounts are whole units of the selected currency. A module default amount applies when its currency matches the service currency. An assignment override uses the service currency. Monthly and development costs are calculated separately. Covered units overlap between the service and package, so the estimate uses the greater included quantity. A missing price or a custom-quote item flags the estimate for review. The configured service or package duration is shown as provisional.
+
+Removing catalog entries leaves historical inquiry snapshots intact. The optional service reference is cleared if its service is deleted.

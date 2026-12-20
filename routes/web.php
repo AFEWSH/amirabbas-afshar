@@ -29,6 +29,10 @@ foreach (['fa' => '', 'en' => 'en'] as $locale => $prefix) {
     Route::prefix($prefix)->name($prefix === '' ? '' : 'en.')->middleware(SetPublicLocale::class.':'.$locale)->group(function (): void {
         Route::get('/', HomeController::class)->name('home');
         Route::get('/services', ServiceController::class)->name('services.index');
+        Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
+        Route::get('/services/{slug}/image', [ServiceController::class, 'image'])->name('services.image');
+        Route::post('/services/{slug}/configure', [ServiceController::class, 'configure'])
+            ->middleware('throttle:120,1')->name('services.configure');
         Route::get('/faqs', FaqController::class)->name('faqs.index');
         Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
         Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');

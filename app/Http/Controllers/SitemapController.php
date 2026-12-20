@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
 use App\Models\Project;
+use App\Models\Service;
 use Illuminate\Http\Response;
 
 class SitemapController
@@ -18,7 +19,9 @@ class SitemapController
             ->whereNotNull('excerpt_fa')->where('excerpt_fa', '!=', '')
             ->whereNotNull('content_fa')->where('content_fa', '!=', '')->pluck('slug')->flip();
 
-        return response()->view('sitemap', compact('projects', 'translatedProjectSlugs', 'posts', 'translatedPostSlugs'))
+        $services = Service::where('is_published', true)->orderBy('id')->get(['id', 'slug', 'name_fa', 'description_fa', 'updated_at']);
+
+        return response()->view('sitemap', compact('projects', 'translatedProjectSlugs', 'posts', 'translatedPostSlugs', 'services'))
             ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 }

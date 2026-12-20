@@ -189,7 +189,7 @@
                         <a class="{{ $loop->first ? 'border-t' : '' }} home-service-link group/service relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 overflow-hidden rounded-[14px] border-b border-(--home-line) px-4 py-6
                             transition-[background-color,translate] duration-(--home-hover-duration) ease-[cubic-bezier(.25,.46,.45,.94)] hover:bg-(--home-surface) focus-visible:bg-(--home-surface)
                             motion-safe:hover:-translate-x-1.5 focus-visible:outline-offset-[-3px] min-[768px]:grid-cols-[100px_minmax(0,1fr)_auto] min-[768px]:gap-x-5 min-[768px]:px-5 min-[768px]:py-7 [overflow-wrap:anywhere]"
-                            href="{{ \App\Support\PublicUrl::route('services.index') }}#service-{{ $service->id }}">
+                            href="{{ \App\Support\PublicUrl::route('services.show', $service->publicSlug()) }}">
                             <span class="self-start text-[clamp(2rem,5vw,4.5rem)] leading-none font-extrabold tabular-nums text-(--home-focus) motion-safe:transition-transform motion-safe:duration-(--home-hover-duration) motion-safe:ease-[cubic-bezier(.34,1.56,.64,1)]
                                 motion-safe:group-hover/service:scale-[1.06] min-[768px]:self-center" dir="ltr" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <div class="min-w-0 space-y-1">
@@ -202,8 +202,9 @@
                             <span class="col-span-2 inline-flex min-h-9 w-fit max-w-full items-center rounded-full bg-(--home-primary) px-4 py-1.5 text-center text-sm font-bold text-white
                                 shadow-[0_6px_16px_-6px_color-mix(in_srgb,var(--home-primary)_45%,transparent)]
                                 motion-safe:transition-transform motion-safe:duration-(--home-hover-duration) motion-safe:ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:group-hover/service:scale-[1.05] min-[768px]:col-span-1 min-[768px]:max-w-48">
-                                @if($service->publicText('price'))
-                                    <span class="sr-only">{{ __('Price') }}</span>{{ $service->publicText('price') }}
+                                @php $startingPrice = $service->online_pricing ? \App\Support\ServiceEstimate::money($service->base_amount, $service->currency) : null; @endphp
+                                @if($startingPrice !== null || $service->publicText('price'))
+                                    <span class="sr-only">{{ __('Price') }}</span>{{ $startingPrice !== null ? __('services.from_amount', ['amount' => $startingPrice]) : $service->publicText('price') }}
                                 @else
                                     {{ __('View service') }}
                                 @endif

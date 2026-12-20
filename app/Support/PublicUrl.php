@@ -20,6 +20,10 @@ class PublicUrl
         $name = str_starts_with($name, 'en.') ? substr($name, 3) : $name;
         $target = (app()->getLocale() === 'en' ? '' : 'en.').$name;
 
+        if ($name === 'services.show' && app()->getLocale() === 'en' && ! request()->attributes->get('service.hasPersian')) {
+            return route('services.index');
+        }
+
         if (app()->getLocale() === 'en' && in_array($name, ['projects.show', 'blog.show'], true)) {
             $model = $name === 'projects.show' ? Project::class : BlogPost::class;
             $query = $model::published()->where('slug', $current?->parameter('slug'))
@@ -42,7 +46,7 @@ class PublicUrl
         $name = $current?->getName() ?? 'home';
         $baseName = str_starts_with($name, 'en.') ? substr($name, 3) : $name;
 
-        if (! in_array($baseName, ['home', 'services.index', 'faqs.index', 'projects.index', 'projects.show', 'blog.index', 'blog.show'], true)) {
+        if (! in_array($baseName, ['home', 'services.index', 'services.show', 'faqs.index', 'projects.index', 'projects.show', 'blog.index', 'blog.show'], true)) {
             return [];
         }
 
@@ -64,6 +68,10 @@ class PublicUrl
             if (! $query->whereNotNull('title_fa')->where('title_fa', '!=', '')->exists()) {
                 return [];
             }
+        }
+
+        if ($baseName === 'services.show' && ! request()->attributes->get('service.hasPersian')) {
+            return [];
         }
 
         $parameters = $current?->parameters() ?? [];

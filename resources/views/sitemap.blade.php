@@ -4,6 +4,21 @@
         <url><loc>{{ route($routes[0]) }}</loc><xhtml:link rel="alternate" hreflang="fa-IR" href="{{ route($routes[0]) }}"/><xhtml:link rel="alternate" hreflang="en" href="{{ route($routes[1]) }}"/></url>
         <url><loc>{{ route($routes[1]) }}</loc><xhtml:link rel="alternate" hreflang="fa-IR" href="{{ route($routes[0]) }}"/><xhtml:link rel="alternate" hreflang="en" href="{{ route($routes[1]) }}"/></url>
     @endforeach
+    @foreach($services as $service)
+        @php $slug = $service->publicSlug(); @endphp
+        @php $languages = $service->hasPersianContent() ? ['fa-IR' => route('services.show', $slug), 'en' => route('en.services.show', $slug)] : ['en' => route('en.services.show', $slug)]; @endphp
+        @foreach($languages as $url)
+            <url>
+                <loc>{{ $url }}</loc>
+                <lastmod>{{ $service->updated_at->toAtomString() }}</lastmod>
+                @if(count($languages) > 1)
+                    @foreach($languages as $language => $alternate)
+                        <xhtml:link rel="alternate" hreflang="{{ $language }}" href="{{ $alternate }}"/>
+                    @endforeach
+                @endif
+            </url>
+        @endforeach
+    @endforeach
     @foreach($projects as $project)
         @if($translatedProjectSlugs->has($project->slug))
             <url><loc>{{ route('projects.show', $project->slug) }}</loc><lastmod>{{ $project->updated_at->toAtomString() }}</lastmod><xhtml:link rel="alternate" hreflang="fa-IR" href="{{ route('projects.show', $project->slug) }}"/><xhtml:link rel="alternate" hreflang="en" href="{{ route('en.projects.show', $project->slug) }}"/></url>

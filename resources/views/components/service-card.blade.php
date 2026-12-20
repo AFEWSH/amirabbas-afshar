@@ -1,9 +1,22 @@
-@props(['service'])
-<article id="service-{{ $service->id }}" class="rounded-2xl border border-line bg-surface p-6 sm:p-7">
-    <h3 class="text-xl font-semibold text-paper">{{ $service->publicText('name') }}</h3>
-    <p class="mt-3 whitespace-pre-line break-words leading-7 text-muted">{{ $service->publicText('description') }}</p>
-    <dl class="mt-6 space-y-4 border-t border-line pt-5">
-        <div><dt class="text-sm text-muted">{{ __('Implementation duration') }}</dt><dd class="mt-1 break-words font-medium text-paper">{{ $service->publicText('duration') }}</dd></div>
-        <div><dt class="text-sm text-muted">{{ __('Price') }}</dt><dd class="mt-1 break-words font-semibold text-accent">{{ $service->publicText('price') }}</dd></div>
-    </dl>
+@props(['service', 'heading' => 'h3'])
+@php
+    $price = $service->online_pricing ? \App\Support\ServiceEstimate::money($service->base_amount, $service->currency) : null;
+    $price = $price === null ? $service->publicText('price') : __('services.from_amount', ['amount' => $price]);
+    $duration = $service->publicText('duration');
+@endphp
+<article id="service-{{ $service->id }}" class="min-w-0 rounded-[20px] border border-(--home-line) bg-(--home-surface) p-6 [overflow-wrap:anywhere] sm:p-7">
+    <{{ $heading }} class="text-xl font-bold">
+        <a class="rounded-sm hover:text-(--home-focus)" href="{{ \App\Support\PublicUrl::route('services.show', $service->publicSlug()) }}">{{ $service->publicText('name') }}</a>
+    </{{ $heading }}>
+    <p class="mt-3 whitespace-pre-line leading-7 text-(--home-muted)">{{ $service->publicText('description') }}</p>
+    @if($price !== null || $duration !== null)
+        <dl class="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-(--home-line) pt-4">
+            @if($duration !== null)
+                <div><dt class="text-sm text-(--home-muted)">{{ __('Implementation duration') }}</dt><dd class="font-medium">{{ $duration }}</dd></div>
+            @endif
+            @if($price !== null)
+                <div><dt class="text-sm text-(--home-muted)">{{ __('Price') }}</dt><dd class="font-semibold text-(--home-focus)">{{ $price }}</dd></div>
+            @endif
+        </dl>
+    @endif
 </article>
