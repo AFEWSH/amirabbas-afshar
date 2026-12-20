@@ -10,9 +10,9 @@
         'Experience' => '#experience',
 //        'Articles' => '#articles',
         'FAQ' => '#faqs',
-//        'Contact' => '#contact',
     ];
     $homeUrl = \App\Support\PublicUrl::route('home');
+    $contactUrl = ($isHome ? '' : $homeUrl).'#contact';
     $homeNavigation = array_map(fn ($anchor) => ($isHome ? '' : $homeUrl).$anchor, array_intersect_key($homeNavigation, array_filter($visibleHomeSections)));
     $homeAction = 'home-nav-action inline-flex min-h-10 shrink-0 items-center justify-center px-3 text-sm font-bold';
     $homeFooterButton = 'group/network flex h-11 min-w-11 items-center justify-center rounded-full border border-(--home-line) bg-(--home-surface) px-0 text-(--home-text)
@@ -74,8 +74,8 @@
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-(--home-surface) focus:px-4 focus:py-2">{{ __('Skip to content') }}</a>
     <header class="sticky top-0 z-50 data-[scrolled]:backdrop-blur-xl motion-safe:transition-[translate] motion-safe:duration-[400ms] motion-safe:ease-[cubic-bezier(.16,1,.3,1)] [&[data-scroll-hidden]:not(:focus-within)]:-translate-y-full backdrop-blur-[14px]" data-home-header>
         <nav class="relative flex h-[72px] w-full items-center justify-between gap-3 px-5" aria-label="{{ __('Main navigation') }}">
-            <a href="{{ $homeNavigation['Home'] }}" class="home-header-brand shrink-0">
-                <x-site-logo :alt="$siteName" class="site-header-logo w-[190px] object-contain [vertical-align:middle]" />
+            <a href="{{ $homeNavigation['Home'] }}" class="home-header-brand min-w-0">
+                <x-site-logo :alt="$siteName" class="site-header-logo w-[190px] max-w-full object-contain [vertical-align:middle]" />
             </a>
             <div class="home-desktop-nav hidden min-w-0 grow flex-wrap items-center gap-x-[27px] ps-[33px] text-[16px] font-medium min-[992px]:flex">
                 @foreach($homeNavigation as $label => $anchor)
@@ -92,9 +92,7 @@
                         <path d="M20.2 15A8.7 8.7 0 0 1 9 3.8 8.8 8.8 0 1 0 20.2 15Z M17 4v5m-2.5-2.5h5"/>
                     </svg>
                 </button>
-                @if(isset($homeNavigation['Contact']))
-                    <a class="{{ $homeAction.' home-nav-action-primary max-[992px]:hidden' }}" href="{{ $homeNavigation['Contact'] }}">{{ __('Get in touch') }}</a>
-                @endif
+                <a class="{{ $homeAction }} home-nav-action-primary" href="{{ $contactUrl }}">{{ __('Contact') }}</a>
                 <a class="{{ $homeAction }}" href="{{ \App\Support\PublicUrl::alternate() }}" lang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}" hreflang="{{ app()->getLocale() === 'fa' ? 'en' : 'fa' }}">{{ app()->getLocale() === 'fa' ? 'EN' : 'فا' }}</a>
             </div>
         </nav>
@@ -137,14 +135,14 @@
             </div>
             <nav class="order-2 mt-7 grid justify-items-center gap-4 md:mt-2" aria-label="{{ __('Footer navigation') }}">
                 <div class="flex flex-wrap justify-center gap-7 md:gap-9">
-                    @foreach(array_intersect(['Contact', 'Projects'], array_keys($homeNavigation)) as $label)
+                    @foreach(['Contact' => $contactUrl] + array_intersect_key($homeNavigation, ['Projects' => true]) as $label => $url)
                         <a @class([
                             'group/tile relative isolate flex min-h-32 w-24 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/15 p-2 text-center text-sm font-bold text-white shadow-lg
                              motion-safe:transition-[translate,box-shadow] motion-safe:duration-(--home-hover-duration) motion-safe:hover:-translate-y-0.5 hover:shadow-xl
                              before:absolute before:inset-0 before:-z-10 before:bg-[repeating-radial-gradient(circle_at_50%_35%,transparent_0_8px,#ffffff17_9px_10px)]',
                             'bg-linear-to-br from-home-accent-600 to-home-accent-950 shadow-home-accent-950/25' => $label === 'Contact',
                             'bg-linear-to-br from-emerald-700 to-teal-950 shadow-emerald-950/25' => $label === 'Projects',
-                        ]) href="{{ $homeNavigation[$label] }}">
+                        ]) href="{{ $url }}">
                             <span class="grid size-12 place-items-center rounded-xl border border-white/20 bg-white/15 shadow-md
                                 motion-safe:transition-transform motion-safe:duration-(--home-hover-duration) motion-safe:group-hover/tile:-rotate-6 motion-safe:group-hover/tile:scale-105" aria-hidden="true">
                                 @if($label === 'Contact')
