@@ -39,7 +39,7 @@
         'Projects' => $featuredProjects->isNotEmpty(),
         'Services' => $services->isNotEmpty(),
         'Experience' => $workExperiences->isNotEmpty(),
-        'Articles' => $latestPosts->isNotEmpty(),
+//        'Articles' => $latestPosts->isNotEmpty(),
         'FAQ' => $faqs->isNotEmpty(),
         'Contact' => true,
     ]);
