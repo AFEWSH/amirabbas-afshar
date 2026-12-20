@@ -10,7 +10,7 @@
         'Experience' => '#experience',
 //        'Articles' => '#articles',
         'FAQ' => '#faqs',
-        'Contact' => '#contact',
+//        'Contact' => '#contact',
     ];
     $homeUrl = \App\Support\PublicUrl::route('home');
     $homeNavigation = array_map(fn ($anchor) => ($isHome ? '' : $homeUrl).$anchor, array_intersect_key($homeNavigation, array_filter($visibleHomeSections)));
