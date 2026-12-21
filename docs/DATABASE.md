@@ -45,7 +45,7 @@ Existing service display strings remain the legacy price and duration fields. Th
 | Reusable module definitions and groups | `service_modules`, `service_module_categories` |
 | Per-service prices, included units, default choices, requirements and visibility | `service_module_assignments` |
 | Prerequisites and mutual exclusions | `service_module_dependencies`, `service_module_conflicts` |
-| Package base amounts, optional defaults and covered units | `service_packages`, `service_package_modules` |
+| Package amounts, bilingual feature groups, catalog keys and optional module defaults | `service_packages`, `service_package_modules` |
 | Reused projects, technologies, FAQs and related services | Service relationship tables |
 | Inquiry workflow, filterable status, searchable contact information and sortable totals | `contact_messages` |
 | Historical quote line items, quantities, names and timeline | Immutable `contact_messages.configuration` snapshot |
@@ -64,5 +64,7 @@ erDiagram
 ```
 
 Amounts are whole units of the selected currency. A module default amount applies when its currency matches the service currency. An assignment override uses the service currency. Monthly and development costs are calculated separately. Covered units overlap between the service and package, so the estimate uses the greater included quantity. A missing price or a custom-quote item flags the estimate for review. The configured service or package duration is shown as provisional.
+
+A package can store a localized value proposition and grouped feature lists independently of modules. Its optional unique catalog key identifies the same package across databases. A blank package amount inherits the service amount when inheritance is enabled and leaves the base open for a custom quote otherwise.
 
 Removing catalog entries leaves historical inquiry snapshots intact. The optional service reference is cleared if its service is deleted.

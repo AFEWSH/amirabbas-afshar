@@ -69,6 +69,32 @@ class ServiceConfigurationTest extends TestCase
         $this->get('/sitemap.xml')->assertOk()->assertSee(self::URL)->assertSee('/services/example-service')->assertDontSee('private-service');
     }
 
+    public function test_bilingual_package_features_and_custom_quote_without_modules(): void
+    {
+        $service = $this->service();
+        $package = $service->packages()->create([
+            'catalog_key' => 'example-essential',
+            'name' => 'Essential', 'name_fa' => 'فروشگاه پایه',
+            'value_proposition' => 'Run your online store', 'value_proposition_fa' => 'مدیریت فروشگاه اینترنتی',
+            'feature_groups' => [[
+                'title' => 'Orders', 'title_fa' => 'سفارش‌ها',
+                'items' => [['label' => '<em>PDF invoices</em>', 'label_fa' => 'فاکتور PDF']],
+            ]],
+            'is_active' => true, 'is_recommended' => true, 'inherit_service_price' => false,
+        ]);
+
+        $this->get(self::URL)->assertOk()
+            ->assertSee('Run your online store')->assertSee('<em>PDF invoices</em>')
+            ->assertDontSee('<em>PDF invoices</em>', false)->assertDontSee('فاکتور PDF');
+        $this->get('/services/example-service')->assertOk()
+            ->assertSee('مدیریت فروشگاه اینترنتی')->assertSee('فاکتور PDF')->assertDontSee('PDF invoices');
+
+        $this->postJson(self::URL.'/configure', ['intent' => 'package', 'package_id' => $package->id])
+            ->assertOk()->assertJsonPath('package_id', $package->id)
+            ->assertJsonPath('summary', fn (string $html) => ! str_contains($html, '1,000 USD'));
+        $this->assertDatabaseCount('service_package_modules', 0);
+    }
+
     public function test_package_pricing_inclusions_dependencies_and_monthly_snapshot(): void
     {
         $service = $this->service();
@@ -223,10 +249,18 @@ class ServiceConfigurationTest extends TestCase
 
         Livewire::test(ManageServicePackages::class)->callAction('create', data: [
             'service_id' => $service->id, 'name' => 'Example package', 'is_active' => true,
+            'catalog_key' => 'admin-example', 'inherit_service_price' => false,
+            'feature_groups' => [[
+                'title' => 'Orders', 'title_fa' => 'سفارش‌ها',
+                'items' => [['label' => 'Track orders', 'label_fa' => 'پیگیری سفارش']],
+            ]],
             'items' => [['service_module_assignment_id' => $assignment->id, 'quantity' => 3, 'included_quantity' => 2]],
         ])->assertHasNoErrors();
         $package = $service->packages()->sole();
         $this->assertSame(2, $package->items()->sole()->included_quantity);
+        $this->assertSame('admin-example', $package->catalog_key);
+        $this->assertFalse($package->inherit_service_price);
+        $this->assertSame('پیگیری سفارش', $package->feature_groups[0]['items'][0]['label_fa']);
         $related = $this->assign($service, 'Dependent module', 'free', null);
         $related->module->dependencies()->attach($module->id);
         Livewire::test(ManageServiceModules::class)->callTableAction('edit', $module, ['dependencies' => [$related->service_module_id]])

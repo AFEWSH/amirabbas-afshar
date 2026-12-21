@@ -30,33 +30,57 @@
         <input type="hidden" name="applied_package_id" value="{{ $packageId }}">
         <div class="grid min-w-0 grid-cols-1 gap-5">
             @if($calculator->packages->isNotEmpty())
-                <fieldset class="min-w-0" aria-describedby="package-help">
+                <fieldset class="min-w-0" @if($calculator->modules->isNotEmpty()) aria-describedby="package-help" @endif>
                     <legend class="text-lg font-extrabold">{{ __('services.packages') }}</legend>
-                    <p id="package-help" class="mb-3 mt-2 text-sm leading-6 text-(--home-muted)">{{ __('services.package_help') }}</p>
-                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    @if($calculator->modules->isNotEmpty())
+                        <p id="package-help" class="mt-2 text-sm leading-6 text-(--home-muted)">{{ __('services.package_help') }}</p>
+                    @endif
+                    <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                         <label class="{{ $card }} flex cursor-pointer items-start gap-3 has-checked:border-(--home-focus) hover:border-(--home-focus)">
                             <input class="{{ $control }} mt-0.5" type="radio" name="package_id" value="" @checked($packageId === null)>
                             <span class="font-bold">{{ __('services.base_configuration') }}</span>
                         </label>
                         @foreach($calculator->packages as $package)
-                            @php $packageAmount = $calculator->online() ? ServiceEstimate::money($package->base_amount ?? $service->base_amount, $service->currency) : null; @endphp
-                            <label class="{{ $card }} flex cursor-pointer items-start gap-3 has-checked:border-(--home-focus) hover:border-(--home-focus)">
-                                <input class="{{ $control }} mt-0.5" type="radio" name="package_id" value="{{ $package->id }}" @checked($packageId === $package->id)>
-                                <span class="grid min-w-0 gap-1">
-                                    <span class="font-bold">{{ $package->publicText('name') }}</span>
-                                    @if($package->is_recommended)
-                                        <span class="text-xs font-bold text-(--home-focus)">{{ __('services.recommended') }}</span>
-                                    @endif
-                                    @foreach(['summary', 'audience', 'duration'] as $property)
-                                        @if($package->publicText($property))
-                                            <span class="text-sm leading-5 text-(--home-muted)">{{ $package->publicText($property) }}</span>
+                            @php
+                                $packageAmount = $calculator->online()
+                                    ? ServiceEstimate::money($package->resolvedBaseAmount($service->base_amount), $service->currency)
+                                    : null;
+                                $featureGroups = $package->publicFeatureGroups();
+                            @endphp
+                            <div class="{{ $card }} has-checked:border-(--home-focus)">
+                                <label class="flex cursor-pointer items-start gap-3">
+                                    <input class="{{ $control }} mt-0.5" type="radio" name="package_id" value="{{ $package->id }}" @checked($packageId === $package->id)>
+                                    <span class="grid min-w-0 gap-1">
+                                        <span class="font-bold">{{ $package->publicText('name') }}</span>
+                                        @if($package->is_recommended)
+                                            <span class="text-xs font-bold text-(--home-focus)">{{ __('services.recommended') }}</span>
                                         @endif
-                                    @endforeach
-                                    @if($packageAmount !== null)
-                                        <span class="text-sm font-semibold text-(--home-focus)">{{ __('services.from_amount', ['amount' => $packageAmount]) }}</span>
-                                    @endif
-                                </span>
-                            </label>
+                                        @foreach(['summary', 'value_proposition', 'audience', 'duration'] as $property)
+                                            @if($package->publicText($property))
+                                                <span class="text-sm leading-5 text-(--home-muted)">{{ $package->publicText($property) }}</span>
+                                            @endif
+                                        @endforeach
+                                        @if($packageAmount !== null)
+                                            <span class="text-sm font-semibold text-(--home-focus)">{{ __('services.from_amount', ['amount' => $packageAmount]) }}</span>
+                                        @elseif(!$package->inherit_service_price)
+                                            <span class="text-sm font-semibold text-(--home-focus)">{{ __('services.custom_quote') }}</span>
+                                        @endif
+                                    </span>
+                                </label>
+                                @if($featureGroups !== [])
+                                    <details class="mt-3 border-t border-(--home-line) pt-3 text-sm">
+                                        <summary class="cursor-pointer font-semibold text-(--home-focus)">{{ __('services.package_features') }}</summary>
+                                        @foreach($featureGroups as $group)
+                                            <p class="mb-1 mt-3 font-semibold">{{ $group['title'] }}</p>
+                                            <ul class="list-disc space-y-1 ps-5 text-(--home-muted)">
+                                                @foreach($group['items'] as $item)
+                                                    <li>{{ $item }}</li>
+                                                @endforeach
+                                            </ul>
+                                        @endforeach
+                                    </details>
+                                @endif
+                            </div>
                         @endforeach
                     </div>
                     <noscript><button type="submit" formnovalidate name="intent" value="package" class="{{ $secondary }} mt-3">{{ __('services.apply_package') }}</button></noscript>

@@ -129,7 +129,9 @@ class ServiceEstimate
             $resolve($id);
         }
 
-        $base = $this->online() ? ($package?->base_amount ?? $this->service->base_amount) : null;
+        $base = $this->online()
+            ? ($package ? $package->resolvedBaseAmount($this->service->base_amount) : $this->service->base_amount)
+            : null;
         $oneTime = $base;
         $monthly = 0;
         $review = $base === null || $this->service->assignments->contains(

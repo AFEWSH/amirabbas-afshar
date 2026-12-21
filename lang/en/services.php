@@ -17,6 +17,7 @@ return [
     'start' => 'Ready to discuss your project?',
     'setup' => 'Choose the features you need and see how they affect your estimate.',
     'quote_setup' => 'Describe what you need so we can prepare a tailored estimate.',
+    'package_features' => 'Package features',
     'packages' => 'Choose a package',
     'base_configuration' => 'Build your own',
     'package_help' => 'Applying a package adds its default features and keeps your current choices. Required features and included quantities follow the current package.',

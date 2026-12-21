@@ -36,7 +36,7 @@ class ServicePackageResource extends Resource
             Select::make('service_id')->relationship('service', 'name')->searchable()->preload()->required()
                 ->disabled(fn (?ServicePackage $record) => $record?->exists ?? false)->live(),
         ];
-        foreach (['name' => 'Name', 'summary' => 'Summary', 'audience' => 'Target audience', 'duration' => 'Implementation duration'] as $field => $label) {
+        foreach (['name' => 'Name', 'summary' => 'Summary', 'value_proposition' => 'Value proposition', 'audience' => 'Target audience', 'duration' => 'Implementation duration'] as $field => $label) {
             $fields[] = TextInput::make($field)->label($label)->maxLength(255)->required($field === 'name');
             $fields[] = TextInput::make($field.'_fa')->label($label.' (Persian)')->maxLength(255);
         }
@@ -45,11 +45,25 @@ class ServicePackageResource extends Resource
             Tabs::make('Package')->columnSpanFull()->tabs([
                 Tab::make('Package')->columns(2)->schema([
                     ...$fields,
+                    TextInput::make('catalog_key')->label('Stable catalog key')->rule('alpha_dash:ascii')
+                        ->maxLength(160)->unique(ignoreRecord: true)
+                        ->disabled(fn (?ServicePackage $record) => filled($record?->catalog_key)),
                     TextInput::make('base_amount')->label('Base amount in the service currency')->integer()->minValue(0)->maxValue(ServiceModule::MAX_AMOUNT)
-                        ->helperText('Leave blank to inherit the service base amount.'),
+                        ->helperText('Leave blank and turn off inheritance for a custom quote.'),
+                    Toggle::make('inherit_service_price')->label('Inherit service price when the package price is blank')->default(true),
                     TextInput::make('sort_order')->integer()->minValue(0)->default(0)->required(),
                     Toggle::make('is_recommended')->label('Recommended'),
                     Toggle::make('is_active')->label('Active'),
+                ]),
+                Tab::make('Feature list')->schema([
+                    Repeater::make('feature_groups')->defaultItems(0)->columns(2)->schema([
+                        TextInput::make('title')->required()->maxLength(255),
+                        TextInput::make('title_fa')->label('Title (Persian)')->required()->maxLength(255),
+                        Repeater::make('items')->columnSpanFull()->columns(2)->minItems(1)->schema([
+                            TextInput::make('label')->required()->maxLength(255),
+                            TextInput::make('label_fa')->label('Label (Persian)')->required()->maxLength(255),
+                        ]),
+                    ]),
                 ]),
                 Tab::make('Modules')->schema([
                     Repeater::make('items')->relationship()->defaultItems(0)->maxItems(100)->columns(2)->schema([
