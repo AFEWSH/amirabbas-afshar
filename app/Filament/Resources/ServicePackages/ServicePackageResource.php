@@ -59,7 +59,7 @@ class ServicePackageResource extends Resource
                     Repeater::make('feature_groups')->defaultItems(0)->columns(2)->schema([
                         TextInput::make('title')->required()->maxLength(255),
                         TextInput::make('title_fa')->label('Title (Persian)')->required()->maxLength(255),
-                        Repeater::make('items')->columnSpanFull()->columns(2)->minItems(1)->schema([
+                        Repeater::make('items')->defaultItems(0)->columnSpanFull()->columns(2)->schema([
                             TextInput::make('label')->required()->maxLength(255),
                             TextInput::make('label_fa')->label('Label (Persian)')->required()->maxLength(255),
                         ]),

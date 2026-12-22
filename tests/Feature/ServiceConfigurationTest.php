@@ -13,6 +13,7 @@ use App\Models\Service;
 use App\Models\ServiceModule;
 use App\Models\ServiceModuleAssignment;
 use App\Models\User;
+use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -273,6 +274,32 @@ class ServiceConfigurationTest extends TestCase
         $this->assertStringContainsString('Example quantity module', $infolist->toHtml());
         Livewire::test(ManageContactMessages::class)->callTableAction('updateInquiryStatus', $message, ['inquiry_status' => 'reviewing'])->assertHasNoErrors();
         $this->assertSame('reviewing', $message->fresh()->inquiry_status);
+    }
+
+    public function test_admin_can_create_a_package_with_an_empty_feature_group(): void
+    {
+        $admin = User::create(['name' => 'Admin', 'email' => 'admin@example.test', 'password' => 'password']);
+        $admin->forceFill(['is_admin' => true])->save();
+        $service = $this->service();
+        $this->actingAs($admin);
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+
+        $form = Livewire::test(ManageServicePackages::class)
+            ->mountAction('create')
+            ->setActionData(['service_id' => $service->id, 'name' => 'Example package'])
+            ->callAction(TestAction::make('add')->schemaComponent('feature_groups'));
+
+        $groupsPath = 'mountedActions.0.data.feature_groups';
+        $groupKey = array_key_first($form->get($groupsPath));
+        $form->assertSet($groupsPath.'.'.$groupKey.'.items', [])
+            ->set($groupsPath.'.'.$groupKey.'.title', 'Orders')
+            ->set($groupsPath.'.'.$groupKey.'.title_fa', 'سفارش‌ها')
+            ->callMountedAction()
+            ->assertHasNoErrors();
+
+        $this->assertSame([
+            ['title' => 'Orders', 'title_fa' => 'سفارش‌ها', 'items' => []],
+        ], $service->packages()->sole()->feature_groups);
     }
 
     private function service(array $attributes = []): Service
