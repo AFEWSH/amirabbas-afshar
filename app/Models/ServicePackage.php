@@ -34,7 +34,7 @@ class ServicePackage extends Model
             $title = $group['title'.$suffix] ?? null;
             $items = array_column($group['items'] ?? [], 'label'.$suffix);
 
-            if (filled($title) && $items !== []) {
+            if (filled($title)) {
                 $groups[] = ['title' => $title, 'items' => $items];
             }
         }

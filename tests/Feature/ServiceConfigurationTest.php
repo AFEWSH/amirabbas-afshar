@@ -77,18 +77,26 @@ class ServiceConfigurationTest extends TestCase
             'catalog_key' => 'example-essential',
             'name' => 'Essential', 'name_fa' => 'فروشگاه پایه',
             'value_proposition' => 'Run your online store', 'value_proposition_fa' => 'مدیریت فروشگاه اینترنتی',
-            'feature_groups' => [[
-                'title' => 'Orders', 'title_fa' => 'سفارش‌ها',
-                'items' => [['label' => '<em>PDF invoices</em>', 'label_fa' => 'فاکتور PDF']],
-            ]],
+            'feature_groups' => [
+                [
+                    'title' => 'Orders', 'title_fa' => 'سفارش‌ها',
+                    'items' => [['label' => '<em>PDF invoices</em>', 'label_fa' => 'فاکتور PDF']],
+                ],
+                ['title' => 'Store launch', 'title_fa' => 'راه‌اندازی فروشگاه', 'items' => []],
+                ['title' => 'Training', 'title_fa' => 'آموزش مدیریت فروشگاه'],
+            ],
             'is_active' => true, 'is_recommended' => true, 'inherit_service_price' => false,
         ]);
 
         $this->get(self::URL)->assertOk()
             ->assertSee('Run your online store')->assertSee('<em>PDF invoices</em>')
+            ->assertSeeTextInOrder(['Orders', 'Store launch', 'Training'])
+            ->assertDontSee('راه‌اندازی فروشگاه')
             ->assertDontSee('<em>PDF invoices</em>', false)->assertDontSee('فاکتور PDF');
         $this->get('/services/example-service')->assertOk()
-            ->assertSee('مدیریت فروشگاه اینترنتی')->assertSee('فاکتور PDF')->assertDontSee('PDF invoices');
+            ->assertSee('مدیریت فروشگاه اینترنتی')->assertSee('فاکتور PDF')->assertDontSee('PDF invoices')
+            ->assertSeeTextInOrder(['سفارش‌ها', 'راه‌اندازی فروشگاه', 'آموزش مدیریت فروشگاه'])
+            ->assertDontSee('Store launch');
 
         $this->postJson(self::URL.'/configure', ['intent' => 'package', 'package_id' => $package->id])
             ->assertOk()->assertJsonPath('package_id', $package->id)

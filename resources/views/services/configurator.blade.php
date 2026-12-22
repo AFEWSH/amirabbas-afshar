@@ -72,11 +72,13 @@
                                         <summary class="cursor-pointer font-semibold text-(--home-focus)">{{ __('services.package_features') }}</summary>
                                         @foreach($featureGroups as $group)
                                             <p class="mb-1 mt-3 font-semibold">{{ $group['title'] }}</p>
-                                            <ul class="list-disc space-y-1 ps-5 text-(--home-muted)">
-                                                @foreach($group['items'] as $item)
-                                                    <li>{{ $item }}</li>
-                                                @endforeach
-                                            </ul>
+                                            @if($group['items'] !== [])
+                                                <ul class="list-disc space-y-1 ps-5 text-(--home-muted)">
+                                                    @foreach($group['items'] as $item)
+                                                        <li>{{ $item }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            @endif
                                         @endforeach
                                     </details>
                                 @endif
