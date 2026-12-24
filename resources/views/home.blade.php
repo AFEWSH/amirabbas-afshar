@@ -163,22 +163,7 @@
             </section>
         @endif
 
-        @if(isset($visibleHomeSections['Projects']))
-        <section id="projects" class="mx-auto w-[calc(100%-20px)] max-w-[1140px] min-w-0" aria-labelledby="projects-title">
-            <div class="mb-8 grid justify-items-center gap-4 text-center">
-                <div>
-{{--                    <p class="flex items-center justify-center gap-2 text-xs font-bold tracking-wide text-(--home-focus)">{{ __('Selected work') }}</p>--}}
-                    <h2 id="projects-title" class="{{ $sectionTitle }}">{{ __('Projects') }}</h2>
-{{--                    <p class="mt-2 text-(--home-muted)">{{ __('A few selected projects') }}</p>--}}
-                </div>
-{{--                <a class="{{ $secondaryButton }}" href="{{ \App\Support\PublicUrl::route('projects.index') }}">{{ __('All projects') }} <span aria-hidden="true">{{ app()->getLocale() === 'fa' ? '←' : '→' }}</span></a>--}}
-            </div>
-                <div class="group/grid isolate grid min-w-0 gap-8 pb-1" data-featured-projects>
-                    @foreach($featuredProjects as $project)
-                        <x-project-card :project="$project" variant="featured" />
-                    @endforeach</div>
-        </section>
-        @endif
+        <x-featured-projects :projects="$featuredProjects" :heading="__('Projects')" />
 
         @if(isset($visibleHomeSections['Services']))
         <section id="services" class="mx-auto w-full max-w-[1140px] min-w-0" aria-labelledby="services-title">
@@ -194,7 +179,7 @@
                                 motion-safe:group-hover/service:scale-[1.06] min-[768px]:self-center" dir="ltr" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <div class="min-w-0 space-y-1">
                                 <h3 class="text-[clamp(1.05rem,2vw,1.4rem)] font-extrabold transition-colors duration-(--home-hover-duration) group-hover/service:text-(--home-focus) group-focus-visible/service:text-(--home-focus)">{{ $service->publicText('name') }}</h3>
-                                <p class="whitespace-pre-line text-(--home-muted)">{{ $service->publicText('description') }}</p>
+                                <p class="whitespace-pre-line text-(--home-muted)">{{ $service->publicText('subtitle') }}</p>
                                 @if($service->publicText('duration'))
                                     <p class="text-sm text-(--home-muted)">{{ __('Implementation duration') }} · {{ $service->publicText('duration') }}</p>
                                 @endif
