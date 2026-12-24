@@ -29,7 +29,11 @@ class ServiceController
         $service = $this->find($slug);
         request()->attributes->set('service.hasPersian', $service->hasPersianContent());
 
-        return view('services.show', ['service' => $service, 'calculator' => new ServiceEstimate($service)]);
+        $projects = $service->projects()->published()->availableInPublicLocale('title')->availableInPublicLocale('summary')
+            ->with(['category', 'technologies', 'images' => fn ($query) => $query->orderBy('sort_order')->orderBy('id')])
+            ->orderBy('sort_order')->orderByDesc('published_at')->orderBy('id')->get();
+
+        return view('services.show', ['service' => $service, 'calculator' => new ServiceEstimate($service), 'projects' => $projects]);
     }
 
     public function configuration(Request $request, string $slug): View

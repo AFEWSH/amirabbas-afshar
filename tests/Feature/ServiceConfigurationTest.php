@@ -45,7 +45,7 @@ class ServiceConfigurationTest extends TestCase
         $faq = Faq::create(['question' => 'Example detail FAQ', 'answer' => 'Example detail answer', 'is_published' => true]);
         $draftFaq = Faq::create(['question' => 'Draft FAQ', 'answer' => 'Private']);
         $service->faqs()->attach([$faq->id, $draftFaq->id]);
-        $project = Project::create(['title' => 'Public related project', 'slug' => 'related-project', 'summary' => 'Project summary', 'status' => 'published', 'published_at' => now()->subDay()]);
+        $project = Project::create(['title' => 'Public related project', 'title_fa' => 'پروژهٔ مرتبط', 'slug' => 'related-project', 'summary' => 'Project summary', 'summary_fa' => 'خلاصهٔ پروژه', 'live_url' => 'https://project.example.test/', 'status' => 'published', 'published_at' => now()->subDay()]);
         $draft = Project::create(['title' => 'Private related project', 'slug' => 'private-project', 'summary' => 'Private project summary']);
         $service->projects()->attach([$project->id, $draft->id]);
         $legacy = Service::create(['name' => 'Legacy offer', 'description' => 'Legacy details', 'price' => 'By agreement', 'duration' => 'About a week', 'is_published' => true]);
@@ -59,11 +59,11 @@ class ServiceConfigurationTest extends TestCase
             ->assertSee('<b>Example service description</b>')->assertDontSee('<b>Example service description</b>', false)
             ->assertDontSee('Example photo')->assertDontSee('Example benefit')
             ->assertDontSee('Example overview')->assertDontSee('Example detail FAQ')->assertDontSee('Draft FAQ')
-            ->assertDontSee('Public related project')->assertDontSee('Private related project')->assertDontSee('Legacy offer')
+            ->assertSee('Public related project')->assertSee('href="https://project.example.test/"', false)->assertDontSee('Private related project')->assertDontSee('Legacy offer')
             ->assertSee('BreadcrumbList')->assertSee('hreflang="fa-IR"', false)->assertSee('rel="canonical"', false)
             ->assertDontSee('data-service-configurator', false)->assertDontSee('service-package-grid', false);
         $this->get('/services/example-service')->assertOk()->assertSee('dir="rtl"', false)
-            ->assertSee('دو هفته')->assertDontSee('مزیت آزمایشی')->assertDontSee('Example overview')->assertDontSee('Example detail FAQ');
+            ->assertSee('دو هفته')->assertSee('پروژهٔ مرتبط')->assertSee('href="https://project.example.test/"', false)->assertDontSee('مزیت آزمایشی')->assertDontSee('Example overview')->assertDontSee('Example detail FAQ');
         $this->get(self::URL.'/image')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->get('/en/services/private-service')->assertNotFound();
         $this->get('/en/services/private-service/image')->assertNotFound();
@@ -98,7 +98,7 @@ class ServiceConfigurationTest extends TestCase
             ->assertSeeTextInOrder(['Orders', 'Store launch', 'Training'])
             ->assertSeeTextInOrder(['Essential', 'English-only package'])
             ->assertSee('data-recommended', false)->assertSee(self::URL.'/configure?package='.$package->id)
-            ->assertDontSee('Draft package')->assertDontSee('data-service-configurator', false)
+            ->assertDontSee('Draft package')->assertDontSee('data-service-configurator', false)->assertDontSee('data-featured-projects', false)
             ->assertDontSee('راه‌اندازی فروشگاه')
             ->assertDontSee('<em>PDF invoices</em>', false)->assertDontSee('فاکتور PDF');
         $this->get('/services/example-service')->assertOk()
