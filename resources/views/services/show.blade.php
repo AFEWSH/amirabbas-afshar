@@ -1,6 +1,11 @@
 @php
     use App\Support\PublicUrl;
 
+    $demoLinks = array_filter([
+        'services.view_demo' => $service->demo_url,
+        'services.view_admin_demo' => $service->admin_demo_url,
+    ], fn (?string $url) => preg_match('/^https?:\/\//i', $url ?? ''));
+
     $name = $service->publicText('name');
     $canonical = PublicUrl::route('services.show', $service->publicSlug());
     $servicesUrl = PublicUrl::route('services.index');
@@ -34,6 +39,17 @@
                 <dt class="text-(--home-muted)">{{ __('Implementation duration') }}</dt>
                 <dd class="font-semibold">{{ $service->publicText('duration') ?? __('services.review_duration') }}</dd>
             </dl>
+
+            @if($demoLinks !== [])
+                <div class="mt-5 flex flex-wrap justify-center gap-3">
+                    @foreach($demoLinks as $label => $url)
+                        <a class="{{ $label === 'services.view_demo' ? 'button-primary' : 'button-secondary' }}"
+                            href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+                            {{ __($label) }}
+                        </a>
+                    @endforeach
+                </div>
+            @endif
         </header>
 
         @if($calculator->packages->isNotEmpty())

@@ -26,6 +26,7 @@ class Service extends Model
     protected $fillable = [
         'name', 'description', 'duration', 'price', 'name_fa', 'description_fa', 'duration_fa', 'price_fa',
         'is_published', 'sort_order', 'slug', 'base_amount', 'currency', 'online_pricing', 'image_path', 'icon',
+        'demo_url', 'admin_demo_url',
         'subtitle', 'subtitle_fa', 'value_proposition', 'value_proposition_fa', 'overview', 'overview_fa',
         'image_alt', 'image_alt_fa', 'seo_title', 'seo_title_fa', 'seo_description', 'seo_description_fa', 'detail_sections',
     ];

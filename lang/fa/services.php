@@ -2,6 +2,8 @@
 
 return [
     'view_details' => 'مشاهدهٔ جزئیات',
+    'view_demo' => 'مشاهدهٔ دموی سرویس',
+    'view_admin_demo' => 'مشاهدهٔ دموی پنل مدیریت',
     'breadcrumb' => 'مسیر صفحه',
     'customize' => 'پیکربندی پروژه',
     'consultation' => 'درخواست مشاوره',

@@ -55,6 +55,10 @@ class ServiceResource extends Resource
                     TextInput::make('sort_order')->numeric()->integer()->minValue(0)->default(0)->required(),
                     Toggle::make('is_published')->label('Published on site')->default(true),
                 ]),
+                Tab::make('Demo links')->columns(2)->schema([
+                    TextInput::make('demo_url')->label('Service demo URL')->url()->rule('url:http,https')->maxLength(2048),
+                    TextInput::make('admin_demo_url')->label('Admin demo URL')->url()->rule('url:http,https')->maxLength(2048),
+                ]),
                 Tab::make('Pricing & time')->columns(2)->schema([
                     Toggle::make('online_pricing')->label('Show online estimates')->live(),
                     Select::make('currency')->options(Service::CURRENCIES)->in(array_keys(Service::CURRENCIES))

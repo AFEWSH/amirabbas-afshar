@@ -39,6 +39,29 @@ class ServiceTest extends TestCase
         $this->get('/en/services')->assertOk()->assertSeeInOrder(['Service 1', 'Service 6', 'Service 7']);
     }
 
+    public function test_demo_links_on_service_details_are_optional_and_localized(): void
+    {
+        $service = Service::create([
+            'name' => 'Example service', 'description' => 'Example description',
+            'name_fa' => 'خدمت آزمایشی', 'description_fa' => 'توضیحات آزمایشی',
+            'slug' => 'demo-service', 'is_published' => true,
+            'demo_url' => 'https://demo.example.test/', 'admin_demo_url' => 'http://admin.example.test/',
+        ]);
+
+        foreach (['/en/services/demo-service', '/services/demo-service'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('href="https://demo.example.test/"', false)
+                ->assertSee('href="http://admin.example.test/"', false);
+        }
+
+        $this->get('/services/demo-service')->assertSee('مشاهدهٔ دموی پنل مدیریت');
+        $this->get('/en/services/demo-service')->assertSee('View service demo');
+
+        $service->update(['demo_url' => null, 'admin_demo_url' => 'javascript:alert(1)']);
+        $this->get('/en/services/demo-service')->assertOk()
+            ->assertDontSee('View service demo')->assertDontSee('View admin demo');
+    }
+
     public function test_admin_access_and_create_edit_delete_and_validation(): void
     {
         $this->get('/admin/services')->assertRedirect('/admin/login');
@@ -54,6 +77,15 @@ class ServiceTest extends TestCase
         $service = Service::firstOrFail();
         Livewire::test(ManageServices::class)->callTableAction('edit', $service, ['name' => 'Updated service', 'duration' => 'About 2 weeks', 'price' => 'From $500 / negotiable', 'description' => 'Updated description', 'name_fa' => 'خدمت', 'duration_fa' => 'حدود دو هفته', 'price_fa' => 'توافقی', 'description_fa' => 'توضیحات', 'sort_order' => 2, 'is_published' => false])->assertHasNoErrors();
         $this->assertDatabaseHas('services', ['name' => 'Updated service', 'is_published' => false]);
+        Livewire::test(ManageServices::class)->callTableAction('edit', $service, [
+            'demo_url' => 'ftp://demo.example.test/', 'admin_demo_url' => 'javascript:alert(1)',
+        ])->assertHasErrors();
+        Livewire::test(ManageServices::class)->callTableAction('edit', $service, [
+            'demo_url' => 'https://demo.example.test/', 'admin_demo_url' => 'https://admin.example.test/',
+        ])->assertHasNoErrors();
+        $this->assertDatabaseHas('services', [
+            'id' => $service->id, 'demo_url' => 'https://demo.example.test/', 'admin_demo_url' => 'https://admin.example.test/',
+        ]);
         Livewire::test(ManageServices::class)->callTableAction('delete', $service)->assertHasNoErrors();
         $this->assertDatabaseCount('services', 0);
     }

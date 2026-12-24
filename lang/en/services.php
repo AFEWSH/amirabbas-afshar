@@ -2,6 +2,8 @@
 
 return [
     'view_details' => 'View details',
+    'view_demo' => 'View service demo',
+    'view_admin_demo' => 'View admin demo',
     'breadcrumb' => 'Breadcrumb',
     'customize' => 'Customize your project',
     'consultation' => 'Request a consultation',
