@@ -88,7 +88,6 @@ html[data-theme='light'] .home-theme {
     grid-template-columns: repeat(min(var(--service-package-count), var(--service-package-column-limit)), minmax(0, 1fr));
     column-gap: 0.75rem;
     row-gap: 0;
-    margin-block-start: 2rem;
 }
 
 .service-package {
@@ -228,8 +227,6 @@ html[data-theme='light'] .service-package[data-recommended] {
 
     .service-package-grid {
         --service-package-column-limit: 4;
-        max-width: calc(min(var(--service-package-count), 4) * 18rem);
-        margin-inline: auto;
     }
 }
 

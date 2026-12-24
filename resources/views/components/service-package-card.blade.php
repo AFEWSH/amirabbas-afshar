@@ -36,13 +36,13 @@
         @if($duration)
             <p class="mt-1 text-xs leading-snug text-(--package-muted)">{{ $duration }}</p>
         @endif
-        <p class="service-package-price">{{ $amount === null ? __('services.custom_quote') : __('services.from_amount', ['amount' => $amount]) }}</p>
+        <p class="service-package-price">{{ $amount === null ? __('services.custom_quote') : $amount }}</p>
     </header>
 
-    <a class="service-package-action" href="{{ PublicUrl::route('services.configuration', ['slug' => $service->publicSlug(), 'package' => $package->id]) }}">
-        {{ __('services.select_package', ['name' => $name]) }}
-        @svg('heroicon-o-arrow-right', 'size-3.5 shrink-0 rtl:rotate-180', ['aria-hidden' => 'true'])
-    </a>
+{{--    <a class="service-package-action" href="{{ PublicUrl::route('services.configuration', ['slug' => $service->publicSlug(), 'package' => $package->id]) }}">--}}
+{{--        {{ __('services.select_package', ['name' => $name]) }}--}}
+{{--        @svg('heroicon-o-arrow-right', 'size-3.5 shrink-0 rtl:rotate-180', ['aria-hidden' => 'true'])--}}
+{{--    </a>--}}
 
     @if($groups !== [])
         <div class="service-package-features">
