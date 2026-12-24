@@ -31,6 +31,7 @@ foreach (['fa' => '', 'en' => 'en'] as $locale => $prefix) {
         Route::get('/services', ServiceController::class)->name('services.index');
         Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
         Route::get('/services/{slug}/image', [ServiceController::class, 'image'])->name('services.image');
+        Route::get('/services/{slug}/configure', [ServiceController::class, 'configuration'])->name('services.configuration');
         Route::post('/services/{slug}/configure', [ServiceController::class, 'configure'])
             ->middleware('throttle:120,1')->name('services.configure');
         Route::get('/faqs', FaqController::class)->name('faqs.index');

@@ -20,7 +20,8 @@ class PublicUrl
         $name = str_starts_with($name, 'en.') ? substr($name, 3) : $name;
         $target = (app()->getLocale() === 'en' ? '' : 'en.').$name;
 
-        if ($name === 'services.show' && app()->getLocale() === 'en' && ! request()->attributes->get('service.hasPersian')) {
+        if (in_array($name, ['services.show', 'services.configuration'], true)
+            && app()->getLocale() === 'en' && ! request()->attributes->get('service.hasPersian')) {
             return route('services.index');
         }
 

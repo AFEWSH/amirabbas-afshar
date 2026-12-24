@@ -23,7 +23,7 @@
 
     <form method="post" action="{{ PublicUrl::route('services.configure', $service->publicSlug()) }}"
         class="mt-6 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]" data-service-configurator
-        data-draft="{{ app()->getLocale() }}:{{ $service->publicSlug() }}" data-fresh="{{ !$configurationMessage && !$namedErrors->any() && !session()->has('service_draft') ? 1 : 0 }}" data-sent="{{ session('service_success') ? 1 : 0 }}"
+        data-draft="{{ app()->getLocale() }}:{{ $service->publicSlug() }}" data-fresh="{{ !$configurationMessage && !$namedErrors->any() && !session()->has('service_draft') && !request()->has('package') ? 1 : 0 }}" data-sent="{{ session('service_success') ? 1 : 0 }}"
         data-updating="{{ __('services.updating') }}" data-updated="{{ __('services.updated') }}" data-unavailable="{{ __('services.unavailable') }}">
         @csrf
         <input type="hidden" name="fingerprint" value="{{ $estimate ? ServiceEstimate::fingerprint($estimate) : '' }}">

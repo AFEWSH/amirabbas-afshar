@@ -19,6 +19,8 @@ return [
     'quote_setup' => 'Describe what you need so we can prepare a tailored estimate.',
     'package_features' => 'Package features',
     'packages' => 'Choose a package',
+    'select_package' => 'Choose :name',
+    'back_to_service' => 'Back to service',
     'base_configuration' => 'Build your own',
     'package_help' => 'Applying a package adds its default features and keeps your current choices. Required features and included quantities follow the current package.',
     'apply_package' => 'Apply package',

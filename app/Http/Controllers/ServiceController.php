@@ -26,33 +26,38 @@ class ServiceController
 
     public function show(string $slug): View
     {
-        $service = $this->find($slug)->load([
-            'technologies' => fn ($query) => $query->availableInPublicLocale('name')->orderBy('name'),
-            'projects' => fn ($query) => $query->published()->availableInPublicLocale('title')->availableInPublicLocale('summary')
-                ->with(['category', 'technologies', 'images'])->orderBy('sort_order')->orderBy('projects.id'),
-            'faqs' => fn ($query) => $query->publiclyAvailable(),
-            'relatedServices' => fn ($query) => $query->publiclyAvailable(),
-        ]);
+        $service = $this->find($slug);
         request()->attributes->set('service.hasPersian', $service->hasPersianContent());
+
+        return view('services.show', ['service' => $service, 'calculator' => new ServiceEstimate($service)]);
+    }
+
+    public function configuration(Request $request, string $slug): View
+    {
+        $service = $this->find($slug);
+        $request->attributes->set('service.hasPersian', $service->hasPersianContent());
         $calculator = new ServiceEstimate($service);
         $draft = session('service_draft.slug') === $slug ? session('service_draft') : null;
-        $packageId = $draft['package_id'] ?? null;
-        $selection = $draft['selected'] ?? null;
+        $choosingPackage = $request->has('package');
+        $packageId = $choosingPackage
+            ? (filter_var($request->query('package'), FILTER_VALIDATE_INT) ?: 0)
+            : ($draft['package_id'] ?? null);
+        $selection = $choosingPackage ? null : ($draft['selected'] ?? null);
         $estimate = null;
         $configurationError = null;
         try {
-            $estimate = $calculator->calculate($packageId, $selection);
+            $estimate = $calculator->calculate($packageId, $selection, $choosingPackage);
             $selection = $estimate['selected'];
         } catch (ValidationException $exception) {
             $configurationError = $exception->errors()['configuration'][0];
         }
 
-        return view('services.show', compact('service', 'calculator', 'estimate', 'selection', 'packageId', 'configurationError'));
+        return view('services.configure', compact('service', 'calculator', 'estimate', 'selection', 'packageId', 'configurationError'));
     }
 
     public function configure(Request $request, string $slug, SubmitContactMessage $submit): JsonResponse|RedirectResponse
     {
-        $url = PublicUrl::route('services.show', $slug);
+        $url = PublicUrl::route('services.configuration', $slug);
         $draft = ['slug' => $slug, 'package_id' => null, 'selected' => []];
 
         try {

@@ -34,7 +34,7 @@ class ServiceConfigurationTest extends TestCase
         'message' => 'I would like to discuss the project scope and schedule.',
     ];
 
-    public function test_bilingual_detail_links_metadata_sections_and_publication(): void
+    public function test_bilingual_detail_links_metadata_and_catalog_only_content(): void
     {
         $service = $this->service([
             'detail_sections' => ['benefits' => [['title' => 'Example benefit', 'title_fa' => 'مزیت آزمایشی', 'icon' => 'check-circle']]],
@@ -55,17 +55,20 @@ class ServiceConfigurationTest extends TestCase
         $this->get('/en')->assertOk()->assertSee(self::URL);
         $this->get('/en/services')->assertOk()->assertSee(self::URL)->assertSee('Legacy offer');
         $this->get(self::URL)->assertOk()
-            ->assertSee('Example SEO title')->assertSee('Example benefit')->assertSee('Example photo')
-            ->assertSee('Example overview')->assertSee('Example detail FAQ')->assertDontSee('Draft FAQ')
-            ->assertSee('Public related project')->assertDontSee('Private related project')->assertSee('Legacy offer')
+            ->assertSee('Example SEO title')->assertSee('2 weeks')
+            ->assertSee('<b>Example service description</b>')->assertDontSee('<b>Example service description</b>', false)
+            ->assertDontSee('Example photo')->assertDontSee('Example benefit')
+            ->assertDontSee('Example overview')->assertDontSee('Example detail FAQ')->assertDontSee('Draft FAQ')
+            ->assertDontSee('Public related project')->assertDontSee('Private related project')->assertDontSee('Legacy offer')
             ->assertSee('BreadcrumbList')->assertSee('hreflang="fa-IR"', false)->assertSee('rel="canonical"', false)
-            ->assertDontSee('Deliverables');
+            ->assertDontSee('data-service-configurator', false)->assertDontSee('service-package-grid', false);
         $this->get('/services/example-service')->assertOk()->assertSee('dir="rtl"', false)
-            ->assertSee('مزیت آزمایشی')->assertDontSee('Example overview')->assertDontSee('Example detail FAQ');
+            ->assertSee('دو هفته')->assertDontSee('مزیت آزمایشی')->assertDontSee('Example overview')->assertDontSee('Example detail FAQ');
         $this->get(self::URL.'/image')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->get('/en/services/private-service')->assertNotFound();
         $this->get('/en/services/private-service/image')->assertNotFound();
-        $this->get('/en/services/'.$legacy->publicSlug())->assertOk()->assertSee('By agreement')->assertDontSee('hreflang="fa-IR"', false);
+        $this->get('/en/services/private-service/configure')->assertNotFound();
+        $this->get('/en/services/'.$legacy->publicSlug())->assertOk()->assertSee('About a week')->assertDontSee('hreflang="fa-IR"', false);
         $this->get('/services/'.$legacy->publicSlug())->assertNotFound();
         $this->get('/sitemap.xml')->assertOk()->assertSee(self::URL)->assertSee('/services/example-service')->assertDontSee('private-service');
     }
@@ -87,16 +90,22 @@ class ServiceConfigurationTest extends TestCase
             ],
             'is_active' => true, 'is_recommended' => true, 'inherit_service_price' => false,
         ]);
+        $service->packages()->create(['name' => 'Draft package', 'name_fa' => 'پکیج خصوصی', 'is_active' => false]);
+        $service->packages()->create(['name' => 'English-only package', 'is_active' => true, 'sort_order' => 1]);
 
         $this->get(self::URL)->assertOk()
             ->assertSee('Run your online store')->assertSee('<em>PDF invoices</em>')
             ->assertSeeTextInOrder(['Orders', 'Store launch', 'Training'])
+            ->assertSeeTextInOrder(['Essential', 'English-only package'])
+            ->assertSee('data-recommended', false)->assertSee(self::URL.'/configure?package='.$package->id)
+            ->assertDontSee('Draft package')->assertDontSee('data-service-configurator', false)
             ->assertDontSee('راه‌اندازی فروشگاه')
             ->assertDontSee('<em>PDF invoices</em>', false)->assertDontSee('فاکتور PDF');
         $this->get('/services/example-service')->assertOk()
             ->assertSee('مدیریت فروشگاه اینترنتی')->assertSee('فاکتور PDF')->assertDontSee('PDF invoices')
             ->assertSeeTextInOrder(['سفارش‌ها', 'راه‌اندازی فروشگاه', 'آموزش مدیریت فروشگاه'])
-            ->assertDontSee('Store launch');
+            ->assertSee('انتخاب فروشگاه پایه')
+            ->assertDontSee('پکیج خصوصی')->assertDontSee('English-only package')->assertDontSee('Store launch');
 
         $this->postJson(self::URL.'/configure', ['intent' => 'package', 'package_id' => $package->id])
             ->assertOk()->assertJsonPath('package_id', $package->id)
@@ -117,8 +126,13 @@ class ServiceConfigurationTest extends TestCase
         $package = $service->packages()->create(['name' => 'Example package', 'name_fa' => 'پکیج آزمایشی', 'base_amount' => 900, 'duration' => '2–4 weeks', 'is_active' => true]);
         $package->items()->create(['service_module_assignment_id' => $pages->id, 'quantity' => 3, 'included_quantity' => 2]);
 
-        $this->get(self::URL)->assertOk()->assertSee('name="modules['.$pages->id.']"', false)
+        $this->get(self::URL)->assertOk()->assertSee('Extra pages')->assertSee('From 900 USD')
+            ->assertDontSee('Support plan');
+        $this->get(self::URL.'/configure?package='.$package->id)->assertOk()->assertSee('name="modules['.$pages->id.']"', false)
+            ->assertSee('name="applied_package_id" value="'.$package->id.'"', false)
+            ->assertSee('950 USD')
             ->assertSee('name="quantities['.$pages->id.']"', false);
+        $this->get(self::URL.'/configure?package[]=1')->assertOk()->assertSee('That package is no longer available.');
 
         $url = self::URL.'/configure';
         $chosen = array_fill_keys([$hosting->id, $integration->id, $review->id, $free->id], 1);
@@ -135,7 +149,7 @@ class ServiceConfigurationTest extends TestCase
         $this->assertStringContainsString('2 included', $preview->json('summary'));
         $this->post($url, [
             'intent' => 'send', 'fingerprint' => $preview->json('fingerprint'), 'estimated_amount' => 1, 'monthly_amount' => 1, 'currency' => 'GBP',
-        ] + $payload + self::INQUIRY)->assertRedirect(url(self::URL.'#inquiry'))->assertSessionHas('service_success');
+        ] + $payload + self::INQUIRY)->assertRedirect(url($url.'#inquiry'))->assertSessionHas('service_success');
 
         $saved = ContactMessage::sole();
         $this->assertSame(1120, $saved->estimated_amount);
@@ -191,8 +205,8 @@ class ServiceConfigurationTest extends TestCase
         $url = $path.'/configure';
         $payload = ['modules' => [$module->id => 1]];
         $this->post($url, ['intent' => 'estimate'] + $payload + self::INQUIRY)
-            ->assertRedirect(url($path.'#project-configurator'));
-        $this->get($path)->assertOk()->assertSee('۱٬۰۳۰ دلار آمریکا')->assertSee('Example visitor');
+            ->assertRedirect(url($url.'#project-configurator'));
+        $this->get($url)->assertOk()->assertSee('۱٬۰۳۰ دلار آمریکا')->assertSee('Example visitor');
 
         $service->update(['base_amount' => 1200]);
         $this->post($url, ['intent' => 'send', 'fingerprint' => str_repeat('0', 64)] + $payload + self::INQUIRY)
@@ -254,7 +268,7 @@ class ServiceConfigurationTest extends TestCase
         ])->assertHasNoErrors();
         $service = Service::sole();
         $assignment = $service->assignments()->sole();
-        $this->get(self::URL)->assertOk()->assertSee('Example included item');
+        $this->assertSame('Example included item', $service->section('included')[0]['title']);
 
         Livewire::test(ManageServicePackages::class)->callAction('create', data: [
             'service_id' => $service->id, 'name' => 'Example package', 'is_active' => true,

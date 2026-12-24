@@ -86,6 +86,11 @@ if (form) {
             });
 
             storeDraft(result, intent === 'reset');
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('package')) {
+                url.searchParams.delete('package');
+                window.history.replaceState(window.history.state, '', url);
+            }
             status.textContent = form.dataset.updated;
             send.hidden = false;
             consultation.hidden = true;
