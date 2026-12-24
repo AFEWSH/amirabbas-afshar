@@ -26,7 +26,7 @@
     :description="$service->publicText('seo_description') ?? $service->publicText('description')"
     :canonical="$canonical" :image="$image" :structured-data="$data">
     <div class="mx-auto w-[calc(100%-24px)] min-[576px]:max-w-[516px] min-[768px]:max-w-[696px] min-[992px]:max-w-[936px] min-[1200px]:max-w-[1116px] min-[1400px]:max-w-[1296px]">
-        <header class="text-center mt-5">
+        <header class="text-center mt-10">
             <h1 class="home-heading-shimmer text-[clamp(2rem,4.6vw,3.75rem)] font-extrabold leading-[1.14] text-balance">{{ $name }}</h1>
             <p class="mt-4 whitespace-pre-line text-sm leading-7 text-(--home-muted) sm:text-base">{{ $service->publicText('description') }}</p>
             <dl class="mt-3 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-sm">
@@ -36,7 +36,7 @@
         </header>
 
         @if($calculator->packages->isNotEmpty())
-            <section class="service-package-grid" aria-label="{{ __('services.packages') }}" style="--service-package-count: {{ $calculator->packages->count() }}">
+            <section class="service-package-grid mt-5" aria-label="{{ __('services.packages') }}" style="--service-package-count: {{ $calculator->packages->count() }}">
                 @foreach($calculator->packages as $package)
                     <x-service-package-card :package="$package" :service="$service" :calculator="$calculator" />
                 @endforeach

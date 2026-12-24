@@ -43,7 +43,7 @@ class PublicLocaleRoutesTest extends TestCase
     {
         $this->createHomeContent();
 
-        foreach (['/', '/en'] as $path) {
+        foreach (['/' => 'تماس با من', '/en' => 'Contact me'] as $path => $contactLabel) {
             $response = $this->get($path)->assertOk();
             $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
             $nav = $document->querySelector('nav.home-mobile-nav');
@@ -65,6 +65,7 @@ class PublicLocaleRoutesTest extends TestCase
             }
 
             $this->assertSame(['#services', '#projects', '#home', '#contact'], $anchors);
+            $this->assertSame($contactLabel, trim($nav->querySelector('a[href="#contact"]')->textContent));
 
             $moreAnchors = [];
             foreach ($sheet->querySelectorAll('a') as $link) {
@@ -72,7 +73,14 @@ class PublicLocaleRoutesTest extends TestCase
                 $moreAnchors[] = $anchor;
                 $this->assertNotNull($document->querySelector('section'.$anchor));
             }
-            $this->assertSame(['#about', '#experience', '#articles', '#faqs'], $moreAnchors);
+            $this->assertSame(['#about', '#experience', '#faqs'], $moreAnchors);
+        }
+
+        foreach (['/projects' => 'home', '/en/projects' => 'en.home'] as $path => $homeRoute) {
+            $response = $this->get($path)->assertOk();
+            $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+
+            $this->assertNotNull($document->querySelector('nav.home-mobile-nav a[href="'.route($homeRoute).'#contact"]'));
         }
     }
 
@@ -112,6 +120,7 @@ class PublicLocaleRoutesTest extends TestCase
 
             $this->assertNull($document->querySelector('#home-more'));
             $this->assertNotNull($document->querySelector('section#contact'));
+            $this->assertNotNull($document->querySelector('nav.home-mobile-nav a[href="#contact"]'));
         }
     }
 

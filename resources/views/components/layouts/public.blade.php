@@ -100,7 +100,7 @@
             </div>
         </nav>
     </header>
-    <x-home-mobile-nav :navigation="$homeNavigation" :is-home="$isHome" />
+    <x-home-mobile-nav :navigation="[...$homeNavigation, 'Contact me' => $contactUrl]" :is-home="$isHome" />
     <main id="main" @if($isHome) class="{{ $homeContainer }}" @endif>{{ $slot }}</main>
     <footer class="mt-8 sm:mt-10">
         <div class="{{ $homeContainer.' grid pt-8 md:grid-cols-[2fr_1fr] md:gap-x-5 md:pt-12' }}">
