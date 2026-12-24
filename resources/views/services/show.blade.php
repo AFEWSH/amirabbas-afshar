@@ -43,9 +43,16 @@
             @if($demoLinks !== [])
                 <div class="mt-5 flex flex-wrap justify-center gap-3">
                     @foreach($demoLinks as $label => $url)
-                        <a class="{{ $label === 'services.view_demo' ? 'button-primary' : 'button-secondary' }}"
+                        <a @class([
+                            'home-about-action',
+                            'home-about-action-primary' => $label === 'services.view_demo',
+                            'home-about-action-secondary' => $label === 'services.view_admin_demo',
+                        ])
                             href="{{ $url }}" target="_blank" rel="noopener noreferrer">
                             {{ __($label) }}
+                            <span class="home-about-action-icon" aria-hidden="true">
+                                @svg('heroicon-o-arrow-top-right-on-square')
+                            </span>
                         </a>
                     @endforeach
                 </div>
