@@ -43,12 +43,9 @@
             @if($demoLinks !== [])
                 <div class="mt-5 flex flex-wrap justify-center gap-3">
                     @foreach($demoLinks as $label => $url)
-                        <a @class([
-                            'home-about-action',
-                            'home-about-action-primary' => $label === 'services.view_demo',
-                            'home-about-action-secondary' => $label === 'services.view_admin_demo',
-                        ])
-                            href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+                        <a
+                           class="mt-5 home-about-action home-about-action-secondary"
+                           href="{{ $url }}" target="_blank" rel="noopener noreferrer">
                             {{ __($label) }}
                             <span class="home-about-action-icon" aria-hidden="true">
                                 @svg('heroicon-o-arrow-top-right-on-square')
@@ -59,6 +56,8 @@
             @endif
         </header>
 
+
+
         @if($calculator->packages->isNotEmpty())
             <section class="service-package-grid mt-5" aria-label="{{ __('services.packages') }}" style="--service-package-count: {{ $calculator->packages->count() }}">
                 @foreach($calculator->packages as $package)
@@ -67,6 +66,15 @@
             </section>
         @endif
 
+        <div class="flex justify-center">
+        <a class="mt-5 home-about-action home-about-action-primary"
+           href="/purchase-and-support-terms" target="_blank" rel="noopener noreferrer">
+            {{ __('Software Purchase, Delivery, and Support Terms') }}
+            <span class="home-about-action-icon" aria-hidden="true">
+                    @svg('heroicon-c-document-text')
+                            </span>
+        </a>
+        </div>
         <x-featured-projects :projects="$projects" :heading="__('Portfolio')" class="mt-12 sm:mt-16" />
     </div>
 </x-layouts.public>
