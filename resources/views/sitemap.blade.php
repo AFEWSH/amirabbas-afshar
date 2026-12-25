@@ -35,4 +35,7 @@
             <url><loc>{{ route('en.blog.show', $post->slug) }}</loc><lastmod>{{ $post->updated_at->toAtomString() }}</lastmod></url>
         @endif
     @endforeach
+    @foreach($customPages as $page)
+        <url><loc>{{ $page->publicUrl() }}</loc><lastmod>{{ $page->updated_at->toAtomString() }}</lastmod></url>
+    @endforeach
 </urlset>

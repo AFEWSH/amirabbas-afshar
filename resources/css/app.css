@@ -604,6 +604,11 @@ html[data-theme='light'] .service-package[data-recommended] {
     .article-content > :first-child { margin-top: 0; }
     .article-content > :last-child { margin-bottom: 0; }
     .article-content img { @apply max-w-full rounded-xl; }
+    .custom-page-html { @apply overflow-x-auto; }
+    .custom-page-html table { @apply my-6 w-full border-collapse text-center; }
+    .custom-page-html :is(th, td) { @apply border border-(--home-line) px-3 py-2; }
+    .custom-page-html th { background: var(--home-surface); }
+    .custom-page-html hr { @apply my-8 border-(--home-line); }
     .article-content p, .article-content ul, .article-content ol, .article-content blockquote, .article-content pre { @apply mb-6; }
     .article-content h2 { @apply mt-12 mb-4 text-2xl leading-snug font-bold sm:text-3xl; }
     .article-content h3 { @apply mt-9 mb-3 text-xl leading-snug font-semibold sm:text-2xl; }

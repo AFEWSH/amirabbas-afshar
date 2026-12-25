@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
+use App\Models\CustomPage;
 use App\Models\Project;
 use App\Models\Service;
 use Illuminate\Http\Response;
@@ -20,8 +21,9 @@ class SitemapController
             ->whereNotNull('content_fa')->where('content_fa', '!=', '')->pluck('slug')->flip();
 
         $services = Service::where('is_published', true)->orderBy('id')->get(['id', 'slug', 'name_fa', 'description_fa', 'updated_at']);
+        $customPages = CustomPage::published()->orderBy('id')->get(['path', 'locale', 'updated_at']);
 
-        return response()->view('sitemap', compact('projects', 'translatedProjectSlugs', 'posts', 'translatedPostSlugs', 'services'))
+        return response()->view('sitemap', compact('projects', 'translatedProjectSlugs', 'posts', 'translatedPostSlugs', 'services', 'customPages'))
             ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 }

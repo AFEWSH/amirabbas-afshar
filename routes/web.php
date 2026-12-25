@@ -3,6 +3,7 @@
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogImageController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CustomPageController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\SiteAssetController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SocialLinkImageController;
 use App\Http\Middleware\SetPublicLocale;
+use App\Models\CustomPage;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
@@ -25,7 +27,7 @@ Route::get('/social-link-images/{socialLink}', SocialLinkImageController::class)
 Route::get('/social-link-icons/{socialLink}', SocialLinkImageController::class)->defaults('variant', 'icon')->name('social-link-icons.show');
 Route::get('/resume/{language}', ResumeDownloadController::class)->name('resume.download');
 
-foreach (['fa' => '', 'en' => 'en'] as $locale => $prefix) {
+foreach (['en' => 'en', 'fa' => ''] as $locale => $prefix) {
     Route::prefix($prefix)->name($prefix === '' ? '' : 'en.')->middleware(SetPublicLocale::class.':'.$locale)->group(function (): void {
         Route::get('/', HomeController::class)->name('home');
         Route::get('/services', ServiceController::class)->name('services.index');
@@ -40,5 +42,8 @@ foreach (['fa' => '', 'en' => 'en'] as $locale => $prefix) {
         Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
         Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
         Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+        Route::get('/{path}', CustomPageController::class)
+            ->where('path', '(?!'.CustomPage::RESERVED_ROOT_PATTERN.')[^.]+')
+            ->fallback()->name('custom-pages.show');
     });
 }
