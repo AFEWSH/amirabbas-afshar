@@ -102,15 +102,6 @@
                                     @php
                                         $module = $assignment->module;
                                         $moduleTitle = $module->publicText('name');
-                                        $amount = ServiceEstimate::money($calculator->unitAmount($assignment), $service->currency);
-                                        $price = match (true) {
-                                            $module->pricing_type === 'free' => __('services.types.free'),
-                                            $module->pricing_type === 'quote', $amount === null => __('services.custom_quote'),
-                                            $module->pricing_type === 'monthly' => __('services.per_month', ['amount' => $amount]),
-                                            $module->pricing_type === 'quantity' => __('services.per_unit', ['amount' => $amount]),
-                                            $module->pricing_type === 'starting' => __('services.from_amount', ['amount' => $amount]),
-                                            default => $amount,
-                                        };
                                         $dependencies = $module->dependencies->map(fn ($dependency) => $calculator->modules->firstWhere('service_module_id', $dependency->id)?->module->publicText('name'))->filter();
                                         $forced = $assignment->is_required || $assignment->included_quantity > 0;
                                         $quantity = $module->max_quantity > 1;
@@ -132,7 +123,7 @@
                                                     {{ $moduleTitle }}
                                                 </span>
                                             </label>
-                                            <span class="shrink-0 text-sm font-bold text-(--home-focus)">{{ $assignment->included_quantity === $module->max_quantity ? __('services.included') : $price }}</span>
+                                            <span class="shrink-0 text-sm font-bold text-(--home-focus)">{{ $calculator->modulePriceLabel($assignment) }}</span>
                                         </div>
                                         <p id="module-automatic-{{ $id }}" data-module-automatic class="ms-8 mt-1 text-xs font-semibold text-(--home-focus)" @if(!$autoSelected) hidden @endif>{{ __('services.automatic') }}</p>
                                         @if($forced || $assignment->is_recommended)

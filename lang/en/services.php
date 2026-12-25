@@ -27,6 +27,7 @@ return [
     'package_help' => 'Applying a package adds its default features and keeps your current choices. Required features and included quantities follow the current package.',
     'apply_package' => 'Apply package',
     'recommended' => 'Recommended',
+    'service_modules' => 'Service modules',
     'modules' => 'Project features',
     'other_features' => 'Additional features',
     'quantity' => 'Quantity',

@@ -113,6 +113,31 @@ class ServiceConfigurationTest extends TestCase
         $this->assertDatabaseCount('service_package_modules', 0);
     }
 
+    public function test_service_details_show_active_module_cards_and_prices_below_packages(): void
+    {
+        $service = $this->service();
+        $service->packages()->create(['name' => 'Store package', 'name_fa' => 'پکیج فروشگاه', 'is_active' => true]);
+        $this->assign($service, 'Monthly support', 'monthly', 100, ['amount_override' => 1250]);
+        $this->assign($service, 'Extra pages', 'quantity', 50, ['included_quantity' => 1]);
+        $this->assign($service, 'Basic setup', 'fixed', 80, ['included_quantity' => 1]);
+        $this->assign($service, 'Free feature', 'free', null);
+        $this->assign($service, 'Custom integration', 'quote', null);
+        $this->assign($service, 'Inactive assignment', 'free', null, ['is_active' => false]);
+        $this->assign($service, 'Inactive module', 'free', null)->module->update(['is_active' => false]);
+
+        $this->get(self::URL)->assertOk()
+            ->assertSeeTextInOrder(['Store package', 'Service modules', 'Monthly support', '1,250 USD / month',
+                'Extra pages', '50 USD per unit', '1 included', 'Basic setup', 'Included', 'Free feature', 'Free',
+                'Custom integration', 'Custom quote'])
+            ->assertDontSee('Inactive assignment')->assertDontSee('Inactive module');
+
+        $this->get('/services/example-service')->assertOk()
+            ->assertSeeTextInOrder(['پکیج فروشگاه', 'ماژول‌های سرویس', 'ماهانه ۱٬۲۵۰ دلار آمریکا']);
+
+        $service->assignments()->update(['is_active' => false]);
+        $this->get(self::URL)->assertOk()->assertDontSee('service-modules-heading');
+    }
+
     public function test_package_pricing_inclusions_dependencies_and_monthly_snapshot(): void
     {
         $service = $this->service();

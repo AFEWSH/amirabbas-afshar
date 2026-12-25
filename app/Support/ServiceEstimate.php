@@ -43,6 +43,22 @@ class ServiceEstimate
             ?? ($assignment->module->currency === $this->service->currency ? $assignment->module->amount : null);
     }
 
+    public function modulePriceLabel(ServiceModuleAssignment $assignment): string
+    {
+        $type = $assignment->module->pricing_type;
+        $amount = self::money($this->unitAmount($assignment), $this->service->currency);
+
+        return match (true) {
+            $assignment->included_quantity === $assignment->module->max_quantity => __('services.included'),
+            $type === 'free' => __('services.types.free'),
+            $type === 'quote', $amount === null => __('services.custom_quote'),
+            $type === 'monthly' => __('services.per_month', ['amount' => $amount]),
+            $type === 'quantity' => __('services.per_unit', ['amount' => $amount]),
+            $type === 'starting' => __('services.from_amount', ['amount' => $amount]),
+            default => $amount,
+        };
+    }
+
     public function calculate(?int $packageId = null, ?array $selection = null, bool $applyPackageDefaults = false): array
     {
         $package = $packageId === null ? null : $this->packages->get($packageId);

@@ -66,6 +66,19 @@
             </section>
         @endif
 
+        @if($calculator->modules->isNotEmpty())
+            <section class="mt-10 sm:mt-12" aria-labelledby="service-modules-heading">
+                <h2 id="service-modules-heading" class="home-heading-shimmer text-center text-2xl font-extrabold sm:text-3xl">
+                    {{ __('services.service_modules') }}
+                </h2>
+                <div class="mt-5 grid gap-4 min-[576px]:grid-cols-2 min-[992px]:grid-cols-3">
+                    @foreach($calculator->modules as $assignment)
+                        <x-service-module-card :assignment="$assignment" :price="$calculator->modulePriceLabel($assignment)" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
         <div class="flex justify-center">
         <a class="mt-5 home-about-action home-about-action-primary"
            href="/purchase-and-support-terms" target="_blank" rel="noopener noreferrer">
