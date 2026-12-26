@@ -71,6 +71,7 @@
                 <h2 id="service-modules-heading" class="home-heading-shimmer text-center text-2xl font-extrabold sm:text-3xl">
                     {{ __('services.service_modules') }}
                 </h2>
+                <p class="mt-4 whitespace-pre-line text-sm leading-7 text-(--home-muted) sm:text-base text-center">{{ __('Optional modules allow you to add new features to your store tailored to your business needs—whether at the time of your initial website purchase or at any other time. The choice and acquisition of these modules are entirely up to you.') }}</p>
                 <div class="mt-5 grid gap-4 min-[576px]:grid-cols-2 min-[992px]:grid-cols-3">
                     @foreach($calculator->modules as $assignment)
                         <x-service-module-card :assignment="$assignment" :price="$calculator->modulePriceLabel($assignment)" />
